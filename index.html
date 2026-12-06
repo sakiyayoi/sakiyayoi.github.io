@@ -1599,16 +1599,16 @@ transition:transform var(--t-press) var(--ease-out);
 </div>
 <div class="dn-note">連続配信 451日（2026.12.01時点）｜雑談・ゲーム・歌</div>
 </div>
-<div class="dn-sec">お知らせ</div>
-<a class="dn-row" href="https://sakiyayoi.github.io/usagori3d/" target="_blank" rel="noopener"><time>2026.11.23</time><span>ゲーム「うさぎ、ゴリラを殴る。3D」を公開しました</span></a>
-<a class="dn-row" href="https://sakiyayoi.github.io/fairytale-type16/" target="_blank" rel="noopener"><time>2026.11.23</time><span>診断「童話キャラ16タイプ診断」を公開しました</span></a>
-<a class="dn-row" href="https://sakiyayoi.github.io/chodoii-yukagen/" target="_blank" rel="noopener"><time>2026.11.18</time><span>ゲーム「ちょうどいい湯かげん」を公開しました</span></a>
 <div class="dn-sec">切り抜き</div>
 <a class="dn-card" href="https://www.youtube.com/watch?v=Am6hFXN9PB4" target="_blank" rel="noopener">
 <img class="dn-thumb" src="../assets/parts/tv-clip.webp" alt="配信切り抜きShortsのサムネイル">
 <div class="dn-cbody"><div class="dn-cttl">雪山にスーツで出張!? ホラゲで働き方を心配し始めた</div><div class="dn-csub">YouTube 切り抜きShorts</div></div>
 </a>
 <a class="dn-row" href="https://www.youtube.com/@yaotome_sakiya" target="_blank" rel="noopener"><time>動画</time><span>YouTube チャンネル「八乙女さきや【公式】」をひらく →</span></a>
+<div class="dn-sec">お知らせ</div>
+<a class="dn-row" href="https://sakiyayoi.github.io/usagori3d/" target="_blank" rel="noopener"><time>2026.11.23</time><span>ゲーム「うさぎ、ゴリラを殴る。3D」を公開しました</span></a>
+<a class="dn-row" href="https://sakiyayoi.github.io/fairytale-type16/" target="_blank" rel="noopener"><time>2026.11.23</time><span>診断「童話キャラ16タイプ診断」を公開しました</span></a>
+<a class="dn-row" href="https://sakiyayoi.github.io/chodoii-yukagen/" target="_blank" rel="noopener"><time>2026.11.18</time><span>ゲーム「ちょうどいい湯かげん」を公開しました</span></a>
 <div class="dn-checker"></div>
 </div>
 </section>
@@ -4505,5 +4505,14 @@ if (p && anchor){
 window.__LU11 = { version:11, bonusAnchor:'obj-desk', formInNote:true, sunsunRemoved:true, labelsRemoved:true };
 })();
 </script>
+<style id="lu13">
+/* lu13（2026-12-06）：リリーのスマホ幅レビュー対応。表示調整のみ、文言・機能は不変。
+   1) 壁の告知ポスターを小さくし、歩くキャラを主役に戻す
+   2) 部屋の上下の白帯を、背景画像の壁色→床色のグラデーションでつなぐ */
+#hero{width:52%}
+#hero .hero-cap{max-width:calc(100% - 16px)}
+#hero .hero-ttl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#room{background:linear-gradient(to bottom,#F2DBDA 0%,#EAC9C4 38%,#F6E8D8 72%,#F8EFE2 100%)}
+</style>
 </body>
 </html>
