@@ -4824,23 +4824,24 @@ box-shadow:inset 0 0 0 2px rgba(255,255,255,.55), 0 3px 8px rgba(51,38,46,.22);
 background:repeating-conic-gradient(#FF2E88 0% 25%, #FFF6EC 0% 50%) 0 0/22px 22px;
 border-top:3px solid #B9C4CD; border-bottom:3px solid #B9C4CD; box-shadow:0 3px 8px rgba(43,36,48,.14)}
 /* --- 動くサイドバー：右端の浮動ナビ。普段は細く、現在地だけ伸びて色づく --- */
+/* gx3 (2026-12-07)：本人のFB「枠無しにして透明度上げよ」→コンテナの背景ピル・枠線・影を全廃し、
+   ドット／レール／現在地ラベルだけが半透明で直接ページ上に浮く形に変更。タップ領域（padding）は維持 */
 #gxSide{
 position:fixed; right:6px; top:50%; transform:translateY(-50%); z-index:30;
 display:flex; flex-direction:column; gap:2px; padding:9px 5px;
-background:rgba(255,250,252,.93); border:1.5px solid #C9D2D9; border-radius:999px;
-box-shadow:0 6px 18px rgba(43,36,48,.20);
+background:transparent; border:none; box-shadow:none;
 }
 body.gx-room #gxSide{display:none}
-.gx-side-rail{position:absolute; left:16px; top:19px; bottom:19px; width:3px; border-radius:2px; background:#F0D9E4; pointer-events:none}
-.gx-side-thumb{position:absolute; left:0; top:0; width:3px; height:24px; border-radius:2px; background:var(--pink); transition:transform .38s cubic-bezier(.22,.9,.3,1.2)}
+.gx-side-rail{position:absolute; left:16px; top:19px; bottom:19px; width:3px; border-radius:2px; background:#F0D9E4; opacity:.5; pointer-events:none}
+.gx-side-thumb{position:absolute; left:0; top:0; width:3px; height:24px; border-radius:2px; background:var(--pink); opacity:.85; transition:transform .38s cubic-bezier(.22,.9,.3,1.2)}
 .gx-side-item{
-position:relative; display:flex; align-items:center; gap:5px; padding:7px 6px 7px 8px;
-border-radius:999px; text-decoration:none; color:#675E6E;
-transition:background .3s ease, color .3s ease;
+position:relative; display:flex; align-items:center; gap:5px; padding:9px 6px 9px 8px;
+border-radius:999px; text-decoration:none; color:#675E6E; opacity:.55;
+transition:background .3s ease, color .3s ease, opacity .3s ease;
 }
 .gx-side-dot{width:7px; height:7px; border-radius:50%; background:#CDB9C6; flex:none; transition:background .3s ease, transform .3s ease}
 .gx-side-label{font-size:9.5px; font-weight:900; letter-spacing:.02em; white-space:nowrap; overflow:hidden; max-width:0; opacity:0; transition:max-width .35s ease, opacity .25s ease}
-.gx-side-item.is-active{background:#FFE0EE; color:#C70056}
+.gx-side-item.is-active{background:rgba(255,224,238,.55); color:#C70056; opacity:.85}
 .gx-side-item.is-active .gx-side-dot{background:var(--pink); transform:scale(1.4)}
 .gx-side-item.is-active .gx-side-label{max-width:70px; opacity:1}
 @media (prefers-reduced-motion: reduce){
