@@ -4685,9 +4685,16 @@ window.__LU11 = { version:11, bonusAnchor:'obj-desk', formInNote:true, sunsunRem
    追加する構造は「店の備品」だけ：オーニング（庇）のチェッカー帯／クローム枠の看板ボード／
    黒板メニューの点線リーダー／スクロールヒント。 */
 :root{--gx-red:#D92B3A; --gx-green:#1E7A46; --gx-gold:#E3A008}
-html{scroll-behavior:smooth}
-body{overflow-x:hidden; overflow-y:auto}
+html{scroll-behavior:smooth; overflow-x:hidden; overscroll-behavior-x:none}
+body{overflow-x:hidden; overflow-y:auto; overscroll-behavior-x:none}
 body.gx-room{overflow:hidden}
+/* gx4 (2026-12-07)：横揺れ対策。iOS Safari/WKWebView は body の overflow-x:hidden だけでは
+   100vw帯などの横はみ出しを抑えきれないため、html 側にも指定し、対応環境では clip で
+   横方向のスクロール自体を禁止する（hidden はフォールバックとして残す）。
+   注意：clip と組にする時は body の overflow-y を visible に戻すこと。overflow-y:auto のままだと
+   body がスクロールコンテナになり、window スクロールと scroll spy が壊れる（実描画で検証済み） */
+html,body{overflow-x:clip}
+body{overflow-y:visible}
 
 /* --- 玄関＝ヒーロー（通常フローの先頭に置き、下へスクロールできる） --- */
 #gate{
@@ -4706,7 +4713,9 @@ background:repeating-conic-gradient(var(--pink) 0% 25%, #FFF6EC 0% 50%) 0 0/22px
 box-shadow:0 2px 6px rgba(43,36,48,.18)}
 /* 看板ボード：クローム枠の店看板 */
 .gx-board{
-width:min(94vw,430px); margin-top:26px;
+/* gx4: #gate の右padding(78px)で flex中央寄せの中心が左へ32pxずれる分を margin-left で補正し、
+   94vw幅でも左端が画面外へはみ出さないようにする（実測 left:-20px のはみ出し対策） */
+width:min(94vw,430px); margin-top:26px; margin-left:64px;
 border:2px solid transparent; border-radius:22px;
 background:linear-gradient(#FFFAFC,#FFFAFC) padding-box, var(--lu-chrome-grad) border-box;
 box-shadow:0 14px 34px rgba(51,38,46,.16);
@@ -4832,10 +4841,12 @@ display:flex; flex-direction:column; gap:2px; padding:9px 5px;
 background:transparent; border:none; box-shadow:none;
 }
 body.gx-room #gxSide{display:none}
-.gx-side-rail{position:absolute; left:16px; top:19px; bottom:19px; width:3px; border-radius:2px; background:#F0D9E4; opacity:.5; pointer-events:none}
+/* gx4: ドット列を右端に固定し、ラベルはドットの左へ伸びる形にする（row-reverse）。
+   ラベル展開でドット列が左右に動く「揺れ」をなくすため。レールも右側へ追随 */
+.gx-side-rail{position:absolute; right:14px; top:19px; bottom:19px; width:3px; border-radius:2px; background:#F0D9E4; opacity:.5; pointer-events:none}
 .gx-side-thumb{position:absolute; left:0; top:0; width:3px; height:24px; border-radius:2px; background:var(--pink); opacity:.85; transition:transform .38s cubic-bezier(.22,.9,.3,1.2)}
 .gx-side-item{
-position:relative; display:flex; align-items:center; gap:5px; padding:9px 6px 9px 8px;
+position:relative; display:flex; flex-direction:row-reverse; align-items:center; gap:5px; padding:9px 6px 9px 8px;
 border-radius:999px; text-decoration:none; color:#675E6E; opacity:.55;
 transition:background .3s ease, color .3s ease, opacity .3s ease;
 }
