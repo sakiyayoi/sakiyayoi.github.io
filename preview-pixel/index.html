@@ -114,7 +114,22 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .furn:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 .furn .dome-stand{margin-top:-16%}
 .furn-decor{position:absolute;z-index:1;pointer-events:none}
-.roomtab-chara{left:50%;margin-left:-9%;width:18%;z-index:2}
+.roomtab-stage{position:relative;aspect-ratio:1376/1824}
+.roomtab-bg{width:100%;height:100%;display:block;object-fit:cover}
+.roomtab-chara{left:48%;margin-left:-7.25%;width:14.5%;bottom:9%;z-index:4}
+.poster{position:absolute;left:12%;top:11%;width:67%;z-index:2}
+.poster-frame{position:relative;background:#fff;padding:5px;border-radius:12px;box-shadow:0 6px 18px rgba(43,43,51,.10)}
+.poster-view{overflow:hidden;border-radius:10px}
+.poster-track{display:flex;transition:transform .6s ease}
+.poster-slide{flex:0 0 100%;aspect-ratio:8/5;padding:0;position:relative;line-height:0;background:#f3eefc;border:0;cursor:pointer}
+.poster-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.poster-cap{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.93);border-radius:99px;padding:3px 10px;font-family:var(--dot);font-size:12px;line-height:1.25;color:var(--ink)}
+.poster-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 2px 8px rgba(43,43,51,.22);font-size:18px;line-height:1;z-index:3;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.poster-arrow.prev{left:2px}.poster-arrow.next{right:2px}
+.poster-dots{display:flex;justify-content:center}
+.poster-dots button{width:26px;height:22px;display:flex;align-items:center;justify-content:center;padding:0}
+.poster-dots button::after{content:'';width:6px;height:6px;border-radius:99px;background:#e0d0ea;transition:width .2s,background .2s}
+.poster-dots button.on::after{width:15px;background:var(--pink)}
 @media (prefers-reduced-motion:reduce){.tab.active{animation:none}.hero-open{animation:none}.hero-chara{animation:none}}
 </style>
 </head>
@@ -273,17 +288,35 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 <section class="tab" id="tab-room" aria-label="お部屋">
   <span class="chip">■ お部屋</span>
   <div class="card room" style="margin-top:8px">
-    <div class="room-stage">
-      <img class="room-bg" src="img/room-bg3.webp" alt="さきやのお部屋">
-      <button class="furn" style="left:0;top:2%;width:11%" data-goto="news" aria-label="本棚：お知らせとプロフィールをみる"><img src="img/shelf.webp" alt=""></button>
-      <button class="furn" style="left:30%;top:8%;width:32%" data-goto="stream" aria-label="テレビ：配信をみる"><img src="img/tv.webp" alt=""></button>
-      <img class="furn-decor" style="right:3%;top:6%;width:12%" src="img/speaker.webp" alt="" aria-hidden="true">
-      <button class="furn" style="left:34%;top:56%;width:26%" data-goto="works" aria-label="ゲーム機：作品をみる"><img src="img/console.webp" alt=""></button>
-      <span class="furn-dome">
-        <button class="furn" style="left:4%;bottom:1%;width:24%" data-goto="stream" aria-label="ドーム：ギフラン特設をみる"><img src="img/dome.webp" alt=""><img class="dome-stand" src="img/dome-stand.webp" alt=""></button>
-      </span>
-      <img class="furn-decor" style="left:1%;bottom:1%;width:10%;z-index:3" src="img/plant.webp" alt="" aria-hidden="true">
-      <button class="furn" style="right:0;bottom:0;width:11%" data-goto="home" aria-label="ドア：ホーム（ステータス）へもどる"><img src="img/door.webp" alt=""></button>
+    <div class="room-stage roomtab-stage">
+      <img class="roomtab-bg" src="img/room-bg3.webp" alt="さきやのお部屋">
+      <div class="poster" aria-label="ピックアップ">
+        <div class="poster-frame">
+          <div class="poster-view">
+            <div class="poster-track" id="posterTrack">
+              <button class="poster-slide" type="button" data-goto="stream" aria-label="ポスター：Mirrativ配信"><img src="img/poster-mirrativ.webp" alt=""><span class="poster-cap">配信</span></button>
+              <button class="poster-slide" type="button" data-goto="works" aria-label="ポスター：うさぎ、ゴリラを殴る。3D"><img src="img/poster-usagori.webp" alt=""><span class="poster-cap">ゲーム</span></button>
+              <button class="poster-slide" type="button" data-goto="works" aria-label="ポスター：ちょうどいい湯かげん"><img src="img/poster-yukagen.webp" alt=""><span class="poster-cap">ゲーム</span></button>
+              <button class="poster-slide" type="button" data-goto="works" aria-label="ポスター：そばにいて"><img src="img/poster-song.webp" alt=""><span class="poster-cap">曲・MV</span></button>
+            </div>
+          </div>
+          <button class="poster-arrow prev" id="posterPrev" type="button" aria-label="前のポスター"><span>‹</span></button>
+          <button class="poster-arrow next" id="posterNext" type="button" aria-label="次のポスター"><span>›</span></button>
+        </div>
+        <div class="poster-dots" id="posterDots">
+          <button type="button" aria-label="ポスター1"></button>
+          <button type="button" aria-label="ポスター2"></button>
+          <button type="button" aria-label="ポスター3"></button>
+          <button type="button" aria-label="ポスター4"></button>
+        </div>
+      </div>
+      <button class="furn" style="left:9.8%;bottom:19.9%;width:20.2%" data-goto="stream" aria-label="テレビ：配信をみる"><img src="img/tv.webp" alt=""></button>
+      <button class="furn" style="left:19.4%;bottom:14.9%;width:19.5%" data-goto="works" aria-label="ゲーム機：作品をみる"><img src="img/console.webp" alt=""></button>
+      <img class="furn-decor" style="left:34.2%;bottom:22.3%;width:5.3%" src="img/plant.webp" alt="" aria-hidden="true">
+      <button class="furn" style="left:38.8%;bottom:19.1%;width:31%" data-goto="news" aria-label="机：プロフィールとお知らせをみる"><img src="img/desk.webp" alt=""></button>
+      <button class="furn" style="left:59.7%;bottom:31.5%;width:7.9%;z-index:3" data-goto="works" aria-label="スピーカー：曲・MVをみる"><img src="img/speaker.webp" alt=""></button>
+      <button class="furn" style="left:73.5%;bottom:2.4%;width:8.6%;z-index:3" data-goto="news" aria-label="ポスト：お知らせをみる"><img src="img/post.webp" alt=""></button>
+      <button class="furn" style="left:81.4%;bottom:5.2%;width:15.1%" data-goto="works" aria-label="棚：作品置き場へ"><img src="img/shelf.webp" alt=""></button>
       <div class="room-chara roomtab-chara" id="roomTabChara" role="img" aria-label="お部屋にいる八乙女さきや"></div>
     </div>
     <div class="room-nametag">八乙女さきやのお部屋</div>
@@ -291,11 +324,13 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   <div class="card">
     <span class="chip pink">■ お部屋の歩き方</span>
     <ul class="schedule">
+      <li><b>ポスター</b><span>ピックアップをみる</span></li>
       <li><b>テレビ</b><span>配信をみる</span></li>
-      <li><b>ドーム</b><span>ギフラン特設（配信タブ）</span></li>
       <li><b>ゲーム機</b><span>作品をみる</span></li>
-      <li><b>本棚</b><span>お知らせ・プロフィール</span></li>
-      <li><b>ドア</b><span>ホーム（ステータス）へ</span></li>
+      <li><b>机</b><span>お知らせ・プロフィール</span></li>
+      <li><b>スピーカー</b><span>作品（曲・MV）</span></li>
+      <li><b>ポスト</b><span>お知らせ</span></li>
+      <li><b>棚</b><span>作品置き場（作品タブ）へ</span></li>
     </ul>
     <p style="font-size:13px;margin-top:8px">家具をタップすると、それぞれのページへ移動します。さきやはお部屋の中を歩き回っています。</p>
   </div>
@@ -313,7 +348,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   </div>
   <div class="card">
     <span class="speech-name">ミオ</span>
-    <p>ここがさきやのお部屋。テレビや本棚をタップしてみてね。今夜22時から配信だよ。</p>
+    <p>ここがさきやのお部屋。テレビや机をタップしてみてね。今夜22時から配信だよ。</p>
   </div>
 </section>
 </main>
@@ -340,6 +375,19 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   }
   document.querySelectorAll('.nav-btn').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab)})});
   document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.goto)})});
+  var posterIdx=0;
+  var posterTrack=document.getElementById('posterTrack');
+  var posterDots=document.getElementById('posterDots');
+  function posterGo(i){
+    posterIdx=(i+4)%4;
+    if(posterTrack) posterTrack.style.transform='translateX('+(-posterIdx*100)+'%)';
+    if(posterDots){ var bs=posterDots.querySelectorAll('button'); for(var j=0;j<bs.length;j++) bs[j].classList.toggle('on', j===posterIdx); }
+  }
+  var pp=document.getElementById('posterPrev'), pn=document.getElementById('posterNext');
+  if(pp) pp.addEventListener('click',function(){posterGo(posterIdx-1)});
+  if(pn) pn.addEventListener('click',function(){posterGo(posterIdx+1)});
+  if(posterDots){ var dbs=posterDots.querySelectorAll('button'); for(var k=0;k<dbs.length;k++)(function(k){ dbs[k].addEventListener('click',function(){posterGo(k)}); })(k); }
+  posterGo(0);
   document.getElementById('homeBtn').addEventListener('click',function(){show('home')});
   var panel=document.getElementById('aboutPanel'), ab=document.getElementById('aboutBtn');
   ab.addEventListener('click',function(){var open=panel.classList.toggle('open');ab.setAttribute('aria-expanded',open?'true':'false')});
