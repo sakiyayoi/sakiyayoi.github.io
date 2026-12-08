@@ -74,7 +74,7 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--ink)}
 .bottomnav-in{max-width:430px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
 .nav-btn{padding:7px 1px calc(7px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--dot);font-size:12px;line-height:1.1;border-top:3px solid transparent;white-space:nowrap}
-.nav-btn:last-child{font-size:11px;padding-top:7px}
+.nav-btn:last-child{font-size:12px;padding-top:7px}
 .nav-btn svg{width:22px;height:22px}
 .nav-btn.active{color:var(--pink);border-top-color:var(--pink);background:#FFE3F0}
 /* tabs */
@@ -108,9 +108,13 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .hero-main{background:var(--pink);color:#fff;font-family:var(--dot);font-size:17px;border:2px solid var(--ink);box-shadow:var(--shadow);padding:12px 24px}
 .hero-main:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(43,43,51,.28)}
 .hero-game-btn{font-family:var(--dot);font-size:14px;text-decoration:underline;padding:8px}
-/* game mini stage */
-.mini-room{border:1px solid var(--ink);margin:12px 0}
-.mini-chara{position:absolute;left:50%;margin-left:-9%;bottom:8px;width:18%;aspect-ratio:356/560;background-repeat:no-repeat;image-rendering:pixelated;transform-origin:50% 100%}
+.furn{position:absolute;z-index:1;padding:0;line-height:0;-webkit-tap-highlight-color:transparent}
+.furn img{display:block;width:100%}
+.furn:active{transform:scale(.96)}
+.furn:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.furn .dome-stand{margin-top:-16%}
+.furn-decor{position:absolute;z-index:1;pointer-events:none}
+.roomtab-chara{left:50%;margin-left:-9%;width:18%;z-index:2}
 @media (prefers-reduced-motion:reduce){.tab.active{animation:none}.hero-open{animation:none}.hero-chara{animation:none}}
 </style>
 </head>
@@ -127,7 +131,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     </div>
     <img class="hero-chara" src="img/chara-stand.webp" alt="八乙女さきや ちびキャラ">
     <button class="hero-main" id="heroEnter">はいってみる</button>
-    <button class="hero-game-btn" id="heroGame">お部屋ゲームへ</button>
+    <button class="hero-game-btn" id="heroRoom">お部屋へ</button>
   </div>
   <div class="checker" aria-hidden="true"></div>
 </div>
@@ -161,7 +165,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       <li><b>今夜の配信</b><span>22:00〜 Mirrativ</span></li>
       <li><b>今の衣装</b><span>サンタ衣装をねらい中</span></li>
       <li><b>ギフラン</b><span>12/9 勝負日・第一候補</span></li>
-      <li><b>お部屋ゲーム</b><span>お部屋ゲームで あそべるよ</span></li>
+      <li><b>お部屋</b><span>お部屋でのんびりしてるよ</span></li>
     </ul>
   </div>
 
@@ -191,7 +195,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <a class="tile" href="https://www.mirrativ.com/user/150564080" target="_blank" rel="noopener"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="#FF5C9E"><rect x="1" y="2" width="6" height="4"/><rect x="2" y="1" width="4" height="1"/><rect x="2" y="6" width="4" height="1"/></g><rect x="3" y="3" width="2" height="2" fill="#fff"/></svg><div class="t">配信</div><div class="d">Mirrativで毎晩22:00〜</div></a>
     <button class="tile" data-goto="works"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="#2B2B33"><rect x="1" y="1" width="6" height="6"/></g><rect x="2" y="2" width="2" height="2" fill="#FFC93C"/><rect x="5" y="4" width="1" height="1" fill="#7FD8BE"/></svg><div class="t">作品</div><div class="d">ゲームと曲をみる</div></button>
     <button class="tile" data-goto="stream"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="#FFC93C"><rect x="3" y="0" width="2" height="2"/><rect x="2" y="2" width="4" height="2"/><rect x="1" y="4" width="6" height="1"/><rect x="2" y="5" width="4" height="1"/><rect x="3" y="6" width="2" height="2"/></g></svg><div class="t">ギフラン</div><div class="d">12月回 参戦中</div></button>
-    <button class="tile tile-mint" data-goto="game"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="#7FD8BE"><rect x="1" y="2" width="6" height="4"/><rect x="2" y="1" width="4" height="1"/><rect x="2" y="6" width="4" height="1"/></g><rect x="2" y="3" width="1" height="1" fill="#2B2B33"/><rect x="5" y="4" width="1" height="1" fill="#2B2B33"/></svg><div class="t">お部屋ゲーム</div><div class="d">さきやのお部屋であそぶ</div><span class="badge">好評の試作</span></button>
+    <button class="tile tile-mint" data-goto="room"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="#7FD8BE"><rect x="1" y="2" width="6" height="4"/><rect x="2" y="1" width="4" height="1"/><rect x="2" y="6" width="4" height="1"/></g><rect x="2" y="3" width="1" height="1" fill="#2B2B33"/><rect x="5" y="4" width="1" height="1" fill="#2B2B33"/></svg><div class="t">お部屋</div><div class="d">さきやのお部屋をのぞく</div></button>
     <button class="tile" data-goto="news"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="#2B2B33"><rect x="2" y="0" width="4" height="8"/></g><rect x="3" y="2" width="2" height="1" fill="#fff"/><rect x="3" y="4" width="2" height="1" fill="#fff"/></svg><div class="t">お知らせ</div><div class="d">プロフィールもこちら</div></button>
     <div class="tile disabled" aria-disabled="true"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="#2B2B33"><rect x="1" y="1" width="6" height="6"/></g><rect x="2" y="3" width="4" height="1" fill="#fff"/></svg><div class="t">日記・家計簿</div><div class="d">置き場所だけ先に用意</div><span class="badge">じゅんびちゅう</span></div>
   </div>
@@ -265,21 +269,51 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   </div>
 </section>
 
-<!-- GAME -->
-<section class="tab" id="tab-game" aria-label="お部屋ゲーム">
-  <div class="card">
-    <span class="chip mint">■ お部屋ゲーム</span>
-    <div class="dot" style="font-size:17px;line-height:1.3">たまごっち風<br>「さきやのお部屋」</div>
-    <div class="mini-room">
-      <div class="room-stage">
-        <img class="room-bg" src="img/room-bg3.webp" alt="さきやのお部屋">
-        <div class="mini-chara" id="miniChara" role="img" aria-label="お部屋にいる八乙女さきや"></div>
-      </div>
-      <div class="room-nametag">八乙女さきや</div>
+<!-- ROOM -->
+<section class="tab" id="tab-room" aria-label="お部屋">
+  <span class="chip">■ お部屋</span>
+  <div class="card room" style="margin-top:8px">
+    <div class="room-stage">
+      <img class="room-bg" src="img/room-bg3.webp" alt="さきやのお部屋">
+      <button class="furn" style="left:1%;top:3%;width:19%" data-goto="news" aria-label="本棚：お知らせとプロフィールをみる"><img src="img/shelf.webp" alt=""></button>
+      <button class="furn" style="left:23%;top:24%;width:37%" data-goto="stream" aria-label="テレビ：配信をみる"><img src="img/tv.webp" alt=""></button>
+      <img class="furn-decor" style="right:2%;top:24%;width:15%" src="img/speaker.webp" alt="" aria-hidden="true">
+      <button class="furn" style="left:27%;top:49%;width:28%" data-goto="works" aria-label="ゲーム機：作品をみる"><img src="img/console.webp" alt=""></button>
+      <span class="furn-dome">
+        <button class="furn" style="left:9%;bottom:1%;width:35%" data-goto="stream" aria-label="ドーム：ギフラン特設をみる"><img src="img/dome.webp" alt=""><img class="dome-stand" src="img/dome-stand.webp" alt=""></button>
+      </span>
+      <img class="furn-decor" style="left:2%;bottom:1%;width:13%;z-index:3" src="img/plant.webp" alt="" aria-hidden="true">
+      <button class="furn" style="right:1%;bottom:0;width:12%" data-goto="home" aria-label="ドア：ホーム（ステータス）へもどる"><img src="img/door.webp" alt=""></button>
+      <div class="room-chara roomtab-chara" id="roomTabChara" role="img" aria-label="お部屋にいる八乙女さきや"></div>
     </div>
-    <p style="font-size:13px">お部屋にいるさきやと過ごす、たまごっち風の小さなゲームの試作への導線です。</p>
-    <span class="badge">べつページで じゅんびちゅう</span>
-    <button class="big-btn" id="backHomeBtn" style="width:100%">ホームのお部屋へもどる</button>
+    <div class="room-nametag">八乙女さきやのお部屋</div>
+  </div>
+  <div class="card">
+    <span class="chip pink">■ お部屋の歩き方</span>
+    <ul class="schedule">
+      <li><b>テレビ</b><span>配信をみる</span></li>
+      <li><b>ドーム</b><span>ギフラン特設（配信タブ）</span></li>
+      <li><b>ゲーム機</b><span>作品をみる</span></li>
+      <li><b>本棚</b><span>お知らせ・プロフィール</span></li>
+      <li><b>ドア</b><span>ホーム（ステータス）へ</span></li>
+    </ul>
+    <p style="font-size:13px;margin-top:8px">家具をタップすると、それぞれのページへ移動します。さきやはお部屋の中を歩き回っています。</p>
+  </div>
+  <div class="card">
+    <span class="chip">■ ステータス</span>
+    <div class="status-head">
+      <img src="img/chara.webp" alt="八乙女さきや">
+      <div><div class="status-name">八乙女さきや</div><div class="status-state">■ お部屋でのんびり中</div></div>
+    </div>
+    <ul class="rows" style="margin-top:8px">
+      <li><b>今夜の配信</b><span>22:00〜 Mirrativ</span></li>
+      <li><b>今の衣装</b><span>サンタ衣装をねらい中</span></li>
+      <li><b>ギフラン</b><span>12/9 勝負日・第一候補</span></li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="speech-name">ミオ</span>
+    <p>ここがさきやのお部屋。テレビや本棚をタップしてみてね。今夜22時から配信だよ。</p>
   </div>
 </section>
 </main>
@@ -291,13 +325,13 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <button class="nav-btn" data-tab="stream"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="currentColor"><rect x="1" y="2" width="6" height="4"/><rect x="2" y="1" width="4" height="1"/><rect x="2" y="6" width="4" height="1"/></g><rect x="3" y="3" width="2" height="2" fill="#fff"/></svg>配信</button>
     <button class="nav-btn" data-tab="works"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="currentColor"><rect x="1" y="1" width="6" height="6"/></g><rect x="2" y="2" width="2" height="2" fill="#fff"/><rect x="5" y="4" width="1" height="1" fill="#fff"/></svg>作品</button>
     <button class="nav-btn" data-tab="news"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="currentColor"><rect x="2" y="0" width="4" height="8"/></g><rect x="3" y="2" width="2" height="1" fill="#fff"/><rect x="3" y="4" width="2" height="1" fill="#fff"/></svg>お知らせ</button>
-    <button class="nav-btn" data-tab="game"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="currentColor"><rect x="1" y="2" width="6" height="4"/><rect x="2" y="1" width="4" height="1"/><rect x="2" y="6" width="4" height="1"/></g><rect x="2" y="3" width="1" height="1" fill="#fff"/><rect x="5" y="4" width="1" height="1" fill="#fff"/></svg>お部屋ゲーム</button>
+    <button class="nav-btn" data-tab="room"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="currentColor"><rect x="1" y="2" width="6" height="4"/><rect x="2" y="1" width="4" height="1"/><rect x="2" y="6" width="4" height="1"/></g><rect x="2" y="3" width="1" height="1" fill="#fff"/><rect x="5" y="4" width="1" height="1" fill="#fff"/></svg>お部屋</button>
   </div>
 </nav>
 
 <script>
 (function(){
-  var tabs={home:1,stream:1,works:1,news:1,game:1};
+  var tabs={home:1,stream:1,works:1,news:1,room:1};
   function show(name){
     if(!tabs[name]) name='home';
     document.querySelectorAll('.tab').forEach(function(el){el.classList.toggle('active',el.id==='tab-'+name)});
@@ -307,7 +341,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   document.querySelectorAll('.nav-btn').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab)})});
   document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.goto)})});
   document.getElementById('homeBtn').addEventListener('click',function(){show('home')});
-  document.getElementById('backHomeBtn').addEventListener('click',function(){show('home')});
   var panel=document.getElementById('aboutPanel'), ab=document.getElementById('aboutBtn');
   ab.addEventListener('click',function(){var open=panel.classList.toggle('open');ab.setAttribute('aria-expanded',open?'true':'false')});
   var wd=['日','月','火','水','木','金','土'];
@@ -329,7 +362,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   }
   document.getElementById('heroEnter').addEventListener('click',closeHero);
   document.getElementById('heroSkip').addEventListener('click',closeHero);
-  document.getElementById('heroGame').addEventListener('click',function(){closeHero();show('game')});
+  document.getElementById('heroRoom').addEventListener('click',function(){closeHero();show('room')});
 
   /* character motion v5: real walk-cycle sprite sheets from the official site's room
      (preview-gx mini-chara system, assets/parts). chara-walk.webp = 4 frames side view
@@ -443,7 +476,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     this.el.style.transform='translateX('+this.x.toFixed(1)+'px) translateY('+(bobY+jy).toFixed(1)+'px) rotate('+lean.toFixed(2)+'deg) scale('+(this.face*sxK).toFixed(3)+','+syK.toFixed(3)+')';
   };
   var roomChara=document.getElementById('roomChara');
-  var miniChara=document.getElementById('miniChara');
+  var miniChara=document.getElementById('roomTabChara');
   var roomWalker=null, walkers=[];
   if(roomChara){ roomWalker=new Walker(roomChara,30); walkers.push(roomWalker); }
   if(miniChara){ walkers.push(new Walker(miniChara,22)); }
