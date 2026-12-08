@@ -333,10 +333,13 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 
   /* character motion v5: real walk-cycle sprite sheets from the official site's room
      (preview-gx mini-chara system, assets/parts). chara-walk.webp = 4 frames side view
-     (left-facing original), chara-idle.webp = 2 frames (frame 1 = blink). Frames advance
+     (right-facing original — verified from the artwork: nose/mouth sit on the right
+     side of the face), chara-idle.webp = 2 frames (frame 1 = blink). Frames advance
      by distance travelled, not time: 1 frame per 2.25% of stage width (gx FRAME_STEP).
-     Facing: rightward movement flips scaleX(-1). Walk bob/lean/turn/settle numbers are
-     gx's. Tap jump keeps the room-space hop keyframes. */
+     Facing: rightward movement uses no flip (scaleX(1)); leftward movement flips
+     scaleX(-1). (v5.1 fix, SAK-62: the gx-derived flip condition assumed a left-facing
+     original, so the character moonwalked in both directions.) Walk bob/lean/turn/
+     settle numbers are gx's. Tap jump keeps the room-space hop keyframes. */
   var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var HOP_KEYS=[[0,0],[0.35,-19],[0.6,0],[0.8,-8],[1,0]];
   function hopY(t){
@@ -403,7 +406,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       this.setSheet('walk');
       this.x+=this.dir*this.speed*dt;
       this.dist+=this.speed*dt;
-      var newFace=this.dir>0?-1:1;
+      var newFace=this.dir>0?1:-1;
       if(newFace!==this.face){ this.face=newFace; this.turnFrom=now; }
       if(this.x>=this.maxX){ this.x=this.maxX; this.enterPause(now,1+Math.random()*2.2); walking=false; }
       else if(this.x<=this.minX){ this.x=this.minX; this.enterPause(now,1+Math.random()*2.2); walking=false; }
