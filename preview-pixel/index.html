@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>八乙女さきや 公式サイト｜ピクセル版ホーム（試作）</title>
+<meta name="description" content="八乙女さきや公式サイト ピクセル版ホーム試作。毎晩22:00〜 Mirrativ配信中。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip;overscroll-behavior-x:none}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+:root{--bg:#D9D7DE;--surface:#FFFFFF;--sub:#EFEDF2;--ink:#2B2B33;--pink:#FF5C9E;--mint:#7FD8BE;--yellow:#FFC93C;--shadow:4px 4px 0 rgba(43,43,51,.28);--dot:'DotGothic16',sans-serif}
+body{background-color:var(--bg);background-image:radial-gradient(rgba(43,43,51,.10) 1px,transparent 1.5px);background-size:16px 16px;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:14px;line-height:1.6;padding-top:72px;padding-bottom:96px}
+button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
+a{color:inherit}
+img{max-width:100%}
+.dot{font-family:var(--dot)}
+.chip{display:inline-block;font-family:var(--dot);font-size:16px;background:var(--ink);color:#fff;padding:2px 10px;margin-bottom:8px}
+.chip.pink{background:var(--pink)} .chip.mint{background:var(--ink);outline:2px solid var(--mint);outline-offset:-4px}
+.card{background:var(--surface);border:2px solid var(--ink);box-shadow:var(--shadow);padding:16px;margin-bottom:24px}
+main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
+/* top bar */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--bg);border-bottom:2px solid var(--ink)}
+.topbar-in{max-width:430px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between;padding:8px 16px}
+.round-btn{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(43,43,51,.28);display:flex;align-items:center;justify-content:center;font-family:var(--dot);font-size:20px;flex:0 0 auto}
+.round-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(43,43,51,.28)}
+.top-chara{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--ink);background:#fff;image-rendering:pixelated}
+.about-panel{display:none;max-width:430px;margin:0 auto;padding:0 16px 16px}
+.about-panel.open{display:block}
+.about-panel .inner{background:#fff;border:2px solid var(--ink);box-shadow:var(--shadow);padding:16px;font-size:13px}
+.about-panel h2{font-family:var(--dot);font-size:20px;margin-bottom:8px}
+/* status */
+.status-head{display:flex;gap:16px;align-items:center}
+.status-head img{width:64px;height:64px;object-fit:cover;border:2px solid var(--ink);image-rendering:pixelated;background:var(--sub)}
+.status-name{font-family:var(--dot);font-size:32px;line-height:1.1}
+.status-state{font-family:var(--dot);font-size:16px}
+.datetime{font-family:var(--dot);font-size:20px;margin:16px 0 8px;border-top:2px dashed var(--ink);padding-top:8px}
+.rows{list-style:none}
+.rows li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--sub);font-size:13px}
+.rows li b{font-family:var(--dot);font-weight:400;white-space:nowrap}
+.rows li span{text-align:right}
+/* room */
+.room{padding:0;overflow:hidden}
+.room-stage{position:relative;background:var(--sub)}
+.room-bg{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;image-rendering:pixelated}
+.room-chara{position:absolute;right:8px;bottom:8px;width:38%;max-width:160px;image-rendering:pixelated;animation:floaty 2.4s steps(2,end) infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.time-pill{position:absolute;right:8px;top:8px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 12px;font-family:var(--dot);font-size:16px;box-shadow:3px 3px 0 rgba(43,43,51,.28)}
+.room-nametag{background:var(--pink);color:#fff;font-family:var(--dot);font-size:20px;padding:8px 16px;border-top:2px solid var(--ink)}
+/* speech */
+.speech-name{display:inline-block;background:var(--pink);color:#fff;font-family:var(--dot);padding:2px 10px;margin-bottom:8px}
+.speech p{font-size:14px;margin-bottom:16px}
+.schedule{list-style:none}
+.schedule li{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--sub);font-size:13px}
+.schedule b{font-family:var(--dot);font-weight:400;white-space:nowrap}
+/* tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.tile{background:#fff;border:2px solid var(--ink);box-shadow:var(--shadow);padding:16px;min-height:112px;text-align:left;text-decoration:none;display:block;width:100%}
+.tile:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(43,43,51,.28)}
+.tile svg{width:32px;height:32px;display:block;margin-bottom:8px}
+.tile .t{font-family:var(--dot);font-size:20px;line-height:1.2}
+.tile .d{font-size:13px;color:var(--ink)}
+.tile.disabled{opacity:.65;cursor:default}
+.badge{display:inline-block;font-family:var(--dot);font-size:16px;background:var(--yellow);border:2px solid var(--ink);padding:0 8px;margin-top:8px}
+/* bottom nav */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:2px solid var(--ink)}
+.bottomnav-in{max-width:430px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.nav-btn{padding:8px 1px calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--dot);font-size:14px;line-height:1.1;border-top:4px solid transparent;white-space:nowrap}
+.nav-btn:last-child{font-size:12px;padding-top:10px}
+.nav-btn svg{width:24px;height:24px}
+.nav-btn.active{color:var(--pink);border-top-color:var(--pink)}
+/* tabs */
+.tab{display:none}.tab.active{display:block;animation:fade .15s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+/* works */
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.work{background:#fff;border:2px solid var(--ink);box-shadow:var(--shadow);padding:8px}
+.work img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:2px solid var(--ink);image-rendering:pixelated;margin-bottom:8px}
+.work .t{font-family:var(--dot);font-size:16px;line-height:1.3}
+.work .d,.work .date{font-size:13px}
+.work .date{font-family:var(--dot)}
+/* stream */
+.onair{display:inline-block;background:var(--mint);border:2px solid var(--ink);font-family:var(--dot);font-size:20px;padding:4px 12px;margin-bottom:8px}
+.big-btn{display:block;text-align:center;background:var(--pink);color:#fff;border:2px solid var(--ink);box-shadow:var(--shadow);font-family:var(--dot);font-size:20px;padding:16px;text-decoration:none;margin:16px 0 24px}
+.news{list-style:none}.news li{padding:8px 0;border-bottom:1px solid var(--sub);font-size:13px}.news b{font-family:var(--dot);font-weight:400;display:block}
+footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot);font-size:16px;text-align:center}
+@media (prefers-reduced-motion:reduce){.room-chara{animation:none}.tab.active{animation:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="round-btn" id="homeBtn" aria-label="ホームへもどる">≡</button>
+    <img class="top-chara" src="img/chara.webp" alt="八乙女さきや ちびキャラ">
+    <button class="round-btn" id="aboutBtn" aria-label="このサイトについて" aria-expanded="false">…</button>
+  </div>
+  <div class="about-panel" id="aboutPanel">
+    <div class="inner">
+      <h2>■ このサイトについて</h2>
+      <p>八乙女さきやの公式サイト、ピクセル版ホームの試作です。ピクセルのダイナーに、さきやが住んでいるイメージで作っています。</p>
+      <p>配信は毎晩22:00〜 Mirrativ。作品・お知らせは下のナビから見られます。</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="tab active" id="tab-home" aria-label="ホーム">
+  <div class="card">
+    <span class="chip">■ ステータス</span>
+    <div class="status-head">
+      <img src="img/chara.webp" alt="八乙女さきや">
+      <div><div class="status-name">八乙女さきや</div><div class="status-state">■ 配信の準備中だよ</div></div>
+    </div>
+    <div class="datetime"><span class="js-date">----/--/--</span> <span class="js-weekday">-</span> ／ <span class="js-time">--:--:--</span></div>
+    <ul class="rows">
+      <li><b>今夜の配信</b><span>22:00〜 Mirrativ</span></li>
+      <li><b>今の衣装</b><span>サンタ衣装をねらい中</span></li>
+      <li><b>ギフラン</b><span>12/9 勝負日・第一候補</span></li>
+      <li><b>お部屋ゲーム</b><span>お部屋ゲームで あそべるよ</span></li>
+    </ul>
+  </div>
+
+  <div class="card room">
+    <div class="room-stage">
+      <img class="room-bg" src="img/room-bg3.webp" alt="さきやのお部屋">
+      <div class="time-pill"><span class="js-time">--:--</span> <span class="js-date-short"></span></div>
+      <img class="room-chara" src="img/chara.webp" alt="お部屋にいる八乙女さきや">
+    </div>
+    <div class="room-nametag">八乙女さきや</div>
+  </div>
+
+  <div class="card">
+    <span class="speech-name">ミオ</span>
+    <p>今夜22時から配信だよ。12/9はギフランの勝負日・第一候補。見るだけ・コメントだけでも大歓迎だよ。</p>
+    <span class="chip pink">■ 近日の予定</span>
+    <ul class="schedule">
+      <li><b>12/9 22:00</b><span>ギフラン勝負日・第一候補</span></li>
+      <li><b>12/10</b><span>予備日</span></li>
+      <li><b>毎晩 22:00</b><span>通常配信</span></li>
+    </ul>
+  </div>
+
+  <span class="chip">■ おでかけ</span>
+  <div class="tiles" style="margin-top:8px">
+    <a class="tile" href="https://www.mirrativ.com/user/150564080" target="_blank" rel="noopener"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="#FF5C9E"><rect x="1" y="2" width="6" height="4"/><rect x="2" y="1" width="4" height="1"/><rect x="2" y="6" width="4" height="1"/></g><rect x="3" y="3" width="2" height="2" fill="#fff"/></svg><div class="t">配信</div><div class="d">Mirrativで毎晩22:00〜</div></a>
+    <button class="tile" data-goto="works"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="#2B2B33"><rect x="1" y="1" width="6" height="6"/></g><rect x="2" y="2" width="2" height="2" fill="#FFC93C"/><rect x="5" y="4" width="1" height="1" fill="#7FD8BE"/></svg><div class="t">作品</div><div class="d">ゲームと曲をみる</div></button>
+    <button class="tile" data-goto="stream"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="#FFC93C"><rect x="3" y="0" width="2" height="2"/><rect x="2" y="2" width="4" height="2"/><rect x="1" y="4" width="6" height="1"/><rect x="2" y="5" width="4" height="1"/><rect x="3" y="6" width="2" height="2"/></g></svg><div class="t">ギフラン</div><div class="d">12月回 参戦中</div></button>
+    <button class="tile" data-goto="game"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="#7FD8BE"><rect x="1" y="2" width="6" height="4"/><rect x="2" y="1" width="4" height="1"/><rect x="2" y="6" width="4" height="1"/></g><rect x="2" y="3" width="1" height="1" fill="#2B2B33"/><rect x="5" y="4" width="1" height="1" fill="#2B2B33"/></svg><div class="t">お部屋ゲーム</div><div class="d">さきやのお部屋であそぶ</div></button>
+    <button class="tile" data-goto="news"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="#2B2B33"><rect x="2" y="0" width="4" height="8"/></g><rect x="3" y="2" width="2" height="1" fill="#fff"/><rect x="3" y="4" width="2" height="1" fill="#fff"/></svg><div class="t">お知らせ</div><div class="d">プロフィールもこちら</div></button>
+    <div class="tile disabled" aria-disabled="true"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="#2B2B33"><rect x="1" y="1" width="6" height="6"/></g><rect x="2" y="3" width="4" height="1" fill="#fff"/></svg><div class="t">日記・家計簿</div><div class="d">置き場所だけ先に用意</div><span class="badge">じゅんびちゅう</span></div>
+  </div>
+</section>
+
+<!-- STREAM -->
+<section class="tab" id="tab-stream" aria-label="配信">
+  <div class="card">
+    <span class="onair">● ON AIR 準備中</span>
+    <div class="dot" style="font-size:32px;line-height:1.2">毎晩 22:00〜</div>
+    <p style="font-size:13px;margin-top:8px">雑談・ゲーム・歌。Mirrativで毎晩22:00〜（日本時間）配信しています。見るだけ・コメントだけ大歓迎。</p>
+    <a class="big-btn" href="https://www.mirrativ.com/user/150564080" target="_blank" rel="noopener">Mirrativ で会いにいく →</a>
+  </div>
+  <div class="card">
+    <span class="chip pink">■ ギフラン特設</span>
+    <div class="dot" style="font-size:20px">ギフトランキング 参戦中！</div>
+    <p style="font-size:13px;margin:8px 0">ミラティブ 12月回｜お誕生月企画 その1<br>目指せサンタ衣装！でも一番の目的は、みんなで楽しむこと。</p>
+    <ul class="schedule">
+      <li><b>12/7</b><span>観測日（いつもの配信で様子見）</span></li>
+      <li><b>12/9</b><span>勝負日・第一候補</span></li>
+      <li><b>12/10</b><span>予備日</span></li>
+    </ul>
+    <div class="dot" style="font-size:16px;margin-top:16px">■ 期間中の企画</div>
+    <ul class="schedule">
+      <li><span>みんなで決める「今日の1曲」</span></li>
+      <li><span>日替わりミニ企画（スラコロなど）</span></li>
+      <li><span>全員配布の記念壁紙</span></li>
+      <li><span>終了後のありがとう歌枠</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="tab" id="tab-works" aria-label="作品">
+  <span class="chip">■ ゲーム</span>
+  <div class="work-grid" style="margin:8px 0 24px">
+    <article class="work"><img src="img/work-usagori.webp" alt="うさぎ、ゴリラを殴る。3D"><div class="t">うさぎ、ゴリラを殴る。3D</div><div class="d">巨大ゴリラと75秒ボス戦</div><div class="date">2026.11.23</div></article>
+    <article class="work"><img src="img/work-yukagen.webp" alt="ちょうどいい湯かげん"><div class="t">ちょうどいい湯かげん</div><div class="d">お湯の温度を合わせる</div><div class="date">2026.11.18</div></article>
+    <article class="work"><img src="img/work-fairytale.webp" alt="童話キャラ16タイプ診断"><div class="t">童話キャラ16タイプ診断</div><div class="d">20問でわかる童話診断</div><div class="date">2026.11.23</div></article>
+    <article class="work"><img src="img/work-ebi.webp" alt="EBI KANI?"><div class="t">EBI KANI?</div><div class="d">写真でエビかカニかを判定する裁判ゲーム</div><div class="date">仕込み中</div></article>
+    <article class="work"><img src="img/work-kani.webp" alt="カニ飛ばし"><div class="t">カニ飛ばし</div><div class="d">カニをぶっ飛ばすゲーム（試作中）</div><div class="date">試作中</div></article>
+  </div>
+  <span class="chip">■ 曲</span>
+  <div class="work-grid" style="margin-top:8px">
+    <article class="work"><img src="img/work-anniv.webp" alt="そばにいて"><div class="t">そばにいて</div><div class="d">最新の歌ってみた／AIソング（MV）</div><div class="date">NEW</div></article>
+    <article class="work"><img src="img/work-ai.webp" alt="空っぽの愛"><div class="t">空っぽの愛</div><div class="d">AI SONG</div><div class="date">AI SONG</div></article>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="tab" id="tab-news" aria-label="お知らせ">
+  <div class="card">
+    <span class="chip">■ お知らせ</span>
+    <ul class="news">
+      <li><b>2026.11.23</b>ゲーム「うさぎ、ゴリラを殴る。3D」を公開しました</li>
+      <li><b>2026.11.23</b>診断「童話キャラ16タイプ診断」を公開しました</li>
+      <li><b>2026.11.18</b>ゲーム「ちょうどいい湯かげん」を公開しました</li>
+    </ul>
+  </div>
+  <div class="card" id="profile">
+    <span class="chip pink">■ プロフィール</span>
+    <div class="dot" style="font-size:20px">八乙女さきや（やおとめ さきや）</div>
+    <p style="font-size:13px;margin-top:8px">Mirrativ 毎晩22時から配信。騒がしいかと思えば、しっかりお話も聞いている変なお兄さん。よく叫びよく笑う！みんなで一緒に何でも楽しみたい！</p>
+    <ul class="rows" style="margin-top:8px">
+      <li><b>活動</b><span>Mirrativ（毎晩22時）／ YouTube ／ X</span></li>
+      <li><b>合言葉</b><span>やにかすおとめ</span></li>
+      <li><b>とくいなこと</b><span>声と喋り／場をまとめる／療育の知識</span></li>
+      <li><b>すきなもの</b><span>うたうこと／おしゃべり／みんなとあそぶこと</span></li>
+    </ul>
+    <a class="big-btn" href="https://www.mirrativ.com/user/150564080" target="_blank" rel="noopener">Mirrativ ↗</a>
+  </div>
+</section>
+
+<!-- GAME -->
+<section class="tab" id="tab-game" aria-label="お部屋ゲーム">
+  <div class="card">
+    <span class="chip mint">■ お部屋ゲーム</span>
+    <div class="dot" style="font-size:20px;line-height:1.3">たまごっち風<br>「さきやのお部屋」</div>
+    <img src="img/room-bg3.webp" alt="さきやのお部屋" style="width:100%;border:2px solid var(--ink);image-rendering:pixelated;margin:16px 0">
+    <p style="font-size:13px">お部屋にいるさきやと過ごす、たまごっち風の小さなゲームの試作への導線です。</p>
+    <span class="badge">べつページで じゅんびちゅう</span>
+    <button class="big-btn" id="backHomeBtn" style="width:100%">ホームのお部屋へもどる</button>
+  </div>
+</section>
+</main>
+<footer>八乙女さきや 公式サイト｜ピクセル版ホーム（試作）</footer>
+
+<nav class="bottomnav" aria-label="メインナビ">
+  <div class="bottomnav-in">
+    <button class="nav-btn active" data-tab="home"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="currentColor"><rect x="1" y="3" width="6" height="4"/><rect x="2" y="2" width="4" height="1"/><rect x="3" y="1" width="2" height="1"/><rect x="3" y="5" width="2" height="2" fill="#fff"/></g></svg>ホーム</button>
+    <button class="nav-btn" data-tab="stream"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="currentColor"><rect x="1" y="2" width="6" height="4"/><rect x="2" y="1" width="4" height="1"/><rect x="2" y="6" width="4" height="1"/></g><rect x="3" y="3" width="2" height="2" fill="#fff"/></svg>配信</button>
+    <button class="nav-btn" data-tab="works"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="currentColor"><rect x="1" y="1" width="6" height="6"/></g><rect x="2" y="2" width="2" height="2" fill="#fff"/><rect x="5" y="4" width="1" height="1" fill="#fff"/></svg>作品</button>
+    <button class="nav-btn" data-tab="news"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="currentColor"><rect x="2" y="0" width="4" height="8"/></g><rect x="3" y="2" width="2" height="1" fill="#fff"/><rect x="3" y="4" width="2" height="1" fill="#fff"/></svg>お知らせ</button>
+    <button class="nav-btn" data-tab="game"><svg viewBox="0 0 8 8" aria-hidden="true"><g fill="currentColor"><rect x="1" y="2" width="6" height="4"/><rect x="2" y="1" width="4" height="1"/><rect x="2" y="6" width="4" height="1"/></g><rect x="2" y="3" width="1" height="1" fill="#fff"/><rect x="5" y="4" width="1" height="1" fill="#fff"/></svg>お部屋ゲーム</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var tabs={home:1,stream:1,works:1,news:1,game:1};
+  function show(name){
+    if(!tabs[name]) name='home';
+    document.querySelectorAll('.tab').forEach(function(el){el.classList.toggle('active',el.id==='tab-'+name)});
+    document.querySelectorAll('.nav-btn').forEach(function(el){el.classList.toggle('active',el.dataset.tab===name)});
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('.nav-btn').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab)})});
+  document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.goto)})});
+  document.getElementById('homeBtn').addEventListener('click',function(){show('home')});
+  document.getElementById('backHomeBtn').addEventListener('click',function(){show('home')});
+  var panel=document.getElementById('aboutPanel'), ab=document.getElementById('aboutBtn');
+  ab.addEventListener('click',function(){var open=panel.classList.toggle('open');ab.setAttribute('aria-expanded',open?'true':'false')});
+  var wd=['日','月','火','水','木','金','土'];
+  function pad(n){return String(n).padStart(2,'0')}
+  function tick(){
+    var d=new Date(), date=d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate()), time=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+    document.querySelectorAll('.js-date').forEach(function(e){e.textContent=date});
+    document.querySelectorAll('.js-date-short').forEach(function(e){e.textContent=pad(d.getMonth()+1)+'/'+pad(d.getDate())+'('+wd[d.getDay()]+')'});
+    document.querySelectorAll('.js-weekday').forEach(function(e){e.textContent=wd[d.getDay()]+'曜日'});
+    document.querySelectorAll('.js-time').forEach(function(e){e.textContent=e.closest('.time-pill')?pad(d.getHours())+':'+pad(d.getMinutes()):time});
+  }
+  tick(); setInterval(tick,1000);
+  window.__showTab=show;
+})();
+</script>
+</body>
+</html>
