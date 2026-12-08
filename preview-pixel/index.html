@@ -48,8 +48,10 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .room{padding:0;overflow:hidden}
 .room-stage{position:relative;background:var(--sub)}
 .room-bg{width:100%;display:block;aspect-ratio:10/9;object-fit:cover;image-rendering:pixelated}
-.room-chara{position:absolute;left:50%;margin-left:-26%;bottom:8px;width:52%;max-width:220px;image-rendering:pixelated;animation:floaty 2.4s steps(2,end) infinite}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.room-chara{position:absolute;left:50%;margin-left:-26%;bottom:8px;width:52%;max-width:220px;image-rendering:pixelated;transform-origin:50% 100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chara-bubble{position:absolute;z-index:3;transform:translateX(-50%);background:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(43,43,51,.28);padding:4px 10px;font-family:var(--dot);font-size:16px;line-height:1.3;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.chara-bubble.show{opacity:1}
+.chara-bubble::after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;margin-left:-6px;background:#fff;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
 .time-pill{position:absolute;right:8px;top:8px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 12px;font-family:var(--dot);font-size:16px;box-shadow:3px 3px 0 rgba(43,43,51,.28)}
 .room-nametag{background:var(--pink);color:#fff;font-family:var(--dot);font-size:20px;padding:8px 16px;border-top:2px solid var(--ink)}
 /* speech */
@@ -101,14 +103,15 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .hero-logo{font-family:var(--dot);font-size:40px;line-height:1.1;color:var(--ink);text-shadow:4px 4px 0 var(--pink)}
 .hero-catch{font-family:var(--dot);font-size:20px;line-height:1.3}
 .hero-sub{font-size:13px}
-.hero-chara{width:200px;image-rendering:pixelated;animation:floaty 2.4s steps(2,end) infinite}
+.hero-chara{width:200px;image-rendering:pixelated;animation:heroBob 2.8s ease-in-out infinite}
+@keyframes heroBob{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-7px) scale(.99,1.01)}55%{transform:translateY(0) scale(1.02,.97)}72%{transform:translateY(-3px) scale(1,1)}}
 .hero-main{background:var(--pink);color:#fff;font-family:var(--dot);font-size:20px;border:2px solid var(--ink);box-shadow:var(--shadow);padding:16px 32px}
 .hero-main:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(43,43,51,.28)}
 .hero-game-btn{font-family:var(--dot);font-size:16px;text-decoration:underline;padding:8px}
 /* game mini stage */
 .mini-room{border:2px solid var(--ink);margin:16px 0}
-.mini-chara{position:absolute;left:50%;margin-left:-20%;bottom:8px;width:40%;image-rendering:pixelated;animation:floaty 2.4s steps(2,end) infinite}
-@media (prefers-reduced-motion:reduce){.room-chara{animation:none}.tab.active{animation:none}.hero-open{animation:none}.hero-chara{animation:none}.mini-chara{animation:none}}
+.mini-chara{position:absolute;left:50%;margin-left:-20%;bottom:8px;width:40%;image-rendering:pixelated;transform-origin:50% 100%}
+@media (prefers-reduced-motion:reduce){.tab.active{animation:none}.hero-open{animation:none}.hero-chara{animation:none}}
 </style>
 </head>
 <body>
@@ -166,7 +169,8 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <div class="room-stage">
       <img class="room-bg" src="img/room-bg3.webp" alt="さきやのお部屋">
       <div class="time-pill"><span class="js-time">--:--</span> <span class="js-date-short"></span></div>
-      <img class="room-chara" src="img/chara.webp" alt="お部屋にいる八乙女さきや">
+      <img class="room-chara" id="roomChara" src="img/chara.webp" alt="お部屋にいる八乙女さきや" title="タップしてね">
+      <div class="chara-bubble" id="roomBubble" aria-hidden="true"></div>
     </div>
     <div class="room-nametag">八乙女さきや</div>
   </div>
@@ -269,7 +273,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <div class="mini-room">
       <div class="room-stage">
         <img class="room-bg" src="img/room-bg3.webp" alt="さきやのお部屋">
-        <img class="mini-chara" src="img/chara.webp" alt="お部屋にいる八乙女さきや">
+        <img class="mini-chara" id="miniChara" src="img/chara.webp" alt="お部屋にいる八乙女さきや">
       </div>
       <div class="room-nametag">八乙女さきや</div>
     </div>
@@ -326,6 +330,94 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   document.getElementById('heroEnter').addEventListener('click',closeHero);
   document.getElementById('heroSkip').addEventListener('click',closeHero);
   document.getElementById('heroGame').addEventListener('click',function(){closeHero();show('game')});
+
+  /* character motion: walk around the room (transform only, artwork untouched) */
+  var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function Walker(el,speed){
+    this.el=el; this.stage=el.parentElement; this.speed=speed;
+    this.x=0; this.dir=1; this.state='walk'; this.timer=2+Math.random()*2;
+    this.blinkAt=1.4+Math.random()*2; this.blinkT=0; this.jumpT=-1;
+    this.baseLeft=null; this.minX=0; this.maxX=0; this.measure();
+  }
+  Walker.prototype.measure=function(){
+    var sw=this.stage.clientWidth, cw=this.el.clientWidth;
+    if(!sw||!cw) return;
+    if(this.baseLeft===null) this.baseLeft=this.el.offsetLeft;
+    this.minX=8-this.baseLeft;
+    this.maxX=sw-this.baseLeft-cw-8;
+    if(this.maxX<this.minX){var m=(this.minX+this.maxX)/2; this.minX=m; this.maxX=m;}
+    if(this.x<this.minX)this.x=this.minX;
+    if(this.x>this.maxX)this.x=this.maxX;
+  };
+  Walker.prototype.startJump=function(){ if(this.jumpT<0) this.jumpT=0; };
+  Walker.prototype.centerX=function(){ return (this.baseLeft||0)+this.x+this.el.clientWidth/2; };
+  Walker.prototype.update=function(dt,now){
+    if(this.baseLeft===null) this.measure();
+    this.timer-=dt;
+    if(this.state==='walk'){
+      this.x+=this.dir*this.speed*dt;
+      if(this.x>=this.maxX){this.x=this.maxX; this.dir=-1; this.state='pause'; this.timer=1+Math.random()*2.2;}
+      else if(this.x<=this.minX){this.x=this.minX; this.dir=1; this.state='pause'; this.timer=1+Math.random()*2.2;}
+      else if(this.timer<=0){this.state='pause'; this.timer=0.9+Math.random()*2;}
+    }else if(this.timer<=0){
+      if(Math.random()<0.35) this.startJump();
+      this.dir=Math.random()<0.5?-1:1;
+      this.state='walk'; this.timer=2.2+Math.random()*2.8;
+    }
+    this.blinkAt-=dt;
+    if(this.blinkAt<=0){this.blinkT=0.14; this.blinkAt=2.2+Math.random()*2.6;}
+    if(this.blinkT>0) this.blinkT-=dt;
+    var jy=0;
+    if(this.jumpT>=0){
+      this.jumpT+=dt/0.55;
+      if(this.jumpT>=1) this.jumpT=-1; else jy=-Math.sin(this.jumpT*Math.PI)*26;
+    }
+    var bob=this.state==='walk' ? -Math.abs(Math.sin(now*0.011))*3 : 0;
+    var sy=this.blinkT>0 ? 0.9 : 1;
+    this.el.style.transform='translateX('+this.x.toFixed(1)+'px) translateY('+(bob+jy).toFixed(1)+'px) scaleX('+this.dir+') scaleY('+sy+')';
+  };
+  var roomChara=document.getElementById('roomChara');
+  var miniChara=document.getElementById('miniChara');
+  var roomWalker=null, walkers=[];
+  if(!reduceMotion){
+    if(roomChara){ roomWalker=new Walker(roomChara,30); walkers.push(roomWalker); }
+    if(miniChara){ walkers.push(new Walker(miniChara,22)); }
+    if(walkers.length){
+      var lastT=null;
+      var loop=function(ts){
+        requestAnimationFrame(loop);
+        if(document.hidden){ lastT=ts; return; }
+        if(lastT===null) lastT=ts;
+        var dt=Math.min((ts-lastT)/1000,0.05); lastT=ts;
+        walkers.forEach(function(w){
+          var tab=w.el.closest('.tab');
+          if(tab&&!tab.classList.contains('active')) return;
+          if(!w.stage.clientWidth) return;
+          w.update(dt,ts);
+        });
+      };
+      requestAnimationFrame(loop);
+      window.addEventListener('resize',function(){walkers.forEach(function(w){w.baseLeft=null; w.x=0; w.measure();});});
+    }
+  }
+  /* tap reaction: jump + speech bubble */
+  var lines=['わーい！','ぴょんっ','今夜22時から配信だよ','お部屋、気に入ってくれた？','ギフラン、がんばるぞ'];
+  var lineIdx=0, bubbleTimer=null, bubble=document.getElementById('roomBubble');
+  if(roomChara){
+    roomChara.addEventListener('click',function(){
+      if(!reduceMotion&&roomWalker) roomWalker.startJump();
+      if(!bubble) return;
+      bubble.textContent=lines[lineIdx%lines.length]; lineIdx++;
+      var stage=roomChara.parentElement;
+      var cx=roomWalker ? roomWalker.centerX() : stage.clientWidth/2;
+      bubble.style.left=Math.max(64,Math.min(stage.clientWidth-64,cx))+'px';
+      bubble.style.bottom=(roomChara.clientHeight+16)+'px';
+      bubble.classList.add('show');
+      bubble.setAttribute('aria-hidden','false');
+      if(bubbleTimer) clearTimeout(bubbleTimer);
+      bubbleTimer=setTimeout(function(){bubble.classList.remove('show'); bubble.setAttribute('aria-hidden','true');},2600);
+    });
+  }
 })();
 </script>
 </body>
