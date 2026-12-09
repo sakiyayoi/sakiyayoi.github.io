@@ -429,6 +429,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   }
   var SHEETS={
     walk:{src:'img/chara-walk.webp', n:4},
+    pinch:{src:'img/chara-pinch.webp',n:2},
     idle:{src:'img/chara-idle.webp', n:2},
     wave:{src:'img/chara-wave.webp',n:2},
     stretch:{src:'img/chara-stretch.webp',n:2},
@@ -545,7 +546,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
         }
         break;
       case 'grab':
-        this.setFrame(1+2*(Math.floor(this.fxT/0.12)%2));
+        this.setFrame(Math.floor(this.fxT/0.12)%2);
         if(previousT<2.5&&this.fxT>=2.5) this.say('grab');
         break;
       case 'fall':
@@ -775,7 +776,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       lastTap=-Infinity;
       walker.pendingWave=false; walker.jumpT=-1;
       walker.startFx('grab');
-      walker.setSheet('walk'); walker.setFrame(1);
+      walker.setSheet('pinch'); walker.setFrame(0);
       followPointer();
       walker.lastTy=walker.liftY;
       walker.say('grab');
