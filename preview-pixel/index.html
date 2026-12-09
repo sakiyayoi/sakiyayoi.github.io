@@ -65,6 +65,8 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .pickup-face img{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;image-rendering:pixelated}
 .pickup-t{display:block;font-family:var(--dot);font-size:17px;margin-top:8px}
 .pickup-d{display:block;font-size:13px}
+.pickup-face{text-decoration:none;color:inherit}
+.go{display:block;font-family:var(--dot);font-size:14px;color:var(--pink);margin-top:4px}
 /* bottom nav */
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--ink)}
 .bottomnav-in{max-width:430px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
@@ -83,17 +85,23 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .feature img{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;image-rendering:pixelated}
 .feature .t{font-family:var(--dot);font-size:17px;margin-top:8px}
 .feature .d{font-size:13px}
+.feature a{text-decoration:none;color:inherit;display:block}
 .shelf-list{margin:8px 0 24px}
 .shelf-row{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--sub)}
 .shelf-row img{width:56px;height:42px;object-fit:cover;flex:0 0 auto;image-rendering:pixelated}
 .shelf-row .t{font-family:var(--dot);font-size:14px;line-height:1.3}
 .shelf-row .d{font-size:13px}
+a.shelf-row{text-decoration:none;color:inherit}
+.shelf-row .go{margin-left:auto;flex:0 0 auto}
 /* stream */
 .gift-head{width:100%;display:block;margin-bottom:12px}
 .onair-img{display:block;height:34px;width:auto;image-rendering:pixelated;margin-bottom:8px}
 .big-btn-img{display:block;margin:12px 0 18px}
 .big-btn-img img{width:100%;display:block;image-rendering:pixelated}
 .big-btn-img:active{transform:translate(2px,2px)}
+.yt-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);padding:12px;font-family:var(--dot);font-size:15px;text-decoration:none;color:inherit;margin:0 0 18px}
+.yt-btn:active{transform:translate(2px,2px)}
+.yt-play{color:#FF0033;font-size:13px}
 .news{list-style:none}.news li{padding:8px 0;border-bottom:1px solid var(--sub);font-size:13px}.news b{font-family:var(--dot);font-weight:400;display:block}
 footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot);font-size:13px;text-align:center}
 /* opening hero */
@@ -199,11 +207,12 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 
   <section class="pickup">
     <img class="chip-pic" src="parts/P-08b_pickup.png" alt="ピックアップ">
-    <button class="pickup-face" data-goto="works" aria-label="ピックアップ：そばにいて">
-      <img src="img/poster-song.webp" alt="そばにいて">
-      <span class="pickup-t">そばにいて</span>
-      <span class="pickup-d">最新の歌ってみた／AIソング（MV）</span>
-    </button>
+    <a class="pickup-face" href="https://sakiyayoi.github.io/kanidopa-preview/" target="_blank" rel="noopener" aria-label="ピックアップ：カニドパ！">
+      <img src="img/work-kanidopa.webp" alt="カニドパ！">
+      <span class="pickup-t">カニドパ！</span>
+      <span class="pickup-d">カニを増やして収穫！セッション型インクリメンタル（公開中・更新中）</span>
+      <span class="go">あそぶ →</span>
+    </a>
   </section>
 
   <div class="speech-wrap">
@@ -219,6 +228,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <div class="dot" style="font-size:24px;line-height:1.2">毎晩 22:00〜</div>
     <p style="font-size:13px;margin-top:8px">雑談・ゲーム・歌。Mirrativで毎晩22:00〜（日本時間）配信しています。見るだけ・コメントだけ大歓迎。</p>
     <a class="big-btn-img" href="https://www.mirrativ.com/user/150564080" target="_blank" rel="noopener"><img src="parts/P-17_mirrativ.png" alt="Mirrativ で会いにいく"></a>
+    <a class="yt-btn" href="https://www.youtube.com/@yaotome_sakiya" target="_blank" rel="noopener"><span class="yt-play">▶</span>YouTube｜切り抜きShortsをみる</a>
   </div>
   <div class="shelf">
     <img class="gift-head" src="parts/P-05_gift_feature.png" alt="ギフトランキング参戦中">
@@ -242,22 +252,28 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 <section class="tab" id="tab-works" aria-label="作品">
   <img class="chip-pic" src="parts/P-08b_pickup.png" alt="ピックアップ">
   <article class="feature">
-    <img src="img/work-anniv.webp" alt="そばにいて">
-    <div class="t">そばにいて</div>
-    <div class="d">最新の歌ってみた／AIソング（MV）</div>
+    <a href="https://sakiyayoi.github.io/kanidopa-preview/" target="_blank" rel="noopener" aria-label="カニドパ！">
+      <img src="img/work-kanidopa.webp" alt="カニドパ！">
+      <div class="t">カニドパ！</div>
+      <div class="d">カニを増やして収穫！セッション型インクリメンタル（公開中・更新中）</div>
+      <div class="go">あそぶ →</div>
+    </a>
   </article>
 
   <img class="chip-pic" src="parts/P-08b_game.png" alt="ゲーム">
   <div class="shelf-list">
-    <article class="shelf-row"><img src="img/work-usagori.webp" alt="うさぎ、ゴリラを殴る。3D"><div><div class="t">うさぎ、ゴリラを殴る。3D</div><div class="d">巨大ゴリラと75秒ボス戦</div></div></article>
-    <article class="shelf-row"><img src="img/work-yukagen.webp" alt="ちょうどいい湯かげん"><div><div class="t">ちょうどいい湯かげん</div><div class="d">お湯の温度を合わせる</div></div></article>
-    <article class="shelf-row"><img src="img/work-fairytale.webp" alt="童話キャラ16タイプ診断"><div><div class="t">童話キャラ16タイプ診断</div><div class="d">20問でわかる童話診断</div></div></article>
-    <article class="shelf-row"><img src="img/work-ebi.webp" alt="EBI KANI?"><div><div class="t">EBI KANI?</div><div class="d">写真でエビかカニかを判定する裁判ゲーム</div></div></article>
-    <article class="shelf-row"><img src="img/work-kani.webp" alt="カニ飛ばし"><div><div class="t">カニ飛ばし</div><div class="d">カニをぶっ飛ばすゲーム（試作中）</div></div></article>
+    <a class="shelf-row" href="https://sakiyayoi.github.io/kanidopa-preview/" target="_blank" rel="noopener"><img src="img/work-kanidopa.webp" alt="カニドパ！"><div><div class="t">カニドパ！</div><div class="d">カニを増やして収穫！セッション型インクリメンタル</div></div><span class="go">あそぶ →</span></a>
+    <a class="shelf-row" href="https://sakiyayoi.github.io/streamer-life-slot/" target="_blank" rel="noopener"><img src="img/work-slot.webp" alt="配信者人生スロット"><div><div class="t">配信者人生スロット</div><div class="d">配信者育成スロット（90日間の配信生活）</div></div><span class="go">あそぶ →</span></a>
+    <a class="shelf-row" href="https://sakiyayoi.github.io/usagori3d/" target="_blank" rel="noopener"><img src="img/work-usagori.webp" alt="うさぎ、ゴリラを殴る。3D"><div><div class="t">うさぎ、ゴリラを殴る。3D</div><div class="d">巨大ゴリラと75秒ボス戦</div></div><span class="go">あそぶ →</span></a>
+    <a class="shelf-row" href="https://sakiyayoi.github.io/chodoii-yukagen/" target="_blank" rel="noopener"><img src="img/work-yukagen.webp" alt="ちょうどいい湯かげん"><div><div class="t">ちょうどいい湯かげん</div><div class="d">お湯の温度を合わせる</div></div><span class="go">あそぶ →</span></a>
+    <a class="shelf-row" href="https://sakiyayoi.github.io/fairytale-type16/" target="_blank" rel="noopener"><img src="img/work-fairytale.webp" alt="童話キャラ16タイプ診断"><div><div class="t">童話キャラ16タイプ診断</div><div class="d">20問でわかる童話診断</div></div><span class="go">あそぶ →</span></a>
+    <a class="shelf-row" href="https://sakiyayoi.github.io/ebi-kani/" target="_blank" rel="noopener"><img src="img/work-ebi.webp" alt="EBI KANI?"><div><div class="t">EBI KANI?</div><div class="d">写真でエビかカニかを判定する裁判ゲーム</div></div><span class="go">あそぶ →</span></a>
+    <a class="shelf-row" href="https://sakiyayoi.github.io/sakiya-crab-flight-play/" target="_blank" rel="noopener"><img src="img/work-kani.webp" alt="カニ飛ばし"><div><div class="t">カニ飛ばし</div><div class="d">カニをぶっ飛ばすゲーム（試作中）</div></div><span class="go">あそぶ →</span></a>
   </div>
   <img class="chip-pic" src="parts/P-08b_music.png" alt="曲">
   <div class="shelf-list">
-    <article class="shelf-row"><img src="img/work-ai.webp" alt="空っぽの愛"><div><div class="t">空っぽの愛</div><div class="d">AI SONG</div></div></article>
+    <a class="shelf-row" href="https://youtube.com/watch?v=i6zgNb9RhZI" target="_blank" rel="noopener"><img src="img/work-anniv.webp" alt="そばにいて"><div><div class="t">そばにいて</div><div class="d">最新の歌ってみた／AIソング（MV）</div></div><span class="go">きく →</span></a>
+    <a class="shelf-row" href="https://youtube.com/watch?v=ABf9efnTBhI" target="_blank" rel="noopener"><img src="img/work-ai.webp" alt="空っぽの愛"><div><div class="t">空っぽの愛</div><div class="d">AI SONG</div></div><span class="go">きく →</span></a>
   </div>
 </section>
 
@@ -266,6 +282,9 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   <div class="shelf">
     <img class="chip-pic" src="parts/P-08b_news.png" alt="お知らせ">
     <ul class="news">
+      <li><b>2026.12.09</b>Mirrativ ギフトランキング（12月回）に参戦しています（12/9 勝負日・第一候補）</li>
+      <li><b>2026.12.06</b>ゲーム「カニドパ！」を公開しました</li>
+      <li><b>2026.12.03</b>ゲーム「配信者人生スロット」を公開しました</li>
       <li><b>2026.11.23</b>ゲーム「うさぎ、ゴリラを殴る。3D」を公開しました</li>
       <li><b>2026.11.23</b>診断「童話キャラ16タイプ診断」を公開しました</li>
       <li><b>2026.11.18</b>ゲーム「ちょうどいい湯かげん」を公開しました</li>
