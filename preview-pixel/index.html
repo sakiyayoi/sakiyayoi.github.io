@@ -12,14 +12,25 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow-x:clip;overscroll-behavior-x:none}
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
-:root{--bg:#FFF6EC;--surface:#FFFFFF;--sub:#EFEDF2;--ink:#2B2B33;--pink:#FF5C9E;--mint:#7FD8BE;--yellow:#FFC93C;--shadow:3px 3px 0 rgba(43,43,51,.18);--dot:'DotGothic16',sans-serif}
+:root{--bg:#FFF6EC;--surface:#FFFFFF;--sub:#EFEDF2;--ink:#2B2B33;--pink:#FF5C9E;--mint:#7FD8BE;--yellow:#FFC93C;--shadow:3px 3px 0 rgba(43,43,51,.18);--dot:'DotGothic16',sans-serif;--fs-d1:22px;--fs-h:17px;--fs-t:15px;--fs-a:14px;--fs-b:14px;--fs-s:13px;--fs-l:13px;--fs-n:12px;--fs-f:13px}
 body{background-color:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:14px;line-height:1.6;padding-top:84px;padding-bottom:120px}
 button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
 a{color:inherit}
 img{max-width:100%}
 .dot{font-family:var(--dot)}
 .chip-pic{height:24px;width:auto;image-rendering:pixelated;display:inline-block;vertical-align:middle}
-.shelf{background:none;border:none;box-shadow:none;padding:0;margin-bottom:20px}
+.sec{margin-bottom:28px}
+.sec + .sec{border-top:2px dashed rgba(43,43,51,.28);padding-top:20px}
+.sec > .chip-pic{display:block;margin-bottom:10px}
+.sec-h{font-family:var(--dot);font-size:var(--fs-h);line-height:1.35;margin-bottom:10px}
+.sec-h::before{content:'■';color:var(--pink);margin-right:6px}
+.sec-sub{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4;margin-top:16px}
+.sec-sub::before{content:'■';color:var(--pink);margin-right:6px}
+.tx-s{font-size:var(--fs-s);line-height:1.6}
+.mt8{margin-top:8px}
+.my8{margin:8px 0}
+.lead-time{font-family:var(--dot);font-size:var(--fs-d1);line-height:1.25}
+.prof-name{font-family:var(--dot);font-size:var(--fs-h);line-height:1.35}
 .checker-top{position:fixed;top:56px;left:0;right:0;z-index:49;background-image:url(parts/P-04_divider.png);background-size:100% 100%;height:24px}
 main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 /* top bar */
@@ -31,47 +42,51 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .top-chara{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff;image-rendering:pixelated}
 .about-panel{display:none;max-width:430px;margin:0 auto;padding:0 16px 16px}
 .about-panel.open{display:block}
-.about-panel .inner{background:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);padding:12px;font-size:13px}
-.about-panel h2{font-family:var(--dot);font-size:17px;margin-bottom:8px}
+.about-panel .inner{background:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);padding:12px;font-size:var(--fs-b);line-height:1.7}
+.about-panel h2{font-family:var(--dot);font-size:var(--fs-h);line-height:1.35;margin-bottom:8px}
 /* status */
 .status-head{display:flex;gap:12px;align-items:center}
 .status-head img{width:36px;height:36px;object-fit:cover;border:1px solid var(--ink);image-rendering:pixelated;background:var(--sub)}
-.status-name{font-family:var(--dot);font-size:22px;line-height:1.1}
-.status-state{font-family:var(--dot);font-size:14px}
-.datetime{font-family:var(--dot);font-size:16px;margin:10px 0 6px;border-top:2px dashed var(--ink);padding-top:4px}
+.status-name{font-family:var(--dot);font-size:var(--fs-d1);line-height:1.25}
+.status-state{font-family:var(--dot);font-size:var(--fs-a);line-height:1.45}
+.datetime{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4;margin:10px 0 6px;border-top:2px dashed var(--ink);padding-top:4px}
 .rows{list-style:none}
-.rows li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--sub);font-size:13px}
-.rows li b{font-family:var(--dot);font-weight:400;white-space:nowrap}
+.rows li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--sub);font-size:var(--fs-s)}
+.rows li b{font-family:var(--dot);font-weight:400;white-space:nowrap;font-size:var(--fs-l)}
 .rows li span{text-align:right}
 /* room */
-.room-bleed{margin:20px -16px}
-.room-note{font-size:13px;margin-top:12px}
+.room-bleed{margin:10px -16px 0}
+.room-note{font-size:var(--fs-s);margin-top:12px}
 .room-stage{position:relative;background:var(--sub)}
 .room-bg{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;image-rendering:pixelated}
+.home-decor{position:absolute;z-index:0;pointer-events:none}
+.home-decor img{display:block;width:100%}
+.home-decor.poster{background:#fff;padding:4px;border-radius:10px;box-shadow:0 6px 18px rgba(43,43,51,.10)}
+.home-decor.poster img{border-radius:6px}
 .room-chara{position:absolute;left:50%;margin-left:-11%;bottom:8px;width:22%;max-width:86px;aspect-ratio:356/560;background-repeat:no-repeat;image-rendering:pixelated;transform-origin:50% 100%;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
-.chara-bubble{position:absolute;z-index:3;transform:translateX(-50%);background:url(parts/P-10_speech.png);background-size:100% 100%;padding:10px 16px 18px;width:max-content;max-width:calc(100% - 16px);font-family:var(--dot);font-size:14px;line-height:1.3;opacity:0;pointer-events:none;transition:opacity .15s}
+.chara-bubble{position:absolute;z-index:3;transform:translateX(-50%);background:url(parts/P-10_speech.png);background-size:100% 100%;padding:10px 16px 18px;width:max-content;max-width:calc(100% - 16px);font-family:var(--dot);font-size:var(--fs-a);line-height:1.45;opacity:0;pointer-events:none;transition:opacity .15s}
 .chara-bubble.show{opacity:1}
 /* speech */
 .speech-name-img{display:inline-block;height:20px;width:auto;image-rendering:pixelated;margin-bottom:8px}
 .speech-bubble{background-image:url(parts/P-10_speech.png);background-size:100% 100%;background-repeat:no-repeat;padding:24px 26px 32px}
-.speech-bubble p{font-size:14px}
+.speech-bubble p{font-size:var(--fs-b);line-height:1.7}
 .schedule{list-style:none}
-.schedule li{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--sub);font-size:13px}
-.schedule b{font-family:var(--dot);font-weight:400;white-space:nowrap}
-.gift-banner{display:block;width:100%;padding:0;line-height:0;margin-bottom:20px}
+.schedule li{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--sub);font-size:var(--fs-s)}
+.schedule b{font-family:var(--dot);font-weight:400;white-space:nowrap;font-size:var(--fs-l)}
+.gift-banner{display:block;width:100%;padding:0;line-height:0;margin-bottom:28px}
 .gift-banner img{width:100%;display:block}
-.pickup{margin-bottom:20px}
+.pickup{margin-bottom:28px}
 .pickup-face{display:block;width:100%;text-align:left;padding:0;margin-top:8px}
 .pickup-face img{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;image-rendering:pixelated}
-.pickup-t{display:block;font-family:var(--dot);font-size:17px;margin-top:8px}
-.pickup-d{display:block;font-size:13px}
+.pickup-t{display:block;font-family:var(--dot);font-size:var(--fs-h);line-height:1.35;margin-top:8px}
+.pickup-d{display:block;font-size:var(--fs-s)}
 .pickup-face{text-decoration:none;color:inherit}
-.go{display:block;font-family:var(--dot);font-size:14px;color:var(--pink);margin-top:4px}
+.go{display:block;font-family:var(--dot);font-size:var(--fs-a);line-height:1.45;color:var(--pink);margin-top:4px}
 /* bottom nav */
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--ink)}
 .bottomnav-in{max-width:430px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
-.nav-btn{padding:7px 1px calc(7px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--dot);font-size:12px;line-height:1.1;border-top:3px solid transparent;white-space:nowrap}
-.nav-btn:last-child{font-size:12px;padding-top:7px}
+.nav-btn{padding:7px 1px calc(7px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--dot);font-size:var(--fs-n);line-height:1.1;border-top:3px solid transparent;white-space:nowrap}
+.nav-btn:last-child{font-size:var(--fs-n);padding-top:7px}
 .nav-btn img{width:44px;height:44px;display:block}
 .nav-btn .ic-on{display:none}
 .nav-btn.active .ic-on{display:block}
@@ -81,16 +96,16 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .tab{display:none}.tab.active{display:block;animation:fade .15s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 /* works */
-.feature{margin:8px 0 24px}
+.feature{margin:10px 0 0}
 .feature img{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;image-rendering:pixelated}
-.feature .t{font-family:var(--dot);font-size:17px;margin-top:8px}
-.feature .d{font-size:13px}
+.feature .t{font-family:var(--dot);font-size:var(--fs-h);line-height:1.35;margin-top:8px}
+.feature .d{font-size:var(--fs-s)}
 .feature a{text-decoration:none;color:inherit;display:block}
-.shelf-list{margin:8px 0 24px}
+.shelf-list{margin:0}
 .shelf-row{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--sub)}
 .shelf-row img{width:56px;height:42px;object-fit:cover;flex:0 0 auto;image-rendering:pixelated}
-.shelf-row .t{font-family:var(--dot);font-size:14px;line-height:1.3}
-.shelf-row .d{font-size:13px}
+.shelf-row .t{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4}
+.shelf-row .d{font-size:var(--fs-s)}
 a.shelf-row{text-decoration:none;color:inherit}
 .shelf-row .go{margin-left:auto;flex:0 0 auto}
 /* stream */
@@ -99,21 +114,21 @@ a.shelf-row{text-decoration:none;color:inherit}
 .big-btn-img{display:block;margin:12px 0 18px}
 .big-btn-img img{width:100%;display:block;image-rendering:pixelated}
 .big-btn-img:active{transform:translate(2px,2px)}
-.yt-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);padding:12px;font-family:var(--dot);font-size:15px;text-decoration:none;color:inherit;margin:0 0 18px}
+.yt-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);padding:12px;font-family:var(--dot);font-size:var(--fs-t);text-decoration:none;color:inherit;margin:0 0 18px}
 .yt-btn:active{transform:translate(2px,2px)}
 .yt-play{color:#FF0033;font-size:13px}
-.news{list-style:none}.news li{padding:8px 0;border-bottom:1px solid var(--sub);font-size:13px}.news b{font-family:var(--dot);font-weight:400;display:block}
-footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot);font-size:13px;text-align:center}
+.news{list-style:none}.news li{padding:8px 0;border-bottom:1px solid var(--sub);font-size:var(--fs-s)}.news b{font-family:var(--dot);font-weight:400;display:block;font-size:var(--fs-l)}
+footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot);font-size:var(--fs-f);line-height:1.6;text-align:center}
 /* opening hero */
 #hero{position:fixed;inset:0;max-width:430px;margin:0 auto;z-index:100;background-color:var(--bg);background-image:url(parts/P-02_hero.png);background-size:cover;background-position:center top;display:flex;flex-direction:column;transition:opacity .25s}
 #hero.hide{opacity:0;pointer-events:none}
-.hero-skip{position:absolute;top:16px;right:16px;margin-top:16px;font-family:var(--dot);font-size:14px;text-decoration:underline;padding:8px}
+.hero-skip{position:absolute;top:16px;right:16px;margin-top:16px;font-family:var(--dot);font-size:var(--fs-a);line-height:1.45;text-decoration:underline;padding:8px}
 .hero-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 16px;text-align:center}
 .hero-open{width:132px;height:auto;image-rendering:pixelated;animation:blink 1.2s steps(2,start) infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 .hero-logo-img{width:78%;max-width:304px;height:auto;image-rendering:pixelated}
-.hero-catch{font-family:var(--dot);font-size:17px;line-height:1.3}
-.hero-sub{font-size:13px}
+.hero-catch{font-family:var(--dot);font-size:var(--fs-h);line-height:1.35}
+.hero-sub{font-size:var(--fs-s)}
 .hero-chara{width:120px;image-rendering:pixelated;animation:heroBob 2.4s ease-in-out infinite}
 @keyframes heroBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes heroHop{0%{transform:translateY(0)}35%{transform:translateY(-19px)}60%{transform:translateY(0)}80%{transform:translateY(-8px)}100%{transform:translateY(0)}}
@@ -121,7 +136,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .hero-main{background:none;border:none;box-shadow:none;padding:0;line-height:0}
 .hero-main img{width:200px;height:auto;display:block;image-rendering:pixelated}
 .hero-main:active{transform:translate(2px,2px)}
-.hero-game-btn{font-family:var(--dot);font-size:14px;text-decoration:underline;padding:8px}
+.hero-game-btn{font-family:var(--dot);font-size:var(--fs-a);line-height:1.45;text-decoration:underline;padding:8px}
 .furn{position:absolute;z-index:1;padding:0;line-height:0;-webkit-tap-highlight-color:transparent}
 .furn img{display:block;width:100%}
 .furn:active{transform:scale(.96)}
@@ -183,7 +198,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 <main>
 <!-- HOME -->
 <section class="tab active" id="tab-home" aria-label="ホーム">
-  <div class="shelf">
+  <div class="sec">
     <img class="chip-pic" src="parts/P-08b_status.png" alt="ステータス">
     <div class="status-head">
       <img src="img/chara.webp" alt="八乙女さきや">
@@ -195,17 +210,23 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     </ul>
   </div>
 
-  <div class="room-bleed">
-    <div class="room-stage">
-      <img class="room-bg" src="img/room-bg3.webp" alt="さきやのお部屋">
-      <div class="room-chara" id="roomChara" role="img" aria-label="お部屋にいる八乙女さきや" title="タップしてね"></div>
-      <div class="chara-bubble" id="roomBubble" aria-hidden="true"></div>
+  <div class="sec">
+    <h2 class="sec-h">お部屋</h2>
+    <div class="room-bleed">
+      <div class="room-stage">
+        <img class="room-bg" src="img/room-bg3.webp" alt="さきやのお部屋">
+        <div class="home-decor poster" style="left:4%;top:8%;width:37%" aria-hidden="true"><img src="img/poster-mirrativ.webp" alt=""></div>
+        <div class="home-decor" style="left:2.5%;bottom:6.5%;width:19.5%" aria-hidden="true"><img src="img/tv.webp" alt=""></div>
+        <div class="home-decor" style="left:72%;bottom:6.5%;width:6%" aria-hidden="true"><img src="img/plant.webp" alt=""></div>
+        <div class="room-chara" id="roomChara" role="img" aria-label="お部屋にいる八乙女さきや" title="タップしてね"></div>
+        <div class="chara-bubble" id="roomBubble" aria-hidden="true"></div>
+      </div>
     </div>
   </div>
 
   <button class="gift-banner" data-goto="stream" aria-label="ギフラン特設をみる"><img src="parts/P-09_gift_banner.png" alt="ギフラン サンタ衣装ゲット！"></button>
 
-  <section class="pickup">
+  <section class="pickup sec">
     <img class="chip-pic" src="parts/P-08b_pickup.png" alt="ピックアップ">
     <a class="pickup-face" href="https://sakiyayoi.github.io/kanidopa-preview/" target="_blank" rel="noopener" aria-label="ピックアップ：カニドパ！">
       <img src="img/work-kanidopa.webp" alt="カニドパ！">
@@ -215,7 +236,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     </a>
   </section>
 
-  <div class="speech-wrap">
+  <div class="speech-wrap sec">
     <img class="speech-name-img" src="parts/P-16_mio.png" alt="ミオ">
     <div class="speech-bubble"><p>こんにちは、ミオだよ。12月はさきやのお誕生月。お部屋で歩いているさきやを見つけたら、タップしたり、摘んだりしてみてね。</p></div>
   </div>
@@ -223,56 +244,62 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 
 <!-- STREAM -->
 <section class="tab" id="tab-stream" aria-label="配信">
-  <div class="shelf">
+  <div class="sec">
     <img class="onair-img" src="parts/P-13_on_air.png" alt="ON AIR 準備中">
-    <div class="dot" style="font-size:24px;line-height:1.2">毎晩 22:00〜</div>
-    <p style="font-size:13px;margin-top:8px">雑談・ゲーム・歌。Mirrativで毎晩22:00〜（日本時間）配信しています。見るだけ・コメントだけ大歓迎。</p>
+    <div class="lead-time">毎晩 22:00〜</div>
+    <p class="tx-s mt8">雑談・ゲーム・歌。Mirrativで毎晩22:00〜（日本時間）配信しています。見るだけ・コメントだけ大歓迎。</p>
     <a class="big-btn-img" href="https://www.mirrativ.com/user/150564080" target="_blank" rel="noopener"><img src="parts/P-17_mirrativ.png" alt="Mirrativ で会いにいく"></a>
     <a class="yt-btn" href="https://www.youtube.com/@yaotome_sakiya" target="_blank" rel="noopener"><span class="yt-play">▶</span>YouTube｜切り抜きShortsをみる</a>
   </div>
-  <div class="shelf">
+  <div class="sec">
     <img class="gift-head" src="parts/P-05_gift_feature.png" alt="ギフトランキング 結果報告">
-    <p style="font-size:13px;margin:8px 0">ミラティブ 12月回｜お誕生月企画 その1<br>サンタ衣装、獲得できました！応援してくれたみんな、本当にありがとう。</p>
+    <p class="tx-s my8">ミラティブ 12月回｜お誕生月企画 その1<br>サンタ衣装、獲得できました！応援してくれたみんな、本当にありがとう。</p>
     <ul class="schedule">
       <li><b>12/9</b><span>ギフラン最終日｜サンタ衣装を獲得しました！</span></li>
     </ul>
-    <div class="dot" style="font-size:16px;margin-top:16px">■ 結果報告</div>
-    <p style="font-size:13px;margin:8px 0">たくさんの応援、本当にありがとうございました！みんなのおかげで、目標のサンタ衣装を獲得できました。</p>
+    <div class="sec-sub">結果報告</div>
+    <p class="tx-s my8">たくさんの応援、本当にありがとうございました！みんなのおかげで、目標のサンタ衣装を獲得できました。</p>
   </div>
 </section>
 
 <!-- WORKS -->
 <section class="tab" id="tab-works" aria-label="作品">
-  <img class="chip-pic" src="parts/P-08b_pickup.png" alt="ピックアップ">
-  <article class="feature">
-    <a href="https://sakiyayoi.github.io/kanidopa-preview/" target="_blank" rel="noopener" aria-label="カニドパ！">
-      <img src="img/work-kanidopa.webp" alt="カニドパ！">
-      <div class="t">カニドパ！</div>
-      <div class="d">カニを増やして収穫！セッション型インクリメンタル（公開中・更新中）</div>
-      <div class="go">あそぶ →</div>
-    </a>
-  </article>
-
-  <img class="chip-pic" src="parts/P-08b_game.png" alt="ゲーム">
-  <div class="shelf-list">
-    <a class="shelf-row" href="https://sakiyayoi.github.io/kanidopa-preview/" target="_blank" rel="noopener"><img src="img/work-kanidopa.webp" alt="カニドパ！"><div><div class="t">カニドパ！</div><div class="d">カニを増やして収穫！セッション型インクリメンタル</div></div><span class="go">あそぶ →</span></a>
-    <a class="shelf-row" href="https://sakiyayoi.github.io/streamer-life-slot/" target="_blank" rel="noopener"><img src="img/work-slot.webp" alt="配信者人生スロット"><div><div class="t">配信者人生スロット</div><div class="d">配信者育成スロット（90日間の配信生活）</div></div><span class="go">あそぶ →</span></a>
-    <a class="shelf-row" href="https://sakiyayoi.github.io/usagori3d/" target="_blank" rel="noopener"><img src="img/work-usagori.webp" alt="うさぎ、ゴリラを殴る。3D"><div><div class="t">うさぎ、ゴリラを殴る。3D</div><div class="d">巨大ゴリラと75秒ボス戦</div></div><span class="go">あそぶ →</span></a>
-    <a class="shelf-row" href="https://sakiyayoi.github.io/chodoii-yukagen/" target="_blank" rel="noopener"><img src="img/work-yukagen.webp" alt="ちょうどいい湯かげん"><div><div class="t">ちょうどいい湯かげん</div><div class="d">お湯の温度を合わせる</div></div><span class="go">あそぶ →</span></a>
-    <a class="shelf-row" href="https://sakiyayoi.github.io/fairytale-type16/" target="_blank" rel="noopener"><img src="img/work-fairytale.webp" alt="童話キャラ16タイプ診断"><div><div class="t">童話キャラ16タイプ診断</div><div class="d">20問でわかる童話診断</div></div><span class="go">あそぶ →</span></a>
-    <a class="shelf-row" href="https://sakiyayoi.github.io/ebi-kani/" target="_blank" rel="noopener"><img src="img/work-ebi.webp" alt="EBI KANI?"><div><div class="t">EBI KANI?</div><div class="d">写真でエビかカニかを判定する裁判ゲーム</div></div><span class="go">あそぶ →</span></a>
-    <a class="shelf-row" href="https://sakiyayoi.github.io/sakiya-crab-flight-play/" target="_blank" rel="noopener"><img src="img/work-kani.webp" alt="カニ飛ばし"><div><div class="t">カニ飛ばし</div><div class="d">カニをぶっ飛ばすゲーム（試作中）</div></div><span class="go">あそぶ →</span></a>
+  <div class="sec">
+    <img class="chip-pic" src="parts/P-08b_pickup.png" alt="ピックアップ">
+    <article class="feature">
+      <a href="https://sakiyayoi.github.io/kanidopa-preview/" target="_blank" rel="noopener" aria-label="カニドパ！">
+        <img src="img/work-kanidopa.webp" alt="カニドパ！">
+        <div class="t">カニドパ！</div>
+        <div class="d">カニを増やして収穫！セッション型インクリメンタル（公開中・更新中）</div>
+        <div class="go">あそぶ →</div>
+      </a>
+    </article>
   </div>
-  <img class="chip-pic" src="parts/P-08b_music.png" alt="曲">
-  <div class="shelf-list">
-    <a class="shelf-row" href="https://youtube.com/watch?v=i6zgNb9RhZI" target="_blank" rel="noopener"><img src="img/work-anniv.webp" alt="そばにいて"><div><div class="t">そばにいて</div><div class="d">最新の歌ってみた／AIソング（MV）</div></div><span class="go">きく →</span></a>
-    <a class="shelf-row" href="https://youtube.com/watch?v=ABf9efnTBhI" target="_blank" rel="noopener"><img src="img/work-ai.webp" alt="空っぽの愛"><div><div class="t">空っぽの愛</div><div class="d">AI SONG</div></div><span class="go">きく →</span></a>
+
+  <div class="sec">
+    <img class="chip-pic" src="parts/P-08b_game.png" alt="ゲーム">
+    <div class="shelf-list">
+      <a class="shelf-row" href="https://sakiyayoi.github.io/kanidopa-preview/" target="_blank" rel="noopener"><img src="img/work-kanidopa.webp" alt="カニドパ！"><div><div class="t">カニドパ！</div><div class="d">カニを増やして収穫！セッション型インクリメンタル</div></div><span class="go">あそぶ →</span></a>
+      <a class="shelf-row" href="https://sakiyayoi.github.io/streamer-life-slot/" target="_blank" rel="noopener"><img src="img/work-slot.webp" alt="配信者人生スロット"><div><div class="t">配信者人生スロット</div><div class="d">配信者育成スロット（90日間の配信生活）</div></div><span class="go">あそぶ →</span></a>
+      <a class="shelf-row" href="https://sakiyayoi.github.io/usagori3d/" target="_blank" rel="noopener"><img src="img/work-usagori.webp" alt="うさぎ、ゴリラを殴る。3D"><div><div class="t">うさぎ、ゴリラを殴る。3D</div><div class="d">巨大ゴリラと75秒ボス戦</div></div><span class="go">あそぶ →</span></a>
+      <a class="shelf-row" href="https://sakiyayoi.github.io/chodoii-yukagen/" target="_blank" rel="noopener"><img src="img/work-yukagen.webp" alt="ちょうどいい湯かげん"><div><div class="t">ちょうどいい湯かげん</div><div class="d">お湯の温度を合わせる</div></div><span class="go">あそぶ →</span></a>
+      <a class="shelf-row" href="https://sakiyayoi.github.io/fairytale-type16/" target="_blank" rel="noopener"><img src="img/work-fairytale.webp" alt="童話キャラ16タイプ診断"><div><div class="t">童話キャラ16タイプ診断</div><div class="d">20問でわかる童話診断</div></div><span class="go">あそぶ →</span></a>
+      <a class="shelf-row" href="https://sakiyayoi.github.io/ebi-kani/" target="_blank" rel="noopener"><img src="img/work-ebi.webp" alt="EBI KANI?"><div><div class="t">EBI KANI?</div><div class="d">写真でエビかカニかを判定する裁判ゲーム</div></div><span class="go">あそぶ →</span></a>
+      <a class="shelf-row" href="https://sakiyayoi.github.io/sakiya-crab-flight-play/" target="_blank" rel="noopener"><img src="img/work-kani.webp" alt="カニ飛ばし"><div><div class="t">カニ飛ばし</div><div class="d">カニをぶっ飛ばすゲーム（試作中）</div></div><span class="go">あそぶ →</span></a>
+    </div>
+  </div>
+  <div class="sec">
+    <img class="chip-pic" src="parts/P-08b_music.png" alt="曲">
+    <div class="shelf-list">
+      <a class="shelf-row" href="https://youtube.com/watch?v=i6zgNb9RhZI" target="_blank" rel="noopener"><img src="img/work-anniv.webp" alt="そばにいて"><div><div class="t">そばにいて</div><div class="d">最新の歌ってみた／AIソング（MV）</div></div><span class="go">きく →</span></a>
+      <a class="shelf-row" href="https://youtube.com/watch?v=ABf9efnTBhI" target="_blank" rel="noopener"><img src="img/work-ai.webp" alt="空っぽの愛"><div><div class="t">空っぽの愛</div><div class="d">AI SONG</div></div><span class="go">きく →</span></a>
+    </div>
   </div>
 </section>
 
 <!-- NEWS -->
 <section class="tab" id="tab-news" aria-label="お知らせ">
-  <div class="shelf">
+  <div class="sec">
     <img class="chip-pic" src="parts/P-08b_news.png" alt="お知らせ">
     <ul class="news">
       <li><b>2026.12.09</b>ギフラン（Mirrativ ギフトランキング 12月回）でサンタ衣装を獲得しました！応援ありがとうございました</li>
@@ -283,10 +310,10 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       <li><b>2026.11.18</b>ゲーム「ちょうどいい湯かげん」を公開しました</li>
     </ul>
   </div>
-  <div class="shelf" id="profile">
+  <div class="sec" id="profile">
     <img class="chip-pic" src="parts/P-08b_profile.png" alt="プロフィール">
-    <div class="dot" style="font-size:17px">八乙女さきや（やおとめ さきや）</div>
-    <p style="font-size:13px;margin-top:8px">Mirrativ 毎晩22時から配信。騒がしいかと思えば、しっかりお話も聞いている変なお兄さん。よく叫びよく笑う！みんなで一緒に何でも楽しみたい！</p>
+    <div class="prof-name">八乙女さきや（やおとめ さきや）</div>
+    <p class="tx-s mt8">Mirrativ 毎晩22時から配信。騒がしいかと思えば、しっかりお話も聞いている変なお兄さん。よく叫びよく笑う！みんなで一緒に何でも楽しみたい！</p>
     <ul class="rows" style="margin-top:8px">
       <li><b>活動</b><span>Mirrativ（毎晩22時）／ YouTube ／ X</span></li>
       <li><b>合言葉</b><span>やにかすおとめ</span></li>
