@@ -18,15 +18,17 @@ button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
 a{color:inherit}
 img{max-width:100%}
 .dot{font-family:var(--dot)}
-.chip-pic{height:24px;width:auto;image-rendering:pixelated;display:inline-block;vertical-align:middle}
+.chip-pic{height:28px;width:auto;image-rendering:pixelated;display:inline-block;vertical-align:middle}
 .sec{margin-bottom:28px}
 .sec + .sec{border-top:2px dashed rgba(43,43,51,.28);padding-top:20px}
 .sec > .chip-pic{display:block;margin-bottom:10px}
-.sec-h{font-family:var(--dot);font-size:var(--fs-h);line-height:1.35;margin-bottom:10px}
+.sec-h{font-family:var(--dot);font-size:var(--fs-d1);line-height:1.25;margin-bottom:10px}
 .sec-h::before{content:'■';color:var(--pink);margin-right:6px}
 .sec-sub{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4;margin-top:16px}
 .sec-sub::before{content:'■';color:var(--pink);margin-right:6px}
 .tx-s{font-size:var(--fs-s);line-height:1.6}
+.tx-b{font-size:var(--fs-b);line-height:1.7}
+.topic-line{font-family:var(--dot);font-size:var(--fs-h);line-height:1.35}
 .mt8{margin-top:8px}
 .my8{margin:8px 0}
 .lead-time{font-family:var(--dot);font-size:var(--fs-d1);line-height:1.25}
@@ -54,6 +56,7 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .rows li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--sub);font-size:var(--fs-s)}
 .rows li b{font-family:var(--dot);font-weight:400;white-space:nowrap;font-size:var(--fs-l)}
 .rows li span{text-align:right}
+.rows li .v-hot{font-family:var(--dot);font-size:var(--fs-t);color:var(--pink)}
 /* room */
 .room-bleed{margin:10px -16px 0}
 .room-note{font-size:var(--fs-s);margin-top:12px}
@@ -67,9 +70,6 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .chara-bubble{position:absolute;z-index:3;transform:translateX(-50%);background:url(parts/P-10_speech.png);background-size:100% 100%;padding:10px 16px 18px;width:max-content;max-width:calc(100% - 16px);font-family:var(--dot);font-size:var(--fs-a);line-height:1.45;opacity:0;pointer-events:none;transition:opacity .15s}
 .chara-bubble.show{opacity:1}
 /* speech */
-.speech-name-img{display:inline-block;height:20px;width:auto;image-rendering:pixelated;margin-bottom:8px}
-.speech-bubble{background-image:url(parts/P-10_speech.png);background-size:100% 100%;background-repeat:no-repeat;padding:24px 26px 32px}
-.speech-bubble p{font-size:var(--fs-b);line-height:1.7}
 .schedule{list-style:none}
 .schedule li{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--sub);font-size:var(--fs-s)}
 .schedule b{font-family:var(--dot);font-weight:400;white-space:nowrap;font-size:var(--fs-l)}
@@ -79,7 +79,7 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .pickup-face{display:block;width:100%;text-align:left;padding:0;margin-top:8px}
 .pickup-face img{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;image-rendering:pixelated}
 .pickup-t{display:block;font-family:var(--dot);font-size:var(--fs-h);line-height:1.35;margin-top:8px}
-.pickup-d{display:block;font-size:var(--fs-s)}
+.pickup-d{display:block;font-size:var(--fs-b);line-height:1.7}
 .pickup-face{text-decoration:none;color:inherit}
 .go{display:block;font-family:var(--dot);font-size:var(--fs-a);line-height:1.45;color:var(--pink);margin-top:4px}
 /* bottom nav */
@@ -99,7 +99,7 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .feature{margin:10px 0 0}
 .feature img{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;image-rendering:pixelated}
 .feature .t{font-family:var(--dot);font-size:var(--fs-h);line-height:1.35;margin-top:8px}
-.feature .d{font-size:var(--fs-s)}
+.feature .d{font-size:var(--fs-b);line-height:1.7}
 .feature a{text-decoration:none;color:inherit;display:block}
 .shelf-list{margin:0}
 .shelf-row{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--sub)}
@@ -118,6 +118,8 @@ a.shelf-row{text-decoration:none;color:inherit}
 .yt-btn:active{transform:translate(2px,2px)}
 .yt-play{color:#FF0033;font-size:13px}
 .news{list-style:none}.news li{padding:8px 0;border-bottom:1px solid var(--sub);font-size:var(--fs-s)}.news b{font-family:var(--dot);font-weight:400;display:block;font-size:var(--fs-l)}
+.news li.top{font-size:var(--fs-b);line-height:1.7}
+.news li.top b{font-size:var(--fs-t)}
 footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot);font-size:var(--fs-f);line-height:1.6;text-align:center}
 /* opening hero */
 #hero{position:fixed;inset:0;max-width:430px;margin:0 auto;z-index:100;background-color:var(--bg);background-image:url(parts/P-02_hero.png);background-size:cover;background-position:center top;display:flex;flex-direction:column;transition:opacity .25s}
@@ -128,7 +130,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 .hero-logo-img{width:78%;max-width:304px;height:auto;image-rendering:pixelated}
 .hero-catch{font-family:var(--dot);font-size:var(--fs-h);line-height:1.35}
-.hero-sub{font-size:var(--fs-s)}
+.hero-sub{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4}
 .hero-chara{width:120px;image-rendering:pixelated;animation:heroBob 2.4s ease-in-out infinite}
 @keyframes heroBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes heroHop{0%{transform:translateY(0)}35%{transform:translateY(-19px)}60%{transform:translateY(0)}80%{transform:translateY(-8px)}100%{transform:translateY(0)}}
@@ -172,7 +174,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <img class="hero-logo-img" src="parts/P-01_logo.png" alt="八乙女さきや">
     <div>
       <div class="hero-catch">ピクセルのダイナーへ、ようこそ。</div>
-      <div class="hero-sub">毎晩22:00〜 Mirrativ で配信中</div>
+      <div class="hero-sub" id="heroSub"></div>
     </div>
     <img class="hero-chara" src="img/chara-stand.webp" alt="八乙女さきや ちびキャラ">
     <button class="hero-main" id="heroEnter"><img src="parts/P-12_enter.png" alt="はいってみる"></button>
@@ -202,12 +204,10 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <img class="chip-pic" src="parts/P-08b_status.png" alt="ステータス">
     <div class="status-head">
       <img src="img/chara.webp" alt="八乙女さきや">
-      <div><div class="status-name">八乙女さきや</div><div class="status-state">■ 配信の準備中だよ</div></div>
+      <div><div class="status-name">八乙女さきや</div><div class="status-state" id="statusState"></div></div>
     </div>
     <div class="datetime"><span class="js-date">----/--/--</span> <span class="js-weekday">-</span> ／ <span class="js-time hm">--:--</span></div>
-    <ul class="rows">
-      <li><b>今夜の配信</b><span>22:00〜 Mirrativ</span></li>
-    </ul>
+    <ul class="rows" id="statusRows"></ul>
   </div>
 
   <div class="sec">
@@ -228,37 +228,22 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 
   <section class="pickup sec">
     <img class="chip-pic" src="parts/P-08b_pickup.png" alt="ピックアップ">
-    <a class="pickup-face" href="https://sakiyayoi.github.io/kanidopa-preview/" target="_blank" rel="noopener" aria-label="ピックアップ：カニドパ！">
-      <img src="img/work-kanidopa.webp" alt="カニドパ！">
-      <span class="pickup-t">カニドパ！</span>
-      <span class="pickup-d">カニを増やして収穫！セッション型インクリメンタル（公開中・更新中）</span>
-      <span class="go">あそぶ →</span>
-    </a>
+    <div id="pickupHome"></div>
   </section>
-
-  <div class="speech-wrap sec">
-    <img class="speech-name-img" src="parts/P-16_mio.png" alt="ミオ">
-    <div class="speech-bubble"><p>こんにちは、ミオだよ。12月はさきやのお誕生月。お部屋で歩いているさきやを見つけたら、タップしたり、摘んだりしてみてね。</p></div>
-  </div>
 </section>
 
 <!-- STREAM -->
 <section class="tab" id="tab-stream" aria-label="配信">
   <div class="sec">
     <img class="onair-img" src="parts/P-13_on_air.png" alt="ON AIR 準備中">
-    <div class="lead-time">毎晩 22:00〜</div>
-    <p class="tx-s mt8">雑談・ゲーム・歌。Mirrativで毎晩22:00〜（日本時間）配信しています。見るだけ・コメントだけ大歓迎。</p>
-    <a class="big-btn-img" href="https://www.mirrativ.com/user/150564080" target="_blank" rel="noopener"><img src="parts/P-17_mirrativ.png" alt="Mirrativ で会いにいく"></a>
-    <a class="yt-btn" href="https://www.youtube.com/@yaotome_sakiya" target="_blank" rel="noopener"><span class="yt-play">▶</span>YouTube｜切り抜きShortsをみる</a>
+    <div class="lead-time" id="streamTime"></div>
+    <p class="tx-b mt8" id="streamIntro"></p>
+    <a class="big-btn-img" id="mirrativBtn" target="_blank" rel="noopener"><img src="parts/P-17_mirrativ.png" alt="Mirrativ で会いにいく"></a>
+    <a class="yt-btn" id="ytBtn" target="_blank" rel="noopener"><span class="yt-play">▶</span><span id="ytLabel"></span></a>
   </div>
   <div class="sec">
     <img class="gift-head" src="parts/P-05_gift_feature.png" alt="ギフトランキング 結果報告">
-    <p class="tx-s my8">ミラティブ 12月回｜お誕生月企画 その1<br>サンタ衣装、獲得できました！応援してくれたみんな、本当にありがとう。</p>
-    <ul class="schedule">
-      <li><b>12/9</b><span>ギフラン最終日｜サンタ衣装を獲得しました！</span></li>
-    </ul>
-    <div class="sec-sub">結果報告</div>
-    <p class="tx-s my8">たくさんの応援、本当にありがとうございました！みんなのおかげで、目標のサンタ衣装を獲得できました。</p>
+    <div id="giftBody"></div>
   </div>
 </section>
 
@@ -266,34 +251,16 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 <section class="tab" id="tab-works" aria-label="作品">
   <div class="sec">
     <img class="chip-pic" src="parts/P-08b_pickup.png" alt="ピックアップ">
-    <article class="feature">
-      <a href="https://sakiyayoi.github.io/kanidopa-preview/" target="_blank" rel="noopener" aria-label="カニドパ！">
-        <img src="img/work-kanidopa.webp" alt="カニドパ！">
-        <div class="t">カニドパ！</div>
-        <div class="d">カニを増やして収穫！セッション型インクリメンタル（公開中・更新中）</div>
-        <div class="go">あそぶ →</div>
-      </a>
-    </article>
+    <article class="feature" id="worksFeature"></article>
   </div>
 
   <div class="sec">
     <img class="chip-pic" src="parts/P-08b_game.png" alt="ゲーム">
-    <div class="shelf-list">
-      <a class="shelf-row" href="https://sakiyayoi.github.io/kanidopa-preview/" target="_blank" rel="noopener"><img src="img/work-kanidopa.webp" alt="カニドパ！"><div><div class="t">カニドパ！</div><div class="d">カニを増やして収穫！セッション型インクリメンタル</div></div><span class="go">あそぶ →</span></a>
-      <a class="shelf-row" href="https://sakiyayoi.github.io/streamer-life-slot/" target="_blank" rel="noopener"><img src="img/work-slot.webp" alt="配信者人生スロット"><div><div class="t">配信者人生スロット</div><div class="d">配信者育成スロット（90日間の配信生活）</div></div><span class="go">あそぶ →</span></a>
-      <a class="shelf-row" href="https://sakiyayoi.github.io/usagori3d/" target="_blank" rel="noopener"><img src="img/work-usagori.webp" alt="うさぎ、ゴリラを殴る。3D"><div><div class="t">うさぎ、ゴリラを殴る。3D</div><div class="d">巨大ゴリラと75秒ボス戦</div></div><span class="go">あそぶ →</span></a>
-      <a class="shelf-row" href="https://sakiyayoi.github.io/chodoii-yukagen/" target="_blank" rel="noopener"><img src="img/work-yukagen.webp" alt="ちょうどいい湯かげん"><div><div class="t">ちょうどいい湯かげん</div><div class="d">お湯の温度を合わせる</div></div><span class="go">あそぶ →</span></a>
-      <a class="shelf-row" href="https://sakiyayoi.github.io/fairytale-type16/" target="_blank" rel="noopener"><img src="img/work-fairytale.webp" alt="童話キャラ16タイプ診断"><div><div class="t">童話キャラ16タイプ診断</div><div class="d">20問でわかる童話診断</div></div><span class="go">あそぶ →</span></a>
-      <a class="shelf-row" href="https://sakiyayoi.github.io/ebi-kani/" target="_blank" rel="noopener"><img src="img/work-ebi.webp" alt="EBI KANI?"><div><div class="t">EBI KANI?</div><div class="d">写真でエビかカニかを判定する裁判ゲーム</div></div><span class="go">あそぶ →</span></a>
-      <a class="shelf-row" href="https://sakiyayoi.github.io/sakiya-crab-flight-play/" target="_blank" rel="noopener"><img src="img/work-kani.webp" alt="カニ飛ばし"><div><div class="t">カニ飛ばし</div><div class="d">カニをぶっ飛ばすゲーム（試作中）</div></div><span class="go">あそぶ →</span></a>
-    </div>
+    <div class="shelf-list" id="gamesShelf"></div>
   </div>
   <div class="sec">
     <img class="chip-pic" src="parts/P-08b_music.png" alt="曲">
-    <div class="shelf-list">
-      <a class="shelf-row" href="https://youtube.com/watch?v=i6zgNb9RhZI" target="_blank" rel="noopener"><img src="img/work-anniv.webp" alt="そばにいて"><div><div class="t">そばにいて</div><div class="d">最新の歌ってみた／AIソング（MV）</div></div><span class="go">きく →</span></a>
-      <a class="shelf-row" href="https://youtube.com/watch?v=ABf9efnTBhI" target="_blank" rel="noopener"><img src="img/work-ai.webp" alt="空っぽの愛"><div><div class="t">空っぽの愛</div><div class="d">AI SONG</div></div><span class="go">きく →</span></a>
-    </div>
+    <div class="shelf-list" id="musicShelf"></div>
   </div>
 </section>
 
@@ -301,25 +268,13 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 <section class="tab" id="tab-news" aria-label="お知らせ">
   <div class="sec">
     <img class="chip-pic" src="parts/P-08b_news.png" alt="お知らせ">
-    <ul class="news">
-      <li><b>2026.12.09</b>ギフラン（Mirrativ ギフトランキング 12月回）でサンタ衣装を獲得しました！応援ありがとうございました</li>
-      <li><b>2026.12.06</b>ゲーム「カニドパ！」を公開しました</li>
-      <li><b>2026.12.03</b>ゲーム「配信者人生スロット」を公開しました</li>
-      <li><b>2026.11.23</b>ゲーム「うさぎ、ゴリラを殴る。3D」を公開しました</li>
-      <li><b>2026.11.23</b>診断「童話キャラ16タイプ診断」を公開しました</li>
-      <li><b>2026.11.18</b>ゲーム「ちょうどいい湯かげん」を公開しました</li>
-    </ul>
+    <ul class="news" id="newsList"></ul>
   </div>
   <div class="sec" id="profile">
     <img class="chip-pic" src="parts/P-08b_profile.png" alt="プロフィール">
-    <div class="prof-name">八乙女さきや（やおとめ さきや）</div>
-    <p class="tx-s mt8">Mirrativ 毎晩22時から配信。騒がしいかと思えば、しっかりお話も聞いている変なお兄さん。よく叫びよく笑う！みんなで一緒に何でも楽しみたい！</p>
-    <ul class="rows" style="margin-top:8px">
-      <li><b>活動</b><span>Mirrativ（毎晩22時）／ YouTube ／ X</span></li>
-      <li><b>合言葉</b><span>やにかすおとめ</span></li>
-      <li><b>とくいなこと</b><span>声と喋り／場をまとめる／療育の知識</span></li>
-      <li><b>すきなもの</b><span>うたうこと／おしゃべり／みんなとあそぶこと</span></li>
-    </ul>
+    <div class="prof-name" id="profName"></div>
+    <p class="tx-b mt8" id="profIntro"></p>
+    <ul class="rows" id="profRows" style="margin-top:8px"></ul>
   </div>
 </section>
 
@@ -374,6 +329,143 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 
 <script>
 (function(){
+  var SITE={
+    stream:{timeLabel:'毎晩 22:00〜',heroSub:'毎晩22:00〜 Mirrativ で配信中',intro:'雑談・ゲーム・歌。Mirrativで毎晩22:00〜（日本時間）配信しています。見るだけ・コメントだけ大歓迎。',mirrativUrl:'https://www.mirrativ.com/user/150564080',youtubeUrl:'https://www.youtube.com/@yaotome_sakiya',youtubeLabel:'YouTube｜切り抜きShortsをみる'},
+    status:{state:'■ 配信の準備中だよ',rows:[{label:'今夜の配信',value:'22:00〜 Mirrativ',hot:true}]},
+    pickup:{title:'カニドパ！',desc:'カニを増やして収穫！セッション型インクリメンタル（公開中・更新中）',url:'https://sakiyayoi.github.io/kanidopa-preview/',img:'img/work-kanidopa.webp',cta:'あそぶ →'},
+    gift:{meta:'ミラティブ 12月回｜お誕生月企画 その1',result:'サンタ衣装、獲得できました！応援してくれたみんな、本当にありがとう。',schedule:[{date:'12/9',text:'ギフラン最終日｜サンタ衣装を獲得しました！'}],subhead:'結果報告',thanks:'たくさんの応援、本当にありがとうございました！みんなのおかげで、目標のサンタ衣装を獲得できました。'},
+    works:{
+      games:[
+        {title:'カニドパ！',desc:'カニを増やして収穫！セッション型インクリメンタル',url:'https://sakiyayoi.github.io/kanidopa-preview/',img:'img/work-kanidopa.webp',cta:'あそぶ →'},
+        {title:'配信者人生スロット',desc:'配信者育成スロット（90日間の配信生活）',url:'https://sakiyayoi.github.io/streamer-life-slot/',img:'img/work-slot.webp',cta:'あそぶ →'},
+        {title:'うさぎ、ゴリラを殴る。3D',desc:'巨大ゴリラと75秒ボス戦',url:'https://sakiyayoi.github.io/usagori3d/',img:'img/work-usagori.webp',cta:'あそぶ →'},
+        {title:'ちょうどいい湯かげん',desc:'お湯の温度を合わせる',url:'https://sakiyayoi.github.io/chodoii-yukagen/',img:'img/work-yukagen.webp',cta:'あそぶ →'},
+        {title:'童話キャラ16タイプ診断',desc:'20問でわかる童話診断',url:'https://sakiyayoi.github.io/fairytale-type16/',img:'img/work-fairytale.webp',cta:'あそぶ →'},
+        {title:'EBI KANI?',desc:'写真でエビかカニかを判定する裁判ゲーム',url:'https://sakiyayoi.github.io/ebi-kani/',img:'img/work-ebi.webp',cta:'あそぶ →'},
+        {title:'カニ飛ばし',desc:'カニをぶっ飛ばすゲーム（試作中）',url:'https://sakiyayoi.github.io/sakiya-crab-flight-play/',img:'img/work-kani.webp',cta:'あそぶ →'}
+      ],
+      music:[
+        {title:'そばにいて',desc:'最新の歌ってみた／AIソング（MV）',url:'https://youtube.com/watch?v=i6zgNb9RhZI',img:'img/work-anniv.webp',cta:'きく →'},
+        {title:'空っぽの愛',desc:'AI SONG',url:'https://youtube.com/watch?v=ABf9efnTBhI',img:'img/work-ai.webp',cta:'きく →'}
+      ]
+    },
+    news:[
+      {date:'2026.12.09',text:'ギフラン（Mirrativ ギフトランキング 12月回）でサンタ衣装を獲得しました！応援ありがとうございました'},
+      {date:'2026.12.06',text:'ゲーム「カニドパ！」を公開しました'},
+      {date:'2026.12.03',text:'ゲーム「配信者人生スロット」を公開しました'},
+      {date:'2026.11.23',text:'ゲーム「うさぎ、ゴリラを殴る。3D」を公開しました'},
+      {date:'2026.11.23',text:'診断「童話キャラ16タイプ診断」を公開しました'},
+      {date:'2026.11.18',text:'ゲーム「ちょうどいい湯かげん」を公開しました'}
+    ],
+    profile:{name:'八乙女さきや（やおとめ さきや）',intro:'Mirrativ 毎晩22時から配信。騒がしいかと思えば、しっかりお話も聞いている変なお兄さん。よく叫びよく笑う！みんなで一緒に何でも楽しみたい！',rows:[
+      {label:'活動',value:'Mirrativ（毎晩22時）／ YouTube ／ X'},
+      {label:'合言葉',value:'やにかすおとめ'},
+      {label:'とくいなこと',value:'声と喋り／場をまとめる／療育の知識'},
+      {label:'すきなもの',value:'うたうこと／おしゃべり／みんなとあそぶこと'}
+    ]}
+  };
+
+  function siteElement(tag, className, text){
+    var element=document.createElement(tag);
+    if(className) element.className=className;
+    if(text!==undefined) element.textContent=text;
+    return element;
+  }
+
+  function siteLink(item, className){
+    var link=siteElement('a',className);
+    var image=siteElement('img');
+    link.href=item.url;
+    link.target='_blank';
+    link.rel='noopener';
+    image.src=item.img;
+    image.alt=item.title;
+    link.append(image);
+    return link;
+  }
+
+  function renderRows(container, rows){
+    container.replaceChildren();
+    rows.forEach(function(row){
+      var li=siteElement('li');
+      li.append(siteElement('b','',row.label),siteElement('span',row.hot?'v-hot':'',row.value));
+      container.append(li);
+    });
+  }
+
+  function renderShelf(container, items){
+    container.replaceChildren();
+    items.forEach(function(item){
+      var link=siteLink(item,'shelf-row');
+      var details=siteElement('div');
+      details.append(siteElement('div','t',item.title),siteElement('div','d',item.desc));
+      link.append(details,siteElement('span','go',item.cta));
+      container.append(link);
+    });
+  }
+
+  function renderSite(){
+    var stream=SITE.stream, status=SITE.status, pickup=SITE.pickup;
+    var gift=SITE.gift, profile=SITE.profile;
+    function byId(id){return document.getElementById(id)}
+
+    byId('heroSub').textContent=stream.heroSub;
+    byId('streamTime').textContent=stream.timeLabel;
+    byId('streamIntro').textContent=stream.intro;
+    byId('mirrativBtn').href=stream.mirrativUrl;
+    byId('ytBtn').href=stream.youtubeUrl;
+    byId('ytLabel').textContent=stream.youtubeLabel;
+
+    byId('statusState').textContent=status.state;
+    renderRows(byId('statusRows'),status.rows);
+
+    var home=byId('pickupHome');
+    home.replaceChildren();
+    var face=siteLink(pickup,'pickup-face');
+    face.setAttribute('aria-label','ピックアップ：'+pickup.title);
+    face.append(siteElement('span','pickup-t',pickup.title),
+      siteElement('span','pickup-d',pickup.desc),siteElement('span','go',pickup.cta));
+    home.append(face);
+
+    var works=byId('worksFeature');
+    works.replaceChildren();
+    var feature=siteLink(pickup);
+    feature.setAttribute('aria-label',pickup.title);
+    feature.append(siteElement('div','t',pickup.title),
+      siteElement('div','d',pickup.desc),siteElement('div','go',pickup.cta));
+    works.append(feature);
+    renderShelf(byId('gamesShelf'),SITE.works.games);
+    renderShelf(byId('musicShelf'),SITE.works.music);
+
+    var giftBody=byId('giftBody');
+    giftBody.replaceChildren();
+    var schedule=siteElement('ul','schedule');
+    gift.schedule.forEach(function(entry){
+      var li=siteElement('li');
+      li.append(siteElement('b','',entry.date),siteElement('span','',entry.text));
+      schedule.append(li);
+    });
+    giftBody.append(siteElement('p','tx-s my8',gift.meta),
+      siteElement('p','topic-line my8',gift.result),schedule,
+      siteElement('div','sec-sub',gift.subhead),siteElement('p','tx-b my8',gift.thanks));
+
+    var news=byId('newsList');
+    news.replaceChildren();
+    SITE.news.forEach(function(entry,index){
+      var li=siteElement('li',index===0?'top':'');
+      li.append(siteElement('b','',entry.date),document.createTextNode(entry.text));
+      news.append(li);
+    });
+
+    byId('profName').textContent=profile.name;
+    byId('profIntro').textContent=profile.intro;
+    renderRows(byId('profRows'),profile.rows);
+  }
+
+  window.SITE=SITE;
+  window.renderSite=renderSite;
+  renderSite();
+
   var tabs={home:1,stream:1,works:1,news:1,room:1};
   function show(name){
     if(!tabs[name]) name='home';
