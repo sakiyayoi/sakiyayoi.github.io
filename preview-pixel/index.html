@@ -30,6 +30,7 @@ img{max-width:100%}
 .tx-b{font-size:var(--fs-b);line-height:1.7}
 .topic-line{font-family:var(--dot);font-size:var(--fs-h);line-height:1.35}
 .mt8{margin-top:8px}
+.plate{background:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);padding:12px}
 .my8{margin:8px 0}
 .lead-time{font-family:var(--dot);font-size:var(--fs-d1);line-height:1.25}
 .prof-name{font-family:var(--dot);font-size:var(--fs-h);line-height:1.35}
@@ -45,7 +46,7 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .about-panel{display:none;max-width:430px;margin:0 auto;padding:0 16px 16px}
 .about-panel.open{display:block}
 .about-panel .inner{background:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);padding:12px;font-size:var(--fs-b);line-height:1.7}
-.about-panel h2{font-family:var(--dot);font-size:var(--fs-h);line-height:1.35;margin-bottom:8px}
+.about-panel h2{font-family:var(--dot);font-size:var(--fs-d1);line-height:1.35;margin-bottom:8px}
 /* status */
 .status-head{display:flex;gap:12px;align-items:center}
 .status-head img{width:36px;height:36px;object-fit:cover;border:1px solid var(--ink);image-rendering:pixelated;background:var(--sub)}
@@ -59,7 +60,7 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .rows li .v-hot{font-family:var(--dot);font-size:var(--fs-t);color:var(--pink)}
 /* room */
 .room-bleed{margin:10px -16px 0}
-.room-note{font-size:var(--fs-s);margin-top:12px}
+.room-note{font-size:var(--fs-s);margin-top:12px;background:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);padding:10px 12px}
 .room-stage{position:relative;background:var(--sub)}
 .room-bg{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;image-rendering:pixelated}
 .home-decor{position:absolute;z-index:0;pointer-events:none}
@@ -108,7 +109,7 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .feature .d{font-size:var(--fs-b);line-height:1.7}
 .feature a{text-decoration:none;color:inherit;display:block}
 .shelf-list{margin:0}
-.shelf-row{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--sub)}
+.shelf-row{display:flex;gap:12px;align-items:center;padding:8px 10px;background:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);margin-bottom:10px;}
 .shelf-row img{width:56px;height:42px;object-fit:cover;flex:0 0 auto;image-rendering:pixelated}
 .shelf-row .t{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4}
 .shelf-row .d{font-size:var(--fs-s)}
@@ -123,7 +124,7 @@ a.shelf-row{text-decoration:none;color:inherit}
 .yt-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);padding:12px;font-family:var(--dot);font-size:var(--fs-t);text-decoration:none;color:inherit;margin:0 0 18px}
 .yt-btn:active{transform:translate(2px,2px)}
 .yt-play{color:#FF0033;font-size:13px}
-.news{list-style:none}.news li{padding:8px 0;border-bottom:1px solid var(--sub);font-size:var(--fs-s)}.news b{font-family:var(--dot);font-weight:400;display:block;font-size:var(--fs-l)}
+.news{list-style:none}.news li{padding:10px 12px;margin-bottom:10px;background:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);font-size:var(--fs-s)}.news b{font-family:var(--dot);font-weight:400;display:inline-block;background:var(--pink);color:#fff;padding:1px 8px;margin-bottom:4px;font-size:var(--fs-l)}
 .news li.top{font-size:var(--fs-b);line-height:1.7}
 .news li.top b{font-size:var(--fs-t)}
 footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot);font-size:var(--fs-f);line-height:1.6;text-align:center}
@@ -135,6 +136,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .hero-open{width:132px;height:auto;image-rendering:pixelated;animation:blink 1.2s steps(2,start) infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 .hero-logo-img{width:78%;max-width:304px;height:auto;image-rendering:pixelated}
+.hero-plate{background:rgba(255,255,255,.85);border:1px solid var(--ink);box-shadow:var(--shadow);padding:8px 14px}
 .hero-catch{font-family:var(--dot);font-size:var(--fs-h);line-height:1.35}
 .hero-sub{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4}
 .hero-chara{width:120px;image-rendering:pixelated;animation:heroBob 2.4s ease-in-out infinite}
@@ -178,7 +180,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   <div class="hero-in">
     <img class="hero-open" src="parts/P-11_open.png" alt="OPEN">
     <img class="hero-logo-img" src="parts/P-01_logo.png" alt="八乙女さきや">
-    <div>
+    <div class="hero-plate">
       <div class="hero-catch">ピクセルのダイナーへ、ようこそ。</div>
       <div class="hero-sub" id="heroSub"></div>
     </div>
@@ -208,12 +210,14 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 <section class="tab active" id="tab-home" aria-label="ホーム">
   <div class="sec">
     <img class="chip-pic" src="parts/P-08b_status.png" alt="ステータス">
-    <div class="status-head">
-      <img src="img/chara.webp" alt="八乙女さきや">
-      <div><div class="status-name">八乙女さきや</div><div class="status-state" id="statusState"></div></div>
+    <div class="plate">
+      <div class="status-head">
+        <img src="img/chara.webp" alt="八乙女さきや">
+        <div><div class="status-name">八乙女さきや</div><div class="status-state" id="statusState"></div></div>
+      </div>
+      <div class="datetime"><span class="js-date">----/--/--</span> <span class="js-weekday">-</span> ／ <span class="js-time hm">--:--</span></div>
+      <ul class="rows" id="statusRows"></ul>
     </div>
-    <div class="datetime"><span class="js-date">----/--/--</span> <span class="js-weekday">-</span> ／ <span class="js-time hm">--:--</span></div>
-    <ul class="rows" id="statusRows"></ul>
   </div>
 
   <div class="sec">
@@ -242,13 +246,13 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   <div class="sec">
     <img class="onair-img" src="parts/P-13_on_air.png" alt="ON AIR">
     <div class="lead-time" id="streamTime"></div>
-    <p class="tx-b mt8" id="streamIntro"></p>
+    <p class="tx-b mt8 plate" id="streamIntro"></p>
     <a class="big-btn-img" id="mirrativBtn" target="_blank" rel="noopener"><img src="parts/P-17_mirrativ.png" alt="Mirrativ で会いにいく"></a>
     <a class="yt-btn" id="ytBtn" target="_blank" rel="noopener"><span class="yt-play">▶</span><span id="ytLabel"></span></a>
   </div>
   <div class="sec">
     <span class="gift-shine gift-pop"><img class="gift-head" src="parts/P-05_gift_feature.png" alt="ギフトランキング 結果報告"></span>
-    <div id="giftBody"></div>
+    <div class="plate" id="giftBody"></div>
   </div>
 </section>
 
@@ -277,9 +281,11 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   </div>
   <div class="sec" id="profile">
     <img class="chip-pic" src="parts/P-08b_profile.png" alt="プロフィール">
-    <div class="prof-name" id="profName"></div>
-    <p class="tx-b mt8" id="profIntro"></p>
-    <ul class="rows" id="profRows" style="margin-top:8px"></ul>
+    <div class="plate">
+      <div class="prof-name" id="profName"></div>
+      <p class="tx-b mt8" id="profIntro"></p>
+      <ul class="rows" id="profRows" style="margin-top:8px"></ul>
+    </div>
   </div>
 </section>
 
