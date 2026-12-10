@@ -179,6 +179,17 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .poster-dots button::after{content:'';width:6px;height:6px;border-radius:99px;background:#e0d0ea;transition:width .2s,background .2s}
 .poster-dots button.on::after{width:15px;background:var(--pink)}
 @media (prefers-reduced-motion:reduce){.tab.active{animation:none}.hero-open{animation:none}.hero-chara,.hero-chara.hopping{animation:none}.gift-pop{animation:none}.gift-banner::after,.gift-shine::after{animation:none;opacity:0}}
+.sns-row{display:flex;gap:8px;margin-top:12px}
+.sns-btn{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:8px 4px;border:1px solid var(--ink);box-shadow:var(--shadow);text-decoration:none;font-family:var(--dot);font-size:var(--fs-t);line-height:1.3;text-align:center}
+.sns-btn:active{transform:translate(2px,2px)}
+.sns-btn img{width:100%;display:block;image-rendering:pixelated}
+.sns-btn .sns-mark{font-size:var(--fs-n);line-height:1.2}
+.sns-btn .sns-sub{font-size:var(--fs-n);line-height:1.2}
+.sns-mirrativ{background:var(--pink);color:#fff}
+.sns-youtube{background:#fff;color:var(--ink)}
+.sns-youtube .sns-mark{color:#FF0033}
+.sns-x{background:var(--ink);color:#fff}
+.sns-btn.sns-img{padding:0;border:none;box-shadow:none;background:transparent;min-height:0}
 </style>
 </head>
 <body>
@@ -226,6 +237,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       <div class="datetime"><span class="js-date">----/--/--</span> <span class="js-weekday">-</span> ／ <span class="js-time hm">--:--</span></div>
       <ul class="rows" id="statusRows"></ul>
     </div>
+    <div class="sns-row" id="snsRow"></div>
   </div>
 
   <div class="sec">
@@ -354,7 +366,12 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 <script>
 (function(){
   var SITE={
-    stream:{timeLabel:'毎晩 22:00〜',heroSub:'毎晩22:00〜 Mirrativ で配信中',intro:'雑談・ゲーム・歌。見るだけ・コメントだけ大歓迎。',mirrativUrl:'https://www.mirrativ.com/user/150564080',youtubeUrl:'https://www.youtube.com/@yaotome_sakiya',youtubeLabel:'YouTube｜切り抜きShortsをみる'},
+    stream:{timeLabel:'毎晩 22:00〜',heroSub:'毎晩22:00〜 Mirrativ で配信中',intro:'雑談・ゲーム・歌。見るだけ・コメントだけ大歓迎。',youtubeLabel:'YouTube｜切り抜きShortsをみる'},
+    sns:[
+      {id:'mirrativ',label:'Mirrativ',sub:'まいにち配信',mark:'▶',url:'https://www.mirrativ.com/user/150564080',img:'parts/P-21_sns_mirrativ.png',alt:'Mirrativ のプロフィールを開く'},
+      {id:'youtube',label:'YouTube',sub:'切り抜きShorts',mark:'▶',url:'https://www.youtube.com/@yaotome_sakiya',img:'parts/P-22_sns_youtube.png',alt:'YouTube チャンネルを開く'},
+      {id:'x',label:'X',sub:'@sakiyacha',mark:'',url:'https://x.com/sakiyacha',img:'parts/P-23_sns_x.png',alt:'X のプロフィールを開く'}
+    ],
     status:{state:'■ 毎日配信中だよ',rows:[{label:'今夜の配信',value:'22:00〜 Mirrativ',hot:true}]},
     pickup:{title:'カニドパ！',desc:'カニを増やして収穫！セッション型インクリメンタル（公開中・更新中）',url:'https://sakiyayoi.github.io/kanidopa-preview/',img:'img/work-kanidopa.webp',cta:'あそぶ →'},
     gift:{meta:'ミラティブ 12月回｜お誕生月企画 その1',result:'サンタ衣装、獲得できました！応援してくれたみんな、本当にありがとう。',schedule:[{date:'12/9',text:'ギフラン最終日｜サンタ衣装を獲得しました！'}],subhead:'結果報告',thanks:'たくさんの応援、本当にありがとうございました！みんなのおかげで、目標のサンタ衣装を獲得できました。'},
@@ -436,8 +453,30 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     byId('heroSub').textContent=stream.heroSub;
     byId('streamTime').textContent=stream.timeLabel;
     byId('streamIntro').textContent=stream.intro;
-    byId('mirrativBtn').href=stream.mirrativUrl;
-    byId('ytBtn').href=stream.youtubeUrl;
+    var snsById={};
+    SITE.sns.forEach(function(s){snsById[s.id]=s});
+    byId('mirrativBtn').href=snsById.mirrativ.url;
+    byId('ytBtn').href=snsById.youtube.url;
+    var snsRow=byId('snsRow');
+    snsRow.replaceChildren();
+    SITE.sns.forEach(function(s){
+      var a=siteElement('a','sns-btn sns-'+s.id);
+      a.href=s.url;
+      a.target='_blank';
+      a.rel='noopener';
+      a.setAttribute('aria-label',s.alt);
+      if(s.img){
+        a.classList.add('sns-img');
+        var im=siteElement('img');
+        im.src=s.img;
+        im.alt=s.label;
+        a.append(im);
+      }else{
+        if(s.mark) a.append(siteElement('span','sns-mark',s.mark));
+        a.append(siteElement('span','',s.label),siteElement('span','sns-sub',s.sub));
+      }
+      snsRow.append(a);
+    });
     byId('ytLabel').textContent=stream.youtubeLabel;
 
     byId('statusState').textContent=status.state;
