@@ -549,6 +549,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   var SHEETS={
     walk:{src:'img/chara-walk.webp', n:4},
     pinch:{src:'img/chara-pinch.webp',n:2},
+    dizzy:{src:'img/chara-dizzy.webp',n:2},
     idle:{src:'img/chara-idle.webp', n:2},
     wave:{src:'img/chara-wave.webp',n:2},
     stretch:{src:'img/chara-stretch.webp',n:2},
@@ -681,6 +682,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       case 'land':
         var landDuration=this.landBig?0.2:0.14;
         if(this.landSpin&&previousT<landDuration&&this.fxT>=landDuration) this.say('dizzy');
+        if(this.landSpin&&this.fxT>=landDuration+0.52&&this.sheet!=='dizzy'){ this.setSheet('dizzy'); this.setFrame(0); }
         if(this.fxT>=landDuration+(this.landSpin?0.52+0.7:0)) this.enterPause(now,1+Math.random()*2.2);
         break;
       case 'wave':
@@ -830,9 +832,12 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
         if(landT>0.52){
           var dizzyT=landT-0.52;
           dizzySway=Math.sin(dizzyT*2*Math.PI/0.24)*7*(1-dizzyT/0.7);
+          if(this.sheet==='dizzy') this.setFrame(dizzySway>=0?0:1);
         }
       }
     }
+    var wantOrigin=(this.fx==='land'&&this.landSpin&&(this.fxT-(this.landBig?0.2:0.14))>=0)?'50% 51%':'';
+    if(this.el.style.transformOrigin!==wantOrigin) this.el.style.transformOrigin=wantOrigin;
     this.lastTy=bobY+jy+this.liftY;
     var rotation=lean+grabSway+spinAngle+dizzySway;
     this.el.style.transform='translateX('+this.x.toFixed(1)+'px) translateY('+this.lastTy.toFixed(1)+'px) rotate('+rotation.toFixed(2)+'deg) scale('+(this.face*sxK).toFixed(3)+','+syK.toFixed(3)+')';
