@@ -19,11 +19,17 @@ a{color:inherit}
 img{max-width:100%}
 .dot{font-family:var(--dot)}
 .chip-pic{height:28px;width:auto;image-rendering:pixelated;display:inline-block;vertical-align:middle}
-.sec{margin-bottom:28px}
+.sec{margin-bottom:28px;position:relative}
 .sec + .sec{border-top:2px dashed rgba(43,43,51,.28);padding-top:20px}
 .sec > .chip-pic{display:block;margin-bottom:10px}
 .sec-h{font-family:var(--dot);font-size:var(--fs-d1);line-height:1.25;margin-bottom:10px}
 .sec-h::before{content:'■';color:var(--pink);margin-right:6px}
+.deco{position:absolute;image-rendering:pixelated;pointer-events:none;z-index:2}
+.deco-chip{top:4px;right:2px;width:20px;height:20px}
+.deco-corner{top:30px;right:-3px;width:22px;height:22px}
+.band-div{display:block;width:100%;height:auto;image-rendering:pixelated;margin:0 0 20px}
+.plate-ribbon{position:relative}
+.plate-bow{position:absolute;top:-12px;right:-8px;width:38px;height:38px;image-rendering:pixelated;pointer-events:none;z-index:2}
 .sec-sub{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4;margin-top:16px}
 .sec-sub::before{content:'■';color:var(--pink);margin-right:6px}
 .tx-s{font-size:var(--fs-s);line-height:1.6}
@@ -128,6 +134,7 @@ a.shelf-row{text-decoration:none;color:inherit}
 .news li.top{font-size:var(--fs-b);line-height:1.7}
 .news li.top b{font-size:var(--fs-t)}
 footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot);font-size:var(--fs-f);line-height:1.6;text-align:center}
+.foot-band{display:block;width:100%;height:auto;image-rendering:pixelated;margin:0 auto 10px}
 /* opening hero */
 #hero{position:fixed;inset:0;max-width:430px;margin:0 auto;z-index:100;background-color:var(--bg);background-image:url(parts/P-02_hero.png);background-size:cover;background-position:center top;display:flex;flex-direction:column;transition:opacity .25s}
 #hero.hide{opacity:0;pointer-events:none}
@@ -210,7 +217,8 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 <section class="tab active" id="tab-home" aria-label="ホーム">
   <div class="sec">
     <img class="chip-pic" src="parts/P-08b_status.png" alt="ステータス">
-    <div class="plate">
+    <div class="plate plate-ribbon">
+      <img class="plate-bow" src="parts/P-20_ribbon_corner.png" alt="" aria-hidden="true">
       <div class="status-head">
         <img src="img/chara.webp" alt="八乙女さきや">
         <div><div class="status-name">八乙女さきや</div><div class="status-state" id="statusState"></div></div>
@@ -221,7 +229,8 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   </div>
 
   <div class="sec">
-    <h2 class="sec-h">お部屋</h2>
+    <img class="chip-pic" src="parts/P-08b_room.png" alt="お部屋">
+    <img class="deco deco-chip" src="parts/P-19_star_m.png" alt="" aria-hidden="true">
     <div class="room-bleed">
       <div class="room-stage">
         <img class="room-bg" src="img/room-bg3.webp" alt="さきやのお部屋">
@@ -235,8 +244,10 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   </div>
 
 
+  <img class="band-div" src="parts/P-18_ribbon_band.png" alt="" aria-hidden="true">
   <section class="pickup sec">
     <img class="chip-pic" src="parts/P-08b_pickup.png" alt="ピックアップ">
+    <img class="deco deco-chip" src="parts/P-19_sparkle.png" alt="" aria-hidden="true">
     <div id="pickupHome"></div>
   </section>
 </section>
@@ -260,9 +271,11 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 <section class="tab" id="tab-works" aria-label="作品">
   <div class="sec">
     <img class="chip-pic" src="parts/P-08b_pickup.png" alt="ピックアップ">
+    <img class="deco deco-corner" src="parts/P-19_star_s.png" alt="" aria-hidden="true">
     <article class="feature" id="worksFeature"></article>
   </div>
 
+  <img class="band-div" src="parts/P-18_ribbon_band.png" alt="" aria-hidden="true">
   <div class="sec">
     <img class="chip-pic" src="parts/P-08b_game.png" alt="ゲーム">
     <div class="shelf-list" id="gamesShelf"></div>
@@ -326,7 +339,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   <p class="room-note">家具をタップすると、それぞれのページへ移動します。さきやはお部屋の中を歩き回っています。</p>
 </section>
 </main>
-<footer>八乙女さきや 公式サイト｜ピクセル版ホーム（試作）</footer>
+<footer><img class="foot-band" src="parts/P-18_ribbon_band.png" alt="" aria-hidden="true">八乙女さきや 公式サイト｜ピクセル版ホーム（試作）</footer>
 
 <nav class="bottomnav" aria-label="メインナビ">
   <div class="bottomnav-in">
