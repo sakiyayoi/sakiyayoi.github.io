@@ -73,8 +73,14 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .schedule{list-style:none}
 .schedule li{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--sub);font-size:var(--fs-s)}
 .schedule b{font-family:var(--dot);font-weight:400;white-space:nowrap;font-size:var(--fs-l)}
-.gift-banner{display:block;width:100%;padding:0;line-height:0;margin-bottom:28px}
+.gift-banner{display:block;width:100%;padding:0;line-height:0;margin-bottom:28px;position:relative;overflow:hidden}
 .gift-banner img{width:100%;display:block}
+.gift-banner::after{content:'';position:absolute;top:-10%;bottom:-10%;left:0;width:38%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));transform:translateX(-180%) skewX(-14deg);animation:giftShine 4.6s ease-in-out infinite;pointer-events:none}
+.gift-shine{display:block;position:relative;overflow:hidden;line-height:0;margin-bottom:12px}
+.gift-shine::after{content:'';position:absolute;top:-10%;bottom:-10%;left:0;width:38%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));transform:translateX(-180%) skewX(-14deg);animation:giftShine 5.4s ease-in-out infinite;pointer-events:none}
+@keyframes giftShine{0%{transform:translateX(-180%) skewX(-14deg)}26%{transform:translateX(340%) skewX(-14deg)}100%{transform:translateX(340%) skewX(-14deg)}}
+.gift-pop{animation:giftPop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes giftPop{0%{transform:scale(.88);opacity:0}60%{transform:scale(1.025);opacity:1}100%{transform:scale(1);opacity:1}}
 .pickup{margin-bottom:28px}
 .pickup-face{display:block;width:100%;text-align:left;padding:0;margin-top:8px}
 .pickup-face img{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;image-rendering:pixelated}
@@ -109,7 +115,7 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 a.shelf-row{text-decoration:none;color:inherit}
 .shelf-row .go{margin-left:auto;flex:0 0 auto}
 /* stream */
-.gift-head{width:100%;display:block;margin-bottom:12px}
+.gift-head{width:100%;display:block}
 .onair-img{display:block;height:34px;width:auto;image-rendering:pixelated;margin-bottom:8px}
 .big-btn-img{display:block;margin:12px 0 18px}
 .big-btn-img img{width:100%;display:block;image-rendering:pixelated}
@@ -163,7 +169,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .poster-dots button{width:26px;height:22px;display:flex;align-items:center;justify-content:center;padding:0}
 .poster-dots button::after{content:'';width:6px;height:6px;border-radius:99px;background:#e0d0ea;transition:width .2s,background .2s}
 .poster-dots button.on::after{width:15px;background:var(--pink)}
-@media (prefers-reduced-motion:reduce){.tab.active{animation:none}.hero-open{animation:none}.hero-chara,.hero-chara.hopping{animation:none}}
+@media (prefers-reduced-motion:reduce){.tab.active{animation:none}.hero-open{animation:none}.hero-chara,.hero-chara.hopping{animation:none}.gift-pop{animation:none}.gift-banner::after,.gift-shine::after{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -224,7 +230,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     </div>
   </div>
 
-  <button class="gift-banner" data-goto="stream" aria-label="ギフラン特設をみる"><img src="parts/P-09_gift_banner.png" alt="ギフラン サンタ衣装ゲット！"></button>
 
   <section class="pickup sec">
     <img class="chip-pic" src="parts/P-08b_pickup.png" alt="ピックアップ">
@@ -242,7 +247,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <a class="yt-btn" id="ytBtn" target="_blank" rel="noopener"><span class="yt-play">▶</span><span id="ytLabel"></span></a>
   </div>
   <div class="sec">
-    <img class="gift-head" src="parts/P-05_gift_feature.png" alt="ギフトランキング 結果報告">
+    <span class="gift-shine gift-pop"><img class="gift-head" src="parts/P-05_gift_feature.png" alt="ギフトランキング 結果報告"></span>
     <div id="giftBody"></div>
   </div>
 </section>
@@ -330,7 +335,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 <script>
 (function(){
   var SITE={
-    stream:{timeLabel:'毎晩 22:00〜',heroSub:'毎晩22:00〜 Mirrativ で配信中',intro:'雑談・ゲーム・歌。Mirrativで毎晩22:00〜（日本時間）配信しています。見るだけ・コメントだけ大歓迎。',mirrativUrl:'https://www.mirrativ.com/user/150564080',youtubeUrl:'https://www.youtube.com/@yaotome_sakiya',youtubeLabel:'YouTube｜切り抜きShortsをみる'},
+    stream:{timeLabel:'毎晩 22:00〜',heroSub:'毎晩22:00〜 Mirrativ で配信中',intro:'雑談・ゲーム・歌。見るだけ・コメントだけ大歓迎。',mirrativUrl:'https://www.mirrativ.com/user/150564080',youtubeUrl:'https://www.youtube.com/@yaotome_sakiya',youtubeLabel:'YouTube｜切り抜きShortsをみる'},
     status:{state:'■ 配信の準備中だよ',rows:[{label:'今夜の配信',value:'22:00〜 Mirrativ',hot:true}]},
     pickup:{title:'カニドパ！',desc:'カニを増やして収穫！セッション型インクリメンタル（公開中・更新中）',url:'https://sakiyayoi.github.io/kanidopa-preview/',img:'img/work-kanidopa.webp',cta:'あそぶ →'},
     gift:{meta:'ミラティブ 12月回｜お誕生月企画 その1',result:'サンタ衣装、獲得できました！応援してくれたみんな、本当にありがとう。',schedule:[{date:'12/9',text:'ギフラン最終日｜サンタ衣装を獲得しました！'}],subhead:'結果報告',thanks:'たくさんの応援、本当にありがとうございました！みんなのおかげで、目標のサンタ衣装を獲得できました。'},
@@ -434,20 +439,13 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     feature.append(siteElement('div','t',pickup.title),
       siteElement('div','d',pickup.desc),siteElement('div','go',pickup.cta));
     works.append(feature);
-    renderShelf(byId('gamesShelf'),SITE.works.games);
+    renderShelf(byId('gamesShelf'),SITE.works.games.filter(function(item){return item.url!==pickup.url}));
     renderShelf(byId('musicShelf'),SITE.works.music);
 
     var giftBody=byId('giftBody');
     giftBody.replaceChildren();
-    var schedule=siteElement('ul','schedule');
-    gift.schedule.forEach(function(entry){
-      var li=siteElement('li');
-      li.append(siteElement('b','',entry.date),siteElement('span','',entry.text));
-      schedule.append(li);
-    });
     giftBody.append(siteElement('p','tx-s my8',gift.meta),
-      siteElement('p','topic-line my8',gift.result),schedule,
-      siteElement('div','sec-sub',gift.subhead),siteElement('p','tx-b my8',gift.thanks));
+      siteElement('p','tx-b my8',gift.thanks));
 
     var news=byId('newsList');
     news.replaceChildren();
@@ -471,6 +469,8 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     if(!tabs[name]) name='home';
     document.querySelectorAll('.tab').forEach(function(el){el.classList.toggle('active',el.id==='tab-'+name)});
     document.querySelectorAll('.nav-btn').forEach(function(el){el.classList.toggle('active',el.dataset.tab===name)});
+    var popSrc=document.querySelector('#tab-'+name+' .gift-pop');
+    if(popSrc){popSrc.classList.remove('gift-pop');void popSrc.offsetWidth;popSrc.classList.add('gift-pop')}
     window.scrollTo(0,0);
   }
   document.querySelectorAll('.nav-btn').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab)})});
@@ -510,6 +510,8 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   function closeHero(){
     if(!hero||hero.classList.contains('hide')) return;
     hero.classList.add('hide');
+    var hb=document.querySelector('#tab-home .gift-pop');
+    if(hb){hb.classList.remove('gift-pop');void hb.offsetWidth;hb.classList.add('gift-pop')}
     setTimeout(function(){hero.style.display='none'},250);
   }
   document.getElementById('heroEnter').addEventListener('click',closeHero);
