@@ -250,6 +250,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .msg-date{font-size:11px;color:#888;margin-left:auto}
 .msg-text{font-size:var(--fs-b);line-height:1.7;white-space:pre-wrap;word-break:break-word}
 .schedule-img{display:block;width:100%;height:auto;border:1px solid var(--ink);box-shadow:var(--shadow)}
+.event-banner{display:block;width:100%;height:auto}
 .live-item{margin-top:12px}
 .live-label{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4}
 .live-label::before{content:'■';color:var(--pink);margin-right:6px}
@@ -258,6 +259,13 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .goal-box.done{background:var(--pink)}
 .hist-line{display:flex;gap:10px;padding:3px 0;font-size:var(--fs-b);line-height:1.6}
 .hist-date{font-family:var(--dot);white-space:nowrap}
+.stat-banners{display:flex;flex-direction:column;gap:12px}
+.stat-banner{position:relative}
+.stat-banner img{width:100%;height:auto;display:block}
+.stat-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.stat-overlay .stat-num{font-family:var(--dot);font-size:54px;line-height:1.1;color:var(--ink);margin-top:10px}
+.stat-overlay .stat-num .unit{font-size:26px}
+.stat-overlay .stat-num.today{font-size:30px}
 .rows li.row-link{cursor:pointer}
 .rows li.row-link span::after{content:' →';color:var(--pink)}
 </style>
@@ -323,6 +331,19 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       <ul class="rows" id="statusRows"></ul>
     </div>
     <div class="sns-row" id="snsRow"></div>
+  </div>
+
+  <div class="sec" id="statSec">
+    <div class="stat-banners">
+      <div class="stat-banner">
+        <img src="img/streak-frame.webp" alt="連続配信">
+        <div class="stat-overlay"><div class="stat-num" id="streakNum"></div></div>
+      </div>
+      <div class="stat-banner">
+        <img src="img/birthday-frame.webp" alt="お誕生日カウントダウン">
+        <div class="stat-overlay"><div class="stat-num" id="birthdayNum"></div></div>
+      </div>
+    </div>
   </div>
 
   <div class="sec" id="profile">
@@ -531,8 +552,12 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       {label:'特典と条件',value:'累計メダル250万達成で「ペットラピピ」、500万達成で「ペットクリスマスラピピ」がもらえる。頭乗りクリスマスラピピはエモモの宝玉（ガチャ）から'},
       {label:'ランキング',value:'配信者ランキングも同時開催中（ライブゲームチャンピオンシップ2026の対象。グループ1位で80pt）'},
       {label:'参加方法',value:'Mirrativ の配信でスラコロを開いて、モンスターの勝敗予想にメダルをBETするだけ'}
-    ],checked:'2026.12.11 Mirrativ 公式Xで確認'},
-    nextEvent:{name:'プチラン オリジナルグッズ杯 アクリルお守り編',date:'2026.12.12（土）',note:'1〜5位・受け取り100万pt達成で、名前入りのアクリルお守りが作れる'},
+    ],checked:'2026.12.11 Mirrativ 公式Xで確認',
+      banner:'img/event-slacoro-vol109.png',
+      bannerAlt:'スラコロ Vol.109 開催中！累計メダル250万でペットラピピ、500万でペットクリスマスラピピがもらえる（〜12/21）'},
+    nextEvent:{name:'プチラン オリジナルグッズ杯 アクリルお守り編',date:'2026.12.12（土）',note:'1〜5位・受け取り100万pt達成で、名前入りのアクリルお守りが作れる',
+      banner:'img/event-puchiran-omamori.png',
+      bannerAlt:'次回：プチオリジナルグッズ杯 アクリルお守り編。12/12 22:00〜。1〜5位・100万pt達成で名前入りお守りが作れる'},
     schedule:{img:'img/schedule-20261207.png',start:'2026-12-07',end:'2026-12-13',label:'12/7（月）〜12/13（日）の予定'},
     beginner:[
       '見るだけでも大歓迎。コメントだけでもうれしいです',
@@ -550,6 +575,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       {date:'2026.3.3',text:'🥇 イケボ🌈'},
       {date:'2025.08.31',text:'🥇 週デビュラン'}
     ]},
+    stats:{streak:{baseDate:'2026-12-01',baseDays:451},birthday:{month:12,day:18}},
     works:{
       games:[
         {title:'カニドパ！',desc:'カニを増やして収穫！セッション型インクリメンタル',url:'https://sakiyayoi.github.io/kanidopa-preview/',img:'img/work-kanidopa.webp',cta:'あそぶ →'},
@@ -711,12 +737,15 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       var featuredLink=siteElement('button','go','くわしくは配信タブへ →');
       featuredLink.type='button';
       featuredLink.addEventListener('click',function(){window.__showTab('stream')});
-      byId('featuredBody').replaceChildren(siteElement('div','topic-line',featured.name),
-        siteElement('p','tx-s',featured.period),siteElement('p','tx-b',featured.summary),featuredLink);
+      var featuredBanner=document.createElement('img');
+      featuredBanner.className='event-banner';
+      featuredBanner.src=featured.banner;
+      featuredBanner.alt=featured.bannerAlt;
+      byId('featuredBody').replaceChildren(featuredBanner,
+        siteElement('p','tx-s',featured.period),featuredLink);
 
       var liveBody=byId('liveBody');
-      liveBody.replaceChildren(siteElement('div','topic-line',featured.name),
-        siteElement('p','tx-s',featured.period));
+      liveBody.replaceChildren(featuredBanner.cloneNode());
       featured.details.forEach(function(detail){
         var item=siteElement('div','live-item');
         item.append(siteElement('div','live-label',detail.label),siteElement('p','tx-b',detail.value));
@@ -744,6 +773,33 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       achieveBody.append(line);
     });
     achieveBody.append(siteElement('div','sec-sub','ヒストリー'));
+    function dayNum(dateStr){
+      var parts=dateStr.split('-');
+      return Math.floor(Date.UTC(Number(parts[0]),Number(parts[1])-1,Number(parts[2]))/86400000);
+    }
+    var todayStr=jstToday();
+    var todayNum=dayNum(todayStr);
+    var streakDays=SITE.stats.streak.baseDays+(todayNum-dayNum(SITE.stats.streak.baseDate));
+    var birthday=SITE.stats.birthday;
+    var year=Number(todayStr.slice(0,4));
+    var target=Math.floor(Date.UTC(year,birthday.month-1,birthday.day)/86400000);
+    if(todayNum>target){
+      target=Math.floor(Date.UTC(year+1,birthday.month-1,birthday.day)/86400000);
+    }
+    var bLeft=target-todayNum;
+
+    var streakNumEl=byId('streakNum');
+    streakNumEl.textContent=streakDays;
+    streakNumEl.append(siteElement('span','unit','日'));
+
+    var birthdayNumEl=byId('birthdayNum');
+    if(bLeft===0){
+      birthdayNumEl.textContent='今日が誕生日！';
+      birthdayNumEl.classList.add('today');
+    }else{
+      birthdayNumEl.textContent='あと'+bLeft;
+      birthdayNumEl.append(siteElement('span','unit','日'));
+    }
     SITE.achievements.history.forEach(function(entry){
       var line=siteElement('div','hist-line');
       line.append(siteElement('span','hist-date',entry.date),siteElement('span','',entry.text));
@@ -754,8 +810,11 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     var nextEvent=SITE.nextEvent;
     byId('nextSec').style.display=nextEvent?'':'none';
     if(nextEvent){
-      byId('nextBody').replaceChildren(siteElement('div','topic-line',nextEvent.name),
-        siteElement('p','tx-s',nextEvent.date),siteElement('p','tx-b',nextEvent.note));
+      var nextBanner=document.createElement('img');
+      nextBanner.className='event-banner';
+      nextBanner.src=nextEvent.banner;
+      nextBanner.alt=nextEvent.bannerAlt;
+      byId('nextBody').replaceChildren(nextBanner);
     }
 
     var news=byId('newsList');
