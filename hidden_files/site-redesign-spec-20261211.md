@@ -493,3 +493,12 @@
 - 本番調整は従来どおり3点のみ（title/meta/og、about-line、フッター）。preview との差分がこの3点だけであることを diff で照合済み
 - ライブ照合：本番 index の md5 がローカルと一致（`264d1ec5…`）、preview も一致（`79b2a275…`）、新規アセット6点が本番・preview ともに HTTP 200
 - 注意：公開直後の Pages ビルドは2回連続 push と重なり、コミット `7261e07`／`2bbaeb3` のビルドが "Page build failed" で落ちた。空コミット `7232e5f` で再ビルドして "built" を確認済み（内容は同一）
+
+### 8.16 「さきやのX」見出しチップ追加（2026-12-12、SAK-220）
+
+8.15.1 A3 の残置1点（お知らせタブ「さきやのX」が素テキスト見出しのまま）を解消した。リリー納品の P-08b_x（480×96 透過、文言「さきやのX」、焼き込み文字は一字ずつ照合済み）を `parts/P-08b_x.png` として配置し、`<div class="sec-h">さきやのX</div>` を他の見出しと同じ `<img class="chip-pic">` 形式へ差し替えた。これで全セクション見出しが画像チップに統一された。
+
+- preview 組み込みコミット `f47f2b3`、本番公開コミット `b7c2bab`
+- 検品（390×844 実描画）：チップの読込（natural 480×96、表示 140×28 で他チップと同寸）、横スクロール0、JS pageerror 0件。スクショ：`shots/xchip-01-preview-news.png`／`shots/xchip-02-live-news.png`（本番バイトの描画）
+- 旧本番バックアップ：`~/workspace/goals/official-site-for-github-pages-publication/hidden_files/production-backup-20261212-xchip/`（旧 index md5 `264d1ec5…`）
+- ライブ照合：本番 index の md5 がローカルと一致（`945c0fca…`）、新規アセット `parts/P-08b_x.png` が HTTP 200
