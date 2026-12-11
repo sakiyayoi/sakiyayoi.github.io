@@ -448,7 +448,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   <div class="sec" id="nextSec">
     <div class="sec-h">Next Event</div>
     <div class="plate" id="nextBody"></div>
-    <button class="go" id="toSchedule" type="button" style="background:none;border:none;padding:0;text-align:left">週間予定表はホームで見られるよ →</button>
+    <button class="go" id="toSchedule" type="button" style="background:none;border:none;padding:0;text-align:left">週間配信予定表はホームで見られるよ →</button>
   </div>
 </section>
 
@@ -522,13 +522,13 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       <div class="sec-sub mt0">今日のポーズ</div>
       <div class="today-pose">
         <div class="pose-stage"><div class="pose-chara" id="todayPoseChara" role="img" aria-label="今日のポーズ"></div></div>
-        <div><div class="today-pose-name" id="todayPoseName"></div><p class="tx-s">日替わりで、みんな同じポーズ。お部屋のステージでも出会えるよ。</p></div>
+        <div><div class="today-pose-name" id="todayPoseName"></div><p class="tx-s">日替わりで、来た人みんな同じポーズ。お部屋のステージのさきやも同じポーズだよ。</p></div>
       </div>
       <div class="sec-sub">今日のおみくじ</div>
       <div class="omikuji-stage" id="omikujiStage">
         <div class="omikuji-result" id="omikujiResult">
           <div class="omikuji-rank" id="omikujiRank">？？？</div>
-          <p class="tx-b" id="omikujiComment">運勢を引くと、結果はこの下に隠れるよ</p>
+          <p class="tx-b" id="omikujiComment">おみくじを引くと、結果はこの下に隠れるよ</p>
           <p class="tx-s" id="omikujiItem"></p>
         </div>
         <canvas id="omikujiCanvas" aria-label="おみくじのスクラッチ。ドラッグでこすってめくります"></canvas>
@@ -537,13 +537,13 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
         <button class="px-btn" id="omikujiBtn" type="button">おみくじをひく</button>
         <button class="px-btn px-btn-sub" id="omikujiTap" type="button" hidden>タップでめくる</button>
       </div>
-      <p class="tx-s" id="omikujiNote">1日1回だけ。結果はその日で固定だよ。</p>
+      <p class="tx-s" id="omikujiNote">引けるのは1日1回だけ。同じ日の結果は変わらないよ。</p>
       <div class="sec-sub">ポーズ図鑑 <span class="zukan-count" id="zukanCount"></span></div>
       <div class="zukan" id="zukanGrid"></div>
       <div class="sec-sub">訪問スタンプ</div>
       <p class="tx-b">通算 <b id="stampTotal">0</b> 日、あそびに来たよ</p>
       <div class="stamp-cal" id="stampCal"></div>
-      <p class="tx-s">記録はこの端末に保存されます。ブラウザのデータを消すと記録も消えます。</p>
+      <p class="tx-s">記録はこのブラウザに保存されます。ブラウザのデータを消すと記録も消えます。</p>
     </div>
   </div>
   <div class="sec" id="guestbook">
@@ -553,7 +553,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       <form class="msg-form" id="msgForm">
         <input class="px-input" type="text" id="msgName" maxlength="30" placeholder="お名前（任意）" autocomplete="off" aria-label="お名前">
         <textarea class="px-input" id="msgText" maxlength="500" rows="4" placeholder="応援メッセージをどうぞ" aria-label="応援メッセージ"></textarea>
-        <button class="px-btn" id="msgSubmit" type="submit">壁に貼る（送る）</button>
+        <button class="px-btn" id="msgSubmit" type="submit">メッセージを送る</button>
         <p class="msg-status" id="msgStatus" role="status"></p>
       </form>
       <div class="msg-list" id="msgList"><p class="msg-empty tx-s">まだメッセージはありません。最初の一通を送ってみてね。</p></div>
@@ -586,18 +586,21 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     status:{state:'■ 毎日配信中だよ',rows:[{label:'今夜の配信',value:'22:00〜 Mirrativ',hot:true}]},
     pickup:{title:'カニドパ！',desc:'カニを増やして収穫！セッション型インクリメンタル（公開中・更新中）',url:'https://sakiyayoi.github.io/kanidopa-preview/',img:'img/work-kanidopa.webp',cta:'あそぶ →'},
     gift:{meta:'ミラティブ 12月回｜お誕生月企画 その1',result:'サンタ衣装、獲得できました！応援してくれたみんな、本当にありがとう。',schedule:[{date:'12/9',text:'ギフラン最終日｜サンタ衣装を獲得しました！'}],subhead:'結果報告',thanks:'たくさんの応援、本当にありがとうございました！みんなのおかげで、目標のサンタ衣装を獲得できました。'},
-    featured:{status:'live',name:'スラコロ Vol.109',period:'2026.12.11（金）〜12.21（月）',summary:'スラコロ Vol.109 開催中！累計メダル250万でペットラピピ、500万でペットクリスマスラピピがもらえる（〜12/21）。予想タップで一緒に遊べる！',details:[
+    featured:{status:'live',from:'2026-12-11',until:'2026-12-21',name:'スラコロ Vol.109',period:'2026.12.11（金）〜12.21（月）',summary:'スラコロ Vol.109 開催中！累計メダル250万でペットラピピ、500万でペットクリスマスラピピがもらえる（〜12/21）。予想タップで一緒に遊べる！',details:[
       {label:'期間',value:'2026年12月11日〜12月21日（クリスマス回）'},
       {label:'特典と条件',value:'累計メダル250万達成で「ペットラピピ」、500万達成で「ペットクリスマスラピピ」がもらえる。頭乗りクリスマスラピピはエモモの宝玉（ガチャ）から'},
       {label:'ランキング',value:'配信者ランキングも同時開催中（ライブゲームチャンピオンシップ2026の対象。グループ1位で80pt）'},
-      {label:'参加方法',value:'Mirrativ の配信でスラコロを開いて、モンスターの勝敗予想にメダルをBETするだけ'}
+      {label:'参加方法',value:'① Mirrativ の配信でスラコロを開く　② 勝つと思うモンスターにメダルをBETする'}
     ],checked:'2026.12.11 Mirrativ 公式Xで確認',
       banner:'img/event-slacoro-vol109.png',
       bannerAlt:'スラコロ Vol.109 開催中！累計メダル250万でペットラピピ、500万でペットクリスマスラピピがもらえる（〜12/21）'},
-    nextEvent:{name:'プチラン オリジナルグッズ杯 アクリルお守り編',date:'2026.12.12（土）',note:'1〜5位・受け取り100万pt達成で、名前入りのアクリルお守りが作れる',
+    nextEvent:{until:'2026-12-12',name:'プチラン オリジナルグッズ杯 アクリルお守り編',date:'2026.12.12（土）',note:'1〜5位・受け取り100万pt達成で、名前入りのアクリルお守りが作れる',
       banner:'img/event-puchiran-omamori.png',
       bannerAlt:'次回：プチオリジナルグッズ杯 アクリルお守り編。12/12 22:00〜。1〜5位・100万pt達成で名前入りお守りが作れる'},
-    schedule:{img:'img/schedule-20261207.png',start:'2026-12-07',end:'2026-12-13',label:'12/7（月）〜12/13（日）の予定'},
+    schedule:{weeks:[
+      {img:'img/schedule-20261207.png',start:'2026-12-07',end:'2026-12-13',label:'12/7（月）〜12/13（日）の予定'},
+      {img:'img/schedule-20261214.png',start:'2026-12-14',end:'2026-12-20',label:'12/14（月）〜12/20（日）の予定'}
+    ]},
     achievements:{goals:[
       {done:true,text:'イケボ虹リボン達成！'},
       {done:false,text:'フォロワー777人'},
@@ -605,7 +608,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       {done:false,text:'スタークラスS'}
     ],history:[
       {date:'2026.12.09',text:'🥇 ギフラン（Mirrativ ギフトランキング 12月回）でサンタ衣装を獲得'},
-      {date:'2026.3.3',text:'🥇 イケボ🌈'},
+      {date:'2026.03.03',text:'🥇 イケボ🌈'},
       {date:'2025.08.31',text:'🥇 週デビュラン'}
     ]},
     stats:{streak:{baseDate:'2026-12-01',baseDays:451},birthday:{month:12,day:18}},
@@ -764,7 +767,8 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     renderShelf(byId('musicShelf'),SITE.works.music);
 
     var featured=SITE.featured;
-    var isLive=featured&&featured.status==='live';
+    var todayStr0=jstToday();
+    var isLive=featured&&featured.status==='live'&&(!featured.from||todayStr0>=featured.from)&&(!featured.until||todayStr0<=featured.until);
     byId('featuredSec').style.display=isLive?'':'none';
     byId('liveSec').style.display=isLive?'':'none';
     if(isLive){
@@ -813,11 +817,13 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       }
     }
 
-    var schedule=SITE.schedule;
-    byId('scheduleImg').setAttribute('src',schedule.img);
-    byId('scheduleLabel').textContent=schedule.label;
-    var today=jstToday();
-    byId('scheduleSec').style.display=today<schedule.start||today>schedule.end?'none':'';
+    var schedule=null;
+    SITE.schedule.weeks.forEach(function(w){ if(todayStr0>=w.start&&todayStr0<=w.end) schedule=w; });
+    if(schedule){
+      byId('scheduleImg').setAttribute('src',schedule.img);
+      byId('scheduleLabel').textContent=schedule.label;
+    }
+    byId('scheduleSec').style.display=schedule?'':'none';;
 
     var achieveBody=byId('achieveBody');
     achieveBody.replaceChildren(siteElement('div','sec-sub mt0','目標'));
@@ -863,7 +869,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     achieveBody.append(siteElement('p','topic-line mt8',SITE.gift.thanks.split('！')[0]+'！'));
 
     var nextEvent=SITE.nextEvent;
-    byId('nextSec').style.display=nextEvent?'':'none';
+    byId('nextSec').style.display=nextEvent&&(!nextEvent.until||todayStr0<=nextEvent.until)?'':'none';
     if(nextEvent){
       var nextBanner=document.createElement('img');
       nextBanner.className='event-banner';
