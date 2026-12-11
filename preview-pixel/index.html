@@ -384,10 +384,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <div class="sec-h">開催中</div>
     <div class="plate" id="liveBody"></div>
   </div>
-  <div class="sec">
-    <div class="sec-h">目玉コンテンツ</div>
-    <div class="plate" id="contentsBody"></div>
-  </div>
   <div class="sec" id="nextSec">
     <div class="sec-h">Next Event</div>
     <div class="plate" id="nextBody"></div>
@@ -520,12 +516,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 <script>
 (function(){
   var SITE={
-    stream:{timeLabel:'毎晩 22:00〜',heroSub:'毎晩22:00〜 Mirrativ で配信中',intro:'雑談・ゲーム・歌。見るだけ・コメントだけ大歓迎。',youtubeLabel:'YouTube｜切り抜きShortsをみる',
-      contents:[
-        {name:'スラコロ（スラポンコロシアム）',desc:'モンスターの勝敗を予想してメダルをBETするライブゲーム。予想タップで一緒に遊べます'},
-        {name:'プチラン',desc:'テーマ別の小規模ランキング戦。上位で限定リボンがもらえる'},
-        {name:'ルーレットギフト',desc:'贈るとマップが進む、限定アイテム抽選つきのイベント専用ギフト'}
-      ]
+    stream:{timeLabel:'毎晩 22:00〜',heroSub:'毎晩22:00〜 Mirrativ で配信中',intro:'雑談・ゲーム・歌。見るだけ・コメントだけ大歓迎。',youtubeLabel:'YouTube｜切り抜きShortsをみる'
     },
     sns:[
       {id:'mirrativ',label:'Mirrativ',sub:'まいにち配信',mark:'▶',url:'https://www.mirrativ.com/user/150564080',img:'parts/P-21_sns_mirrativ.png',alt:'Mirrativ のプロフィールを開く'},
@@ -759,13 +750,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       achieveBody.append(line);
     });
     achieveBody.append(siteElement('p','tx-b mt8',SITE.gift.thanks));
-
-    var contentsBody=byId('contentsBody');
-    contentsBody.replaceChildren();
-    stream.contents.forEach(function(item,index){
-      contentsBody.append(siteElement('div',index===0?'sec-sub mt0':'sec-sub',item.name),
-        siteElement('p','tx-b',item.desc));
-    });
 
     var nextEvent=SITE.nextEvent;
     byId('nextSec').style.display=nextEvent?'':'none';
