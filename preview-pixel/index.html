@@ -88,8 +88,9 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 /* room */
 .room-bleed{margin:10px -16px 0}
 /* plaza (room tab) lead */
+.plaza-banner{margin-bottom:14px}
 .plaza-lead{margin-bottom:28px}
-.plaza-title{font-family:var(--dot);font-size:var(--fs-d1);line-height:1.25;margin-bottom:6px}
+.plaza-lead .chip-pic{display:block;margin-bottom:10px}
 .plaza-jump{display:flex;gap:8px;margin-top:12px}
 .plaza-jump .px-btn{flex:1 1 0}
 .room-stage{position:relative;background:var(--sub)}
@@ -474,8 +475,9 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 
 <!-- PLAZA（内部IDは room のまま：入口遷移・あそびば帯・ポーズ登録・点検ジョブが依存） -->
 <section class="tab" id="tab-room" aria-label="ひろば（みんなの広場）">
+  <img class="event-banner plaza-banner" src="img/plaza-banner.png" alt="みんなの広場">
   <div class="plate plaza-lead">
-    <div class="plaza-title">みんなの広場</div>
+    <img class="chip-pic" src="parts/P-08b_plaza.png" alt="みんなの広場">
     <p class="tx-b">ここは、来た人が遊んで、書ける場所。さきやのお部屋は、ホームにあるよ。</p>
     <div class="plaza-jump">
       <button class="px-btn" type="button" data-jump="asobiba">あそぶ</button>
@@ -546,7 +548,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <button class="nav-btn" data-tab="stream"><img class="ic-off" src="parts/P-07_tv_normal.png" alt=""><img class="ic-on" src="parts/P-07_tv_active.png" alt="">配信</button>
     <button class="nav-btn" data-tab="works"><img class="ic-off" src="parts/P-07_game_normal.png" alt=""><img class="ic-on" src="parts/P-07_game_active.png" alt="">作品</button>
     <button class="nav-btn" data-tab="news"><img class="ic-off" src="parts/P-07_letter_normal.png" alt=""><img class="ic-on" src="parts/P-07_letter_active.png" alt="">お知らせ</button>
-    <button class="nav-btn" data-tab="room"><img class="ic-off" src="parts/P-07_door_normal.png" alt=""><img class="ic-on" src="parts/P-07_door_active.png" alt="">ひろば</button>
+    <button class="nav-btn" data-tab="room"><img class="ic-off" src="parts/P-07_plaza_normal.png" alt=""><img class="ic-on" src="parts/P-07_plaza_active.png" alt="">ひろば</button>
   </div>
 </nav>
 
