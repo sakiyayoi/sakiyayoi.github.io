@@ -262,6 +262,12 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .msg-name{font-family:var(--dot)}
 .msg-date{font-size:11px;color:#888;margin-left:auto}
 .msg-text{font-size:var(--fs-b);line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.msg-img{display:block;width:100%;height:auto;max-height:480px;object-fit:contain;background:#FFF6EC;border:1px solid var(--ink);margin-top:8px}
+.img-attach{display:flex;flex-direction:column;gap:8px}
+.img-attach-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.img-preview{display:none;align-items:center;gap:8px}
+.img-preview.on{display:flex}
+.img-preview img{width:64px;height:64px;object-fit:cover;border:1px solid var(--ink);background:#FFF6EC}
 .schedule-img{display:block;width:100%;height:auto;border:1px solid var(--ink);box-shadow:var(--shadow)}
 .event-banner{display:block;width:100%;height:auto}
 .live-item{margin-top:12px}
@@ -513,6 +519,17 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       <form class="msg-form" id="msgForm">
         <input class="px-input" type="text" id="msgName" maxlength="30" placeholder="お名前（任意）" autocomplete="off" aria-label="お名前">
         <textarea class="px-input" id="msgText" maxlength="500" rows="4" placeholder="応援メッセージをどうぞ" aria-label="応援メッセージ"></textarea>
+        <div class="img-attach">
+          <div class="img-attach-row">
+            <button class="px-btn px-btn-sub" id="msgImgBtn" type="button">画像をつける</button>
+            <span class="tx-s">画像も1枚つけられます（自動で小さくして送ります）</span>
+          </div>
+          <div class="img-preview" id="msgImgPreview">
+            <img id="msgImgThumb" alt="添付する画像のプレビュー">
+            <button class="px-btn px-btn-sub" id="msgImgRemove" type="button">はずす</button>
+          </div>
+          <input type="file" id="msgImgFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        </div>
         <button class="px-btn" id="msgSubmit" type="submit">メッセージを送る</button>
         <p class="msg-status" id="msgStatus" role="status"></p>
       </form>
@@ -1719,11 +1736,60 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
         if(m.createdAt){ var dt=document.createElement('span'); dt.className='msg-date'; dt.textContent=String(m.createdAt).slice(0,10).replace(/-/g,'.'); head.append(dt); }
         var tx=document.createElement('div'); tx.className='msg-text'; tx.textContent=m.text||'';
         card.append(head,tx);
+        if(typeof m.image==='string'&&m.image.indexOf('data:image/')===0){
+          var im=document.createElement('img'); im.className='msg-img'; im.src=m.image; im.alt='投稿された画像'; im.loading='lazy';
+          card.append(im);
+        }
         list.append(card);
       }
     }).catch(function(){ /* 読めなくても空表示のまま */ });
   }
   loadMessages();
+  /* --- ゲストブック画像添付（仕様: hidden_files/guestbook-image-spec-20261212.md） --- */
+  var msgImage=null;
+  var IMG_MAX_LEN=1400000;
+  var imgFile=el('msgImgFile'), imgBtn=el('msgImgBtn'), imgPrev=el('msgImgPreview'), imgThumb=el('msgImgThumb'), imgRemove=el('msgImgRemove');
+  function imgError(msg){ var st=el('msgStatus'); if(st){ st.textContent=msg; st.classList.remove('ok'); } }
+  function clearImage(){ msgImage=null; if(imgFile) imgFile.value=''; if(imgPrev) imgPrev.classList.remove('on'); if(imgThumb) imgThumb.removeAttribute('src'); }
+  function setImage(dataUrl){ msgImage=dataUrl; if(imgThumb) imgThumb.src=dataUrl; if(imgPrev) imgPrev.classList.add('on'); var st=el('msgStatus'); if(st){ st.textContent='画像をつけたよ。'; st.classList.remove('ok'); } }
+  function processImageFile(file){
+    if(!file) return;
+    var okTypes={'image/png':1,'image/jpeg':1,'image/webp':1,'image/gif':1};
+    if(!okTypes[file.type]){ imgError('その形式の画像はつけられないみたい。jpg か png の画像にしてね。'); return; }
+    if(file.size>12*1024*1024){ imgError('画像が大きすぎるみたい。12MBまでの画像にしてね。'); return; }
+    if(file.type==='image/gif'){
+      if(file.size>1024*1024){ imgError('動く画像は1MBまでだよ。小さい画像にしてね。'); return; }
+      var gr=new FileReader();
+      gr.onload=function(){ var r=String(gr.result); if(r.length>IMG_MAX_LEN){ imgError('画像が大きすぎるみたい。別の画像にしてね。'); return; } setImage(r); };
+      gr.onerror=function(){ imgError('画像を読み込めなかったみたい。'); };
+      gr.readAsDataURL(file); return;
+    }
+    var url=URL.createObjectURL(file);
+    var img=new Image();
+    img.onload=function(){
+      URL.revokeObjectURL(url);
+      function render(maxSide,q){
+        var w=img.naturalWidth||1, h=img.naturalHeight||1;
+        var scale=Math.min(1,maxSide/Math.max(w,h));
+        var cw=Math.max(1,Math.round(w*scale)), ch=Math.max(1,Math.round(h*scale));
+        var cv=document.createElement('canvas'); cv.width=cw; cv.height=ch;
+        var cx=cv.getContext('2d'); cx.fillStyle='#ffffff'; cx.fillRect(0,0,cw,ch);
+        cx.drawImage(img,0,0,cw,ch);
+        return cv.toDataURL('image/jpeg',q);
+      }
+      var out=render(1280,0.85);
+      if(out.length>IMG_MAX_LEN) out=render(1024,0.7);
+      if(out.length>IMG_MAX_LEN){ imgError('画像が大きすぎるみたい。別の画像にしてね。'); return; }
+      setImage(out);
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); imgError('画像を読み込めなかったみたい。'); };
+    img.src=url;
+  }
+  if(imgBtn&&imgFile){
+    imgBtn.addEventListener('click',function(){ imgFile.click(); });
+    imgFile.addEventListener('change',function(){ processImageFile(imgFile.files&&imgFile.files[0]); });
+  }
+  if(imgRemove){ imgRemove.addEventListener('click',function(){ clearImage(); }); }
   var form=el('msgForm');
   if(form){
     form.addEventListener('submit',function(e){
@@ -1734,8 +1800,10 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       if(btn.disabled) return;
       btn.disabled=true;
       status.textContent='送っています…'; status.classList.remove('ok');
-      apiFetch('/api/messages',{method:'POST',body:{name:(nameEl.value||'').trim(),text:text}}).then(function(){
-        textEl.value='';
+      var body={name:(nameEl.value||'').trim(),text:text};
+      if(msgImage) body.image=msgImage;
+      apiFetch('/api/messages',{method:'POST',body:body}).then(function(){
+        textEl.value=''; clearImage();
         status.textContent='ありがとう！内容を確認してから、ここに飾られます。';
         status.classList.add('ok');
         btn.disabled=false;
