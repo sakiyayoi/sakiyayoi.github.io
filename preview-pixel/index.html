@@ -249,6 +249,17 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .msg-name{font-family:var(--dot)}
 .msg-date{font-size:11px;color:#888;margin-left:auto}
 .msg-text{font-size:var(--fs-b);line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.schedule-img{display:block;width:100%;height:auto;border:1px solid var(--ink);box-shadow:var(--shadow)}
+.live-item{margin-top:12px}
+.live-label{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4}
+.live-label::before{content:'■';color:var(--pink);margin-right:6px}
+.goal-line{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:var(--fs-b);line-height:1.6}
+.goal-box{flex:0 0 auto;width:16px;height:16px;margin-top:4px;border:2px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#fff;font-family:var(--dot)}
+.goal-box.done{background:var(--pink)}
+.hist-line{display:flex;gap:10px;padding:3px 0;font-size:var(--fs-b);line-height:1.6}
+.hist-date{font-family:var(--dot);white-space:nowrap}
+.rows li.row-link{cursor:pointer}
+.rows li.row-link span::after{content:' →';color:var(--pink)}
 </style>
 </head>
 <body>
@@ -297,13 +308,42 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       <ul class="rows" id="statusRows"></ul>
     </div>
     <div class="sns-row" id="snsRow"></div>
-    <div class="xtl-head">さきやのX</div>
-    <div class="xtl-frame">
-      <div class="xtl-wrap" id="xtlHomeWrap">
-        <div class="xtl-box" data-xtl data-height="300"></div>
-        <a class="xtl-fallback" href="https://x.com/sakiyacha" target="_blank" rel="noopener"><img src="parts/P-23_sns_x.png" alt=""><span>@sakiyacha のポストをXで見る</span></a>
-      </div>
+  </div>
+
+  <div class="sec" id="profile">
+    <img class="chip-pic" src="parts/P-08b_about.png" alt="さきやのこと">
+    <img class="deco deco-chip" src="parts/P-19_sparkle.png" alt="" aria-hidden="true">
+    <div class="feat-heads" id="featHeads"></div>
+    <div class="plate">
+      <div class="prof-name" id="profName"></div>
+      <img class="prof-kv" src="img/kv-standing.webp" alt="八乙女さきや 立ち絵">
+      <p class="tx-b mt8" id="profIntro"></p>
+      <div class="sec-sub">さきやの特徴</div>
+      <div id="profFeatures"></div>
+      <div class="sec-sub">データ</div>
+      <ul class="rows" id="profRows" style="margin-top:8px"></ul>
     </div>
+  </div>
+
+  <div class="sec" id="featuredSec">
+    <div class="sec-h">今の目玉</div>
+    <div class="plate" id="featuredBody"></div>
+  </div>
+
+  <div class="sec" id="scheduleSec">
+    <div class="sec-h">週間配信予定表</div>
+    <p class="tx-s" id="scheduleLabel"></p>
+    <img class="schedule-img" id="scheduleImg" alt="週間配信予定表" style="margin-top:8px">
+  </div>
+
+  <div class="sec">
+    <div class="sec-h">はじめての方へ</div>
+    <div class="plate" id="beginnerBody"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h">目標と実績</div>
+    <div class="plate" id="achieveBody"></div>
   </div>
 
   <div class="sec">
@@ -328,20 +368,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <img class="deco deco-chip" src="parts/P-19_sparkle.png" alt="" aria-hidden="true">
     <div id="pickupHome"></div>
   </section>
-  <div class="sec" id="profile">
-    <img class="chip-pic" src="parts/P-08b_about.png" alt="さきやのこと">
-    <img class="deco deco-chip" src="parts/P-19_sparkle.png" alt="" aria-hidden="true">
-    <div class="feat-heads" id="featHeads"></div>
-    <div class="plate">
-      <div class="prof-name" id="profName"></div>
-      <img class="prof-kv" src="img/kv-standing.webp" alt="八乙女さきや 立ち絵">
-      <p class="tx-b mt8" id="profIntro"></p>
-      <div class="sec-sub">さきやの特徴</div>
-      <div id="profFeatures"></div>
-      <div class="sec-sub">データ</div>
-      <ul class="rows" id="profRows" style="margin-top:8px"></ul>
-    </div>
-  </div>
   <button class="daily-band" id="dailyBand" type="button"><span>今日のポーズは『<span id="dailyBandPose"></span>』！</span><span class="daily-band-go">あそびばへ →</span></button>
 </section>
 
@@ -354,21 +380,23 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <a class="big-btn-img" id="mirrativBtn" target="_blank" rel="noopener"><img src="parts/P-17_mirrativ.png" alt="Mirrativ で会いにいく"></a>
     <a class="yt-btn" id="ytBtn" target="_blank" rel="noopener"><span class="yt-play">▶</span><span id="ytLabel"></span></a>
   </div>
+  <div class="sec" id="liveSec">
+    <div class="sec-h">開催中</div>
+    <div class="plate" id="liveBody"></div>
+  </div>
   <div class="sec">
-    <span class="gift-shine gift-pop"><img class="gift-head" src="parts/P-05_gift_feature.png" alt="ギフトランキング 結果報告"></span>
-    <div class="plate" id="giftBody"></div>
+    <div class="sec-h">目玉コンテンツ</div>
+    <div class="plate" id="contentsBody"></div>
+  </div>
+  <div class="sec" id="nextSec">
+    <div class="sec-h">Next Event</div>
+    <div class="plate" id="nextBody"></div>
+    <button class="go" id="toSchedule" type="button" style="background:none;border:none;padding:0;text-align:left">週間予定表はホームで見られるよ →</button>
   </div>
 </section>
 
 <!-- WORKS -->
 <section class="tab" id="tab-works" aria-label="作品">
-  <div class="sec">
-    <img class="chip-pic" src="parts/P-08b_pickup.png" alt="ピックアップ">
-    <img class="deco deco-corner" src="parts/P-19_star_s.png" alt="" aria-hidden="true">
-    <article class="feature" id="worksFeature"></article>
-  </div>
-
-  <img class="band-div" src="parts/P-18_ribbon_band.png" alt="" aria-hidden="true">
   <div class="sec">
     <img class="chip-pic" src="parts/P-08b_game.png" alt="ゲーム">
     <div class="shelf-list" id="gamesShelf"></div>
@@ -492,7 +520,13 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 <script>
 (function(){
   var SITE={
-    stream:{timeLabel:'毎晩 22:00〜',heroSub:'毎晩22:00〜 Mirrativ で配信中',intro:'雑談・ゲーム・歌。見るだけ・コメントだけ大歓迎。',youtubeLabel:'YouTube｜切り抜きShortsをみる'},
+    stream:{timeLabel:'毎晩 22:00〜',heroSub:'毎晩22:00〜 Mirrativ で配信中',intro:'雑談・ゲーム・歌。見るだけ・コメントだけ大歓迎。',youtubeLabel:'YouTube｜切り抜きShortsをみる',
+      contents:[
+        {name:'スラコロ（スラポンコロシアム）',desc:'モンスターの勝敗を予想してメダルをBETするライブゲーム。予想タップで一緒に遊べます'},
+        {name:'プチラン',desc:'テーマ別の小規模ランキング戦。上位で限定リボンがもらえる'},
+        {name:'ルーレットギフト',desc:'贈るとマップが進む、限定アイテム抽選つきのイベント専用ギフト'}
+      ]
+    },
     sns:[
       {id:'mirrativ',label:'Mirrativ',sub:'まいにち配信',mark:'▶',url:'https://www.mirrativ.com/user/150564080',img:'parts/P-21_sns_mirrativ.png',alt:'Mirrativ のプロフィールを開く'},
       {id:'youtube',label:'YouTube',sub:'切り抜きShorts',mark:'▶',url:'https://www.youtube.com/@yaotome_sakiya',img:'parts/P-22_sns_youtube.png',alt:'YouTube チャンネルを開く'},
@@ -501,6 +535,30 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     status:{state:'■ 毎日配信中だよ',rows:[{label:'今夜の配信',value:'22:00〜 Mirrativ',hot:true}]},
     pickup:{title:'カニドパ！',desc:'カニを増やして収穫！セッション型インクリメンタル（公開中・更新中）',url:'https://sakiyayoi.github.io/kanidopa-preview/',img:'img/work-kanidopa.webp',cta:'あそぶ →'},
     gift:{meta:'ミラティブ 12月回｜お誕生月企画 その1',result:'サンタ衣装、獲得できました！応援してくれたみんな、本当にありがとう。',schedule:[{date:'12/9',text:'ギフラン最終日｜サンタ衣装を獲得しました！'}],subhead:'結果報告',thanks:'たくさんの応援、本当にありがとうございました！みんなのおかげで、目標のサンタ衣装を獲得できました。'},
+    featured:{status:'live',name:'スラコロ Vol.109',period:'2026.12.11（金）〜12.21（月）',summary:'スラコロ Vol.109 開催中！累計メダル250万でペットラピピ、500万でペットクリスマスラピピがもらえる（〜12/21）。予想タップで一緒に遊べる！',details:[
+      {label:'期間',value:'2026年12月11日〜12月21日（クリスマス回）'},
+      {label:'特典と条件',value:'累計メダル250万達成で「ペットラピピ」、500万達成で「ペットクリスマスラピピ」がもらえる。頭乗りクリスマスラピピはエモモの宝玉（ガチャ）から'},
+      {label:'ランキング',value:'配信者ランキングも同時開催中（ライブゲームチャンピオンシップ2026の対象。グループ1位で80pt）'},
+      {label:'参加方法',value:'Mirrativ の配信でスラコロを開いて、モンスターの勝敗予想にメダルをBETするだけ'}
+    ],checked:'2026.12.11 Mirrativ 公式Xで確認'},
+    nextEvent:{name:'プチラン オリジナルグッズ杯 アクリルお守り編',date:'2026.12.12（土）',note:'1〜5位・受け取り100万pt達成で、名前入りのアクリルお守りが作れる'},
+    schedule:{img:'img/schedule-20261207.png',start:'2026-12-07',end:'2026-12-13',label:'12/7（月）〜12/13（日）の予定'},
+    beginner:[
+      '見るだけでも大歓迎。コメントだけでもうれしいです',
+      'コメントは、名前（ニックネーム）を決めるだけ。面倒な手続きはいりません',
+      'スラコロの日は、モンスターの勝敗予想にメダルをBETして一緒に遊べます',
+      '会えるのは毎晩22:00〜。Mirrativで待ってます'
+    ],
+    achievements:{goals:[
+      {done:true,text:'イケボ虹リボン達成！'},
+      {done:false,text:'フォロワー777人'},
+      {done:false,text:'オリリボ！'},
+      {done:false,text:'スタークラスS'}
+    ],history:[
+      {date:'2026.12.09',text:'🥇 ギフラン（Mirrativ ギフトランキング 12月回）でサンタ衣装を獲得'},
+      {date:'2026.3.3',text:'🥇 イケボ🌈'},
+      {date:'2025.08.31',text:'🥇 週デビュラン'}
+    ]},
     works:{
       games:[
         {title:'カニドパ！',desc:'カニを増やして収穫！セッション型インクリメンタル',url:'https://sakiyayoi.github.io/kanidopa-preview/',img:'img/work-kanidopa.webp',cta:'あそぶ →'},
@@ -602,7 +660,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 
   function renderSite(){
     var stream=SITE.stream, status=SITE.status, pickup=SITE.pickup;
-    var gift=SITE.gift, profile=SITE.profile;
+    var profile=SITE.profile;
     function byId(id){return document.getElementById(id)}
 
     byId('heroSub').textContent=stream.heroSub;
@@ -635,7 +693,13 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     byId('ytLabel').textContent=stream.youtubeLabel;
 
     byId('statusState').textContent=status.state;
-    renderRows(byId('statusRows'),status.rows);
+    var statusRows=byId('statusRows');
+    renderRows(statusRows,status.rows);
+    var firstStatusRow=statusRows.querySelector('li');
+    if(firstStatusRow){
+      firstStatusRow.classList.add('row-link');
+      firstStatusRow.addEventListener('click',function(){window.__showTab('stream')});
+    }
 
     var home=byId('pickupHome');
     home.replaceChildren();
@@ -645,20 +709,70 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       siteElement('span','pickup-d',pickup.desc),siteElement('span','go',pickup.cta));
     home.append(face);
 
-    var works=byId('worksFeature');
-    works.replaceChildren();
-    var feature=siteLink(pickup);
-    feature.setAttribute('aria-label',pickup.title);
-    feature.append(siteElement('div','t',pickup.title),
-      siteElement('div','d',pickup.desc),siteElement('div','go',pickup.cta));
-    works.append(feature);
-    renderShelf(byId('gamesShelf'),SITE.works.games.filter(function(item){return item.url!==pickup.url}));
+    renderShelf(byId('gamesShelf'),SITE.works.games);
     renderShelf(byId('musicShelf'),SITE.works.music);
 
-    var giftBody=byId('giftBody');
-    giftBody.replaceChildren();
-    giftBody.append(siteElement('p','tx-s my8',gift.meta),
-      siteElement('p','tx-b my8',gift.thanks));
+    var featured=SITE.featured;
+    var isLive=featured&&featured.status==='live';
+    byId('featuredSec').style.display=isLive?'':'none';
+    byId('liveSec').style.display=isLive?'':'none';
+    if(isLive){
+      var featuredLink=siteElement('button','go','くわしくは配信タブへ →');
+      featuredLink.type='button';
+      featuredLink.addEventListener('click',function(){window.__showTab('stream')});
+      byId('featuredBody').replaceChildren(siteElement('div','topic-line',featured.name),
+        siteElement('p','tx-s',featured.period),siteElement('p','tx-b',featured.summary),featuredLink);
+
+      var liveBody=byId('liveBody');
+      liveBody.replaceChildren(siteElement('div','topic-line',featured.name),
+        siteElement('p','tx-s',featured.period));
+      featured.details.forEach(function(detail){
+        var item=siteElement('div','live-item');
+        item.append(siteElement('div','live-label',detail.label),siteElement('p','tx-b',detail.value));
+        liveBody.append(item);
+      });
+      liveBody.append(siteElement('p','tx-s',featured.checked));
+    }
+
+    var schedule=SITE.schedule;
+    byId('scheduleImg').setAttribute('src',schedule.img);
+    byId('scheduleLabel').textContent=schedule.label;
+    var today=jstToday();
+    byId('scheduleSec').style.display=today<schedule.start||today>schedule.end?'none':'';
+
+    byId('beginnerBody').replaceChildren(...SITE.beginner.map(function(line,index){
+      return siteElement('p',index===0?'tx-b':'tx-b mt8',line);
+    }));
+
+    var achieveBody=byId('achieveBody');
+    achieveBody.replaceChildren(siteElement('div','sec-sub mt0','目標'));
+    SITE.achievements.goals.forEach(function(goal){
+      var line=siteElement('div','goal-line');
+      line.append(siteElement('div',goal.done?'goal-box done':'goal-box',goal.done?'✓':''),
+        siteElement('span','',goal.text));
+      achieveBody.append(line);
+    });
+    achieveBody.append(siteElement('div','sec-sub','ヒストリー'));
+    SITE.achievements.history.forEach(function(entry){
+      var line=siteElement('div','hist-line');
+      line.append(siteElement('span','hist-date',entry.date),siteElement('span','',entry.text));
+      achieveBody.append(line);
+    });
+    achieveBody.append(siteElement('p','tx-b mt8',SITE.gift.thanks));
+
+    var contentsBody=byId('contentsBody');
+    contentsBody.replaceChildren();
+    stream.contents.forEach(function(item,index){
+      contentsBody.append(siteElement('div',index===0?'sec-sub mt0':'sec-sub',item.name),
+        siteElement('p','tx-b',item.desc));
+    });
+
+    var nextEvent=SITE.nextEvent;
+    byId('nextSec').style.display=nextEvent?'':'none';
+    if(nextEvent){
+      byId('nextBody').replaceChildren(siteElement('div','topic-line',nextEvent.name),
+        siteElement('p','tx-s',nextEvent.date),siteElement('p','tx-b',nextEvent.note));
+    }
 
     var news=byId('newsList');
     news.replaceChildren();
@@ -701,6 +815,11 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     show('home');
     setTimeout(function(){ var t=document.getElementById('profile'); if(t) t.scrollIntoView({behavior:(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'}); },80);
   }
+  function gotoSchedule(){
+    show('home');
+    setTimeout(function(){ var t=document.getElementById('scheduleSec'); if(t) t.scrollIntoView({behavior:(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'}); },80);
+  }
+  document.getElementById('toSchedule').addEventListener('click',gotoSchedule);
   window.SITE=SITE;
   window.renderSite=renderSite;
   renderSite();
@@ -1506,7 +1625,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 })();
 </script>
 <script>
-/* X timeline embeds (prototype): home compact + news full. Lazy-init so a hidden tab never measures 0 width. */
+/* X timeline embed (prototype): news only. Lazy-init so a hidden tab never measures 0 width. */
 (function(){
   var started={};
   function ensureWidgets(cb){
@@ -1546,8 +1665,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     ensureWidgets(function(){ if(window.twttr&&twttr.widgets) twttr.widgets.load(wrap); });
   }
   window.__initXNews=function(){init('xtlNewsWrap');};
-  function initHome(){init('xtlHomeWrap');}
-  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initHome);}else{initHome();}
 })();
 </script>
 </body>
