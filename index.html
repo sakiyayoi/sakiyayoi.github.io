@@ -17,8 +17,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow-x:clip;overscroll-behavior-x:none}
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
-:root{--bg:#FFF6EC;--surface:#FFFFFF;--sub:#EFEDF2;--ink:#2B2B33;--pink:#FF5C9E;--mint:#7FD8BE;--yellow:#FFC93C;--shadow:3px 3px 0 rgba(43,43,51,.18);--dot:'DotGothic16',sans-serif;--fs-d1:22px;--fs-h:17px;--fs-t:15px;--fs-a:14px;--fs-b:14px;--fs-s:13px;--fs-l:13px;--fs-n:12px;--fs-f:13px}
-body{background-color:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:14px;line-height:1.6;padding-top:84px;padding-bottom:120px}
+:root{--bg:#FFF6EC;--surface:#FFFFFF;--sub:#EFEDF2;--ink:#2B2B33;--pink:#FF5C9E;--pink-text:#C92A63;--mint:#7FD8BE;--yellow:#FFC93C;--shadow:3px 3px 0 rgba(43,43,51,.18);--dot:'DotGothic16',sans-serif;--fs-d1:22px;--fs-h:17px;--fs-t:15px;--fs-a:15px;--fs-b:15px;--fs-s:13px;--fs-l:13px;--fs-n:13px;--fs-f:13px}
+body{background-color:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:15px;line-height:1.6;padding-top:84px;padding-bottom:120px}
 button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
 a{color:inherit}
 img{max-width:100%}
@@ -71,7 +71,7 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .datetime{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4;margin:10px 0 6px;border-top:2px dashed var(--ink);padding-top:6px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .dt-date{white-space:nowrap}
 .clock{font-family:var(--dot);font-size:var(--fs-d1);line-height:1.15;white-space:nowrap}
-.clock .js-ss{font-size:.66em;color:var(--pink)}
+.clock .js-ss{font-size:.66em;color:var(--pink-text)}
 .clock-colon{animation:colonBlink 1s steps(1) infinite}
 @keyframes colonBlink{0%,55%{opacity:1}56%,100%{opacity:.2}}
 .live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#F43F5E;box-shadow:0 0 0 3px rgba(244,63,94,.16);margin-right:7px;animation:livePulse 1.6s ease-in-out infinite}
@@ -89,7 +89,7 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .rows li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--sub);font-size:var(--fs-s)}
 .rows li b{font-family:var(--dot);font-weight:400;white-space:nowrap;font-size:var(--fs-l)}
 .rows li span{text-align:right}
-.rows li .v-hot{font-family:var(--dot);font-size:var(--fs-t);color:var(--pink)}
+.rows li .v-hot{font-family:var(--dot);font-size:var(--fs-t);color:var(--pink-text)}
 /* room */
 .room-bleed{margin:10px -16px 0}
 /* plaza (room tab) lead */
@@ -125,7 +125,7 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .pickup-t{display:block;font-family:var(--dot);font-size:var(--fs-h);line-height:1.35;margin-top:8px}
 .pickup-d{display:block;font-size:var(--fs-b);line-height:1.7}
 .pickup-face{text-decoration:none;color:inherit}
-.go{display:block;font-family:var(--dot);font-size:var(--fs-a);line-height:1.45;color:var(--pink);margin-top:4px}
+.go{display:block;font-family:var(--dot);font-size:var(--fs-a);line-height:1.45;color:var(--pink-text);margin-top:4px;min-height:24px}
 /* bottom nav */
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--ink)}
 .bottomnav-in{max-width:430px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
@@ -135,7 +135,7 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .nav-btn .ic-on{display:none}
 .nav-btn.active .ic-on{display:block}
 .nav-btn.active .ic-off{display:none}
-.nav-btn.active{color:var(--pink);border-top-color:var(--pink);background:#FFE3F0}
+.nav-btn.active{color:var(--pink-text);border-top-color:var(--pink);background:#FFE3F0}
 /* tabs */
 .tab{display:none}.tab.active{display:block;animation:fade .15s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -146,7 +146,7 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .feature .d{font-size:var(--fs-b);line-height:1.7}
 .feature a{text-decoration:none;color:inherit;display:block}
 .shelf-list{margin:0}
-.shelf-row{display:flex;gap:14px;align-items:center;padding:10px 12px 10px 24px;background:url(parts/P-26_card_side.png) left top/10px auto repeat-y,#fff;border:1px solid var(--ink);box-shadow:var(--shadow);margin-bottom:12px;}
+.shelf-row{display:flex;gap:14px;align-items:center;padding:26px 16px 24px;background:url(parts/P-24_card_top.png) top center/100% auto no-repeat,url(parts/P-25_card_bottom.png) bottom center/100% auto no-repeat,url(parts/P-26_card_side.png) left top/14px auto repeat-y,url(parts/P-26_card_side_r.png) right top/14px auto repeat-y,#fff;border:1px solid var(--ink);box-shadow:var(--shadow);margin-bottom:12px;}
 .shelf-row img{width:118px;height:88px;object-fit:cover;flex:0 0 auto;image-rendering:pixelated}
 .shelf-row .t{font-family:var(--dot);font-size:var(--fs-h);line-height:1.35}
 .shelf-row .d{font-size:var(--fs-s)}
@@ -158,10 +158,7 @@ a.shelf-row{text-decoration:none;color:inherit}
 .big-btn-img{display:block;margin:12px 0 18px}
 .big-btn-img img{width:100%;display:block;image-rendering:pixelated}
 .big-btn-img:active{transform:translate(2px,2px)}
-.yt-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);padding:12px;font-family:var(--dot);font-size:var(--fs-t);text-decoration:none;color:inherit;margin:0 0 18px}
-.yt-btn:active{transform:translate(2px,2px)}
-.yt-play{color:#FF0033;font-size:13px}
-.news{list-style:none}.news li{padding:10px 12px 10px 22px;margin-bottom:10px;background:url(parts/P-26_card_side.png) left top/10px auto repeat-y,#fff;border:1px solid var(--ink);box-shadow:var(--shadow);font-size:var(--fs-s)}.news b{font-family:var(--dot);font-weight:400;display:block;width:fit-content;background:var(--pink);color:#fff;padding:1px 8px;margin-bottom:4px;font-size:var(--fs-l)}
+.news{list-style:none}.news li{padding:26px 16px 24px;margin-bottom:12px;background:url(parts/P-24_card_top.png) top center/100% auto no-repeat,url(parts/P-25_card_bottom.png) bottom center/100% auto no-repeat,url(parts/P-26_card_side.png) left top/14px auto repeat-y,url(parts/P-26_card_side_r.png) right top/14px auto repeat-y,#fff;border:1px solid var(--ink);box-shadow:var(--shadow);font-size:var(--fs-s)}.news b{font-family:var(--dot);font-weight:400;display:block;width:fit-content;background:var(--pink);color:#fff;padding:1px 8px;margin-bottom:4px;font-size:var(--fs-l)}
 .news li.top{font-size:var(--fs-b);line-height:1.7}
 .news li.top b{font-size:var(--fs-t)}
 .xtl-frame{background:url(parts/P-24_card_top.png) top center/100% auto no-repeat,url(parts/P-25_card_bottom.png) bottom center/100% auto no-repeat,url(parts/P-26_card_side.png) left top/14px auto repeat-y,url(parts/P-26_card_side_r.png) right top/14px auto repeat-y,#fff;border:1px solid var(--ink);box-shadow:var(--shadow);padding:11% 20px 10%}
@@ -179,7 +176,8 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 /* opening hero */
 #hero{position:fixed;inset:0;max-width:430px;margin:0 auto;z-index:100;background-color:var(--bg);background-image:url(parts/P-02_hero.png);background-size:cover;background-position:center top;display:flex;flex-direction:column;transition:opacity .25s}
 #hero.hide{opacity:0;pointer-events:none}
-.hero-skip{position:absolute;top:16px;right:16px;margin-top:16px;font-family:var(--dot);font-size:var(--fs-a);line-height:1.45;text-decoration:underline;padding:8px}
+.hero-skip{position:absolute;top:16px;right:16px;margin-top:16px;font-family:var(--dot);font-size:var(--fs-a);line-height:1.45;background:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);padding:8px 14px}
+.hero-skip:active{transform:translate(2px,2px)}
 .hero-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 16px;text-align:center}
 .hero-open{width:132px;height:auto;image-rendering:pixelated;animation:blink 1.2s steps(2,start) infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
@@ -191,7 +189,8 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .hero-main{background:none;border:none;box-shadow:none;padding:0;line-height:0}
 .hero-main img{width:200px;height:auto;display:block;image-rendering:pixelated}
 .hero-main:active{transform:translate(2px,2px)}
-.hero-game-btn{font-family:var(--dot);font-size:var(--fs-a);line-height:1.45;text-decoration:underline;padding:8px}
+.hero-game-btn{font-family:var(--dot);font-size:var(--fs-a);line-height:1.45;background:var(--pink);color:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);padding:10px 22px}
+.hero-game-btn:active{transform:translate(2px,2px)}
 @media (prefers-reduced-motion:reduce){.tab.active{animation:none}.hero-open{animation:none}.hero-chara,.hero-chara.hopping{animation:none}.gift-pop{animation:none}.gift-banner::after,.gift-shine::after{animation:none;opacity:0}}
 .sns-row{display:flex;gap:8px;margin-top:12px}
 .sns-btn{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:8px 4px;border:1px solid var(--ink);box-shadow:var(--shadow);text-decoration:none;font-family:var(--dot);font-size:var(--fs-t);line-height:1.3;text-align:center}
@@ -240,7 +239,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .today-pose-name{font-family:var(--dot);font-size:var(--fs-d1);line-height:1.25}
 .omikuji-stage{position:relative;border:1px solid var(--ink);background:#FFF6EC;padding:14px;min-height:132px}
 .omikuji-result{text-align:center}
-.omikuji-rank{font-family:var(--dot);font-size:34px;line-height:1.2;color:var(--pink)}
+.omikuji-rank{font-family:var(--dot);font-size:34px;line-height:1.2;color:var(--pink-text)}
 #omikujiCanvas{position:absolute;inset:0;width:100%;height:100%;display:none;touch-action:none;cursor:pointer}
 .omikuji-btns{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
 .px-btn{font-family:var(--dot);font-size:var(--fs-t);background:var(--pink);color:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);padding:10px 16px;cursor:pointer}
@@ -260,7 +259,9 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .stamp-day img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain}
 .stamp-day .stamp-num{position:relative;z-index:1;background:rgba(255,255,255,.75);padding:0 2px}
 .msg-form{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px}
-.px-input{width:100%;font-size:16px;padding:10px;border:1px solid var(--ink);background:#fff;font-family:inherit}
+.px-input{width:100%;font-size:16px;padding:10px;border:2px solid var(--ink);background:#FFF6EC;font-family:inherit;box-shadow:inset 2px 2px 0 rgba(43,43,51,.10)}
+.px-input:focus{outline:2px solid var(--pink);outline-offset:1px}
+.px-btn-plate{background:url(parts/P-24_card_top.png) top center/100% auto no-repeat,url(parts/P-25_card_bottom.png) bottom center/100% auto no-repeat,#fff;color:var(--ink);padding:16px 16px}
 .msg-status{font-size:var(--fs-s);min-height:1.4em}
 .msg-status.ok{color:#1d9e75}
 .msg-card{border-top:1px dashed rgba(43,43,51,.3);padding:10px 0}
@@ -283,17 +284,17 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .fact-label{font-family:var(--dot);white-space:nowrap;font-size:var(--fs-t);line-height:1.5}
 .fact-label::before{content:'■';color:var(--pink);margin-right:6px}
 .fact-value{flex:1}
-.more-btn{display:block;font-family:var(--dot);font-size:var(--fs-a);line-height:1.45;color:var(--pink);margin-top:10px;padding:6px 0;text-align:left;min-height:44px}
+.more-btn{display:block;font-family:var(--dot);font-size:var(--fs-a);line-height:1.45;color:var(--pink-text);margin-top:10px;padding:6px 0;text-align:left;min-height:44px}
 .more-panel{margin-top:2px}
 .about-line{font-family:var(--dot);font-size:var(--fs-t);line-height:1.55;padding:7px 0;border-bottom:1px dashed rgba(43,43,51,.3)}
 .about-line:last-child{border-bottom:none}
 .live-label{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4}
 .live-label::before{content:'■';color:var(--pink);margin-right:6px}
-.goal-line{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:var(--fs-b);line-height:1.6}
-.goal-box{flex:0 0 auto;width:16px;height:16px;margin-top:4px;border:2px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#fff;font-family:var(--dot)}
-.goal-box.done{background:var(--pink)}
-.hist-line{display:flex;gap:10px;padding:3px 0;font-size:var(--fs-b);line-height:1.6}
-.hist-date{font-family:var(--dot);white-space:nowrap}
+.goal-line{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:var(--fs-b);line-height:1.6}
+.goal-box{flex:0 0 auto;width:22px;height:22px;margin-top:1px;border:2px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;color:#fff;font-family:var(--dot)}
+.goal-box.done{background:var(--pink);box-shadow:2px 2px 0 rgba(43,43,51,.18)}
+.hist-line{display:flex;gap:10px;padding:5px 0;font-size:var(--fs-b);line-height:1.6;align-items:baseline}
+.hist-date{font-family:var(--dot);white-space:nowrap;background:var(--pink);color:#fff;padding:0 7px}
 .stat-banners{display:flex;flex-direction:column;gap:12px}
 .stat-banner{position:relative}
 .stat-banner img{width:100%;height:auto;display:block}
@@ -304,7 +305,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 #birthdayNum.today{font-size:30px;letter-spacing:0;text-shadow:-2px -2px 0 var(--ink),0 -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 0 0 var(--ink),2px 0 0 var(--ink),-2px 2px 0 var(--ink),0 2px 0 var(--ink),2px 2px 0 var(--ink),5px 5px 0 var(--pink)}
 .stat-overlay .stat-num.today{font-size:34px;letter-spacing:0;text-shadow:-2px -2px 0 var(--ink),0 -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 0 0 var(--ink),2px 0 0 var(--ink),-2px 2px 0 var(--ink),0 2px 0 var(--ink),2px 2px 0 var(--ink),5px 5px 0 var(--pink)}
 .rows li.row-link{cursor:pointer}
-.rows li.row-link span::after{content:' →';color:var(--pink)}
+.rows li.row-link span::after{content:' →';color:var(--pink-text)}
 </style>
 </head>
 <body>
@@ -404,18 +405,18 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   </div>
 
   <div class="sec" id="featuredSec">
-    <div class="sec-h">今の目玉</div>
+    <img class="chip-pic" src="parts/P-08b_featured.png" alt="今の目玉">
     <div class="plate" id="featuredBody"></div>
   </div>
 
   <div class="sec" id="scheduleSec">
-    <div class="sec-h">週間配信予定表</div>
+    <img class="chip-pic" src="parts/P-08b_schedule.png" alt="週間配信予定表">
     <p class="tx-s" id="scheduleLabel"></p>
     <img class="schedule-img" id="scheduleImg" alt="週間配信予定表" style="margin-top:8px">
   </div>
 
   <div class="sec">
-    <div class="sec-h">目標と実績</div>
+    <img class="chip-pic" src="parts/P-08b_goals.png" alt="目標と実績">
     <div class="plate" id="achieveBody"></div>
   </div>
 
@@ -436,14 +437,14 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <div class="lead-time" id="streamTime"></div>
     <p class="topic-line mt8" id="streamIntro"></p>
     <a class="big-btn-img" id="mirrativBtn" target="_blank" rel="noopener"><img src="parts/P-17_mirrativ.png" alt="Mirrativ で会いにいく"></a>
-    <a class="yt-btn" id="ytBtn" target="_blank" rel="noopener"><span class="yt-play">▶</span><span id="ytLabel"></span></a>
+    <a class="big-btn-img" id="ytBtn" target="_blank" rel="noopener"><img id="ytImg" src="parts/H-01_youtube.png" alt="YouTube｜切り抜きShortsをみる"></a>
   </div>
   <div class="sec" id="liveSec">
-    <div class="sec-h">開催中</div>
+    <img class="chip-pic" src="parts/P-08b_live.png" alt="開催中">
     <div class="plate" id="liveBody"></div>
   </div>
   <div class="sec" id="nextSec">
-    <div class="sec-h">Next Event</div>
+    <img class="chip-pic" src="parts/P-08b_next.png" alt="次回のイベント">
     <div class="plate" id="nextBody"></div>
     <button class="go" id="toSchedule" type="button" style="background:none;border:none;padding:0;text-align:left">週間配信予定表はホームで見られるよ →</button>
   </div>
@@ -486,7 +487,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <p class="tx-b">ここは、来た人が遊んで、書ける場所。さきやのお部屋は、ホームにあるよ。</p>
     <div class="plaza-jump">
       <button class="px-btn" type="button" data-jump="asobiba">あそぶ</button>
-      <button class="px-btn px-btn-sub" type="button" data-jump="guestbook">かく</button>
+      <button class="px-btn px-btn-sub px-btn-plate" type="button" data-jump="guestbook">かく</button>
     </div>
   </div>
   <div class="sec" id="asobiba">
@@ -528,12 +529,12 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
         <textarea class="px-input" id="msgText" maxlength="500" rows="4" placeholder="応援メッセージをどうぞ" aria-label="応援メッセージ"></textarea>
         <div class="img-attach">
           <div class="img-attach-row">
-            <button class="px-btn px-btn-sub" id="msgImgBtn" type="button">画像をつける</button>
+            <button class="px-btn px-btn-sub px-btn-plate" id="msgImgBtn" type="button">画像をつける</button>
             <span class="tx-s">画像も1枚つけられます（自動で小さくして送ります）</span>
           </div>
           <div class="img-preview" id="msgImgPreview">
             <img id="msgImgThumb" alt="添付する画像のプレビュー">
-            <button class="px-btn px-btn-sub" id="msgImgRemove" type="button">はずす</button>
+            <button class="px-btn px-btn-sub px-btn-plate" id="msgImgRemove" type="button">はずす</button>
           </div>
           <input type="file" id="msgImgFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
         </div>
@@ -570,14 +571,14 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     status:{state:'毎日配信中だよ',rows:[{label:'今夜の配信',value:'22:00〜 Mirrativ',hot:true}]},
     pickup:{title:'カニドパ！',desc:'カニを増やして収穫！セッション型インクリメンタル（公開中・更新中）',url:'https://sakiyayoi.github.io/kanidopa-preview/',img:'img/work-kanidopa.webp',cta:'あそぶ →'},
     gift:{meta:'ミラティブ 12月回｜お誕生月企画 その1',result:'サンタ衣装、獲得できました！応援してくれたみんな、本当にありがとう。',schedule:[{date:'12/9',text:'ギフラン最終日｜サンタ衣装を獲得しました！'}],subhead:'結果報告',thanks:'たくさんの応援、本当にありがとうございました！みんなのおかげで、目標のサンタ衣装を獲得できました。'},
-    featured:{status:'live',from:'2026-12-11',until:'2026-12-21',name:'スラコロ Vol.109',period:'2026.12.11（金）〜12.21（月）',summary:'スラコロ Vol.109 開催中！累計メダル250万でペットラピピ、500万でペットクリスマスラピピがもらえる（〜12/21）。予想タップで一緒に遊べる！',details:[
-      {label:'期間',value:'2026年12月11日〜12月21日（クリスマス回）'},
+    featured:{status:'live',from:'2026-12-11',until:'2026-12-21',name:'スラコロ Vol.109',period:'2026年12月11日（金）〜12月21日（月）',summary:'スラコロ Vol.109 開催中！累計メダル250万でペットラピピ、500万でペットクリスマスラピピがもらえる（〜12/21）。予想タップで一緒に遊べる！',details:[
+      {label:'期間',value:'2026年12月11日（金）〜12月21日（月）（クリスマス回）'},
       {label:'特典と条件',value:'累計メダル250万達成で「ペットラピピ」、500万達成で「ペットクリスマスラピピ」がもらえる。頭乗りクリスマスラピピはエモモの宝玉（ガチャ）から'},
       {label:'ランキング',value:'配信者ランキングも同時開催中（ライブゲームチャンピオンシップ2026の対象。グループ1位で80pt）'}
-    ],checked:'2026.12.11 Mirrativ 公式Xで確認',
+    ],
       banner:'img/event-slacoro-vol109.png',
       bannerAlt:'スラコロ Vol.109 開催中！累計メダル250万でペットラピピ、500万でペットクリスマスラピピがもらえる（〜12/21）'},
-    nextEvent:{until:'2026-12-12',name:'プチラン オリジナルグッズ杯 アクリルお守り編',date:'2026.12.12（土）',note:'1〜5位・受け取り100万pt達成で、名前入りのアクリルお守りが作れる',
+    nextEvent:{until:'2026-12-12',name:'プチラン オリジナルグッズ杯 アクリルお守り編',date:'2026年12月12日（土）',note:'1〜5位・受け取り100万pt達成で、名前入りのアクリルお守りが作れる',
       banner:'img/event-puchiran-omamori.png',
       bannerAlt:'次回：プチオリジナルグッズ杯 アクリルお守り編。12/12 22:00〜。1〜5位・100万pt達成で名前入りお守りが作れる'},
     schedule:{weeks:[
@@ -590,9 +591,9 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       {done:false,text:'オリリボ！'},
       {done:false,text:'スタークラスS'}
     ],history:[
-      {date:'2026.12.09',text:'🥇 ギフラン（Mirrativ ギフトランキング 12月回）でサンタ衣装を獲得'},
-      {date:'2026.03.03',text:'🥇 イケボ🌈'},
-      {date:'2025.08.31',text:'🥇 週デビュラン'}
+      {date:'2026年12月9日',text:'🥇 ギフラン（Mirrativ ギフトランキング 12月回）でサンタ衣装を獲得'},
+      {date:'2026年3月3日',text:'🥇 イケボ🌈'},
+      {date:'2025年8月31日',text:'🥇 週デビュラン'}
     ]},
     stats:{streak:{baseDate:'2026-12-01',baseDays:451},birthday:{month:12,day:18}},
     works:{
@@ -611,12 +612,12 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       ]
     },
     news:[
-      {date:'2026.12.09',text:'ギフラン（Mirrativ ギフトランキング 12月回）でサンタ衣装を獲得しました！応援ありがとうございました'},
-      {date:'2026.12.06',text:'ゲーム「カニドパ！」を公開しました'},
-      {date:'2026.12.03',text:'ゲーム「配信者人生スロット」を公開しました'},
-      {date:'2026.11.23',text:'ゲーム「うさぎ、ゴリラを殴る。3D」を公開しました'},
-      {date:'2026.11.23',text:'診断「童話キャラ16タイプ診断」を公開しました'},
-      {date:'2026.11.18',text:'ゲーム「ちょうどいい湯かげん」を公開しました'}
+      {date:'2026年12月9日',text:'ギフラン（Mirrativ ギフトランキング 12月回）でサンタ衣装を獲得しました！応援ありがとうございました'},
+      {date:'2026年12月6日',text:'ゲーム「カニドパ！」を公開しました'},
+      {date:'2026年12月3日',text:'ゲーム「配信者人生スロット」を公開しました'},
+      {date:'2026年11月23日',text:'ゲーム「うさぎ、ゴリラを殴る。3D」を公開しました'},
+      {date:'2026年11月23日',text:'診断「童話キャラ16タイプ診断」を公開しました'},
+      {date:'2026年11月18日',text:'ゲーム「ちょうどいい湯かげん」を公開しました'}
     ],
     profile:{name:'八乙女さきや（やおとめ さきや）',intro:'Mirrativ 毎晩22時から配信。騒がしいかと思えば、しっかりお話も聞いている変なお兄さん。よく叫びよく笑う！みんなで一緒に何でも楽しみたい！',cardImg:'img/profile-card-data.png',speeches:['やっほー！毎晩22時はミラティブで会おう','ミルクティーがいちばん好きなんだ','ラーメン、カツ丼、寿司も大好き','合言葉は「やにかすおとめ」。ひらがなでどうぞ','誕生日は12月18日。お誕生月だよ','よく叫ぶ。よく笑う。それが俺'],features:[
       {head:'今日は、しゃべりを聞く？ 歌を聞く？',text:'雑談もゲームも歌も、俺の声ごと楽しんでって。聞いてるだけでも、話しかけてくれても嬉しいよ。',img:'img/profile-card-voice.png'},
@@ -726,7 +727,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       }
       snsRow.append(a);
     });
-    byId('ytLabel').textContent=stream.youtubeLabel;
+    byId('ytImg').alt=stream.youtubeLabel;
 
     var statusStateEl=byId('statusState');
     statusStateEl.replaceChildren();
@@ -787,7 +788,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
         }
       });
       liveBody.append(factBox);
-      liveBody.append(siteElement('p','tx-s',featured.checked));
       if(morePanel.children.length){
         var moreLabel='くわしく見る（'+moreNames.join('・')+'） →';
         var moreBtn=siteElement('button','more-btn',moreLabel);
@@ -1596,7 +1596,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       if(SQUARE_SHEET[p.sheet]) pic.style.aspectRatio='1 / 1';
       var nm=document.createElement('div'); nm.className='zukan-name'; nm.textContent=got?p.name:'？？？';
       cell.append(pic,nm);
-      if(got){ var dt=document.createElement('div'); dt.className='zukan-date'; dt.textContent=String(got).replace(/-/g,'.'); cell.append(dt); }
+      if(got){ var dt=document.createElement('div'); dt.className='zukan-date'; dt.textContent=String(got).replace(/^(\d{4})-(\d{2})-(\d{2}).*$/,function(m,y,mo,d){return y+'年'+Number(mo)+'月'+Number(d)+'日'}); cell.append(dt); }
       grid.append(cell);
     });
     var cnt=el('zukanCount'); if(cnt) cnt.textContent='（あつめた数 '+owned+'/'+S.daily.poses.length+'）';
@@ -1740,7 +1740,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
         var head=document.createElement('div'); head.className='msg-head';
         var nm=document.createElement('span'); nm.className='msg-name'; nm.textContent=m.name||'ななしさん';
         head.append(nm);
-        if(m.createdAt){ var dt=document.createElement('span'); dt.className='msg-date'; dt.textContent=String(m.createdAt).slice(0,10).replace(/-/g,'.'); head.append(dt); }
+        if(m.createdAt){ var dt=document.createElement('span'); dt.className='msg-date'; dt.textContent=String(m.createdAt).slice(0,10).replace(/^(\d{4})-(\d{2})-(\d{2})$/,function(mm,y,mo,d){return y+'年'+Number(mo)+'月'+Number(d)+'日'}); head.append(dt); }
         var tx=document.createElement('div'); tx.className='msg-text'; tx.textContent=m.text||'';
         card.append(head,tx);
         if(typeof m.image==='string'&&m.image.indexOf('data:image/')===0){
