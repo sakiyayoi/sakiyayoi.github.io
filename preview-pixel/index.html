@@ -116,9 +116,9 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .feature .d{font-size:var(--fs-b);line-height:1.7}
 .feature a{text-decoration:none;color:inherit;display:block}
 .shelf-list{margin:0}
-.shelf-row{display:flex;gap:12px;align-items:center;padding:8px 10px 8px 22px;background:url(parts/P-26_card_side.png) left top/10px auto repeat-y,#fff;border:1px solid var(--ink);box-shadow:var(--shadow);margin-bottom:10px;}
-.shelf-row img{width:56px;height:42px;object-fit:cover;flex:0 0 auto;image-rendering:pixelated}
-.shelf-row .t{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4}
+.shelf-row{display:flex;gap:14px;align-items:center;padding:10px 12px 10px 24px;background:url(parts/P-26_card_side.png) left top/10px auto repeat-y,#fff;border:1px solid var(--ink);box-shadow:var(--shadow);margin-bottom:12px;}
+.shelf-row img{width:118px;height:88px;object-fit:cover;flex:0 0 auto;image-rendering:pixelated}
+.shelf-row .t{font-family:var(--dot);font-size:var(--fs-h);line-height:1.35}
 .shelf-row .d{font-size:var(--fs-s)}
 a.shelf-row{text-decoration:none;color:inherit}
 .shelf-row .go{margin-left:auto;flex:0 0 auto}
@@ -252,6 +252,16 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .schedule-img{display:block;width:100%;height:auto;border:1px solid var(--ink);box-shadow:var(--shadow)}
 .event-banner{display:block;width:100%;height:auto}
 .live-item{margin-top:12px}
+.fact-box{margin-top:10px}
+.fact-line{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--sub);font-size:var(--fs-b);line-height:1.55}
+.fact-line:last-child{border-bottom:none}
+.fact-label{font-family:var(--dot);white-space:nowrap;font-size:var(--fs-t);line-height:1.5}
+.fact-label::before{content:'■';color:var(--pink);margin-right:6px}
+.fact-value{flex:1}
+.more-btn{display:block;font-family:var(--dot);font-size:var(--fs-a);line-height:1.45;color:var(--pink);margin-top:10px;padding:6px 0;text-align:left;min-height:44px}
+.more-panel{margin-top:2px}
+.about-line{font-family:var(--dot);font-size:var(--fs-t);line-height:1.55;padding:7px 0;border-bottom:1px dashed rgba(43,43,51,.3)}
+.about-line:last-child{border-bottom:none}
 .live-label{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4}
 .live-label::before{content:'■';color:var(--pink);margin-right:6px}
 .goal-line{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:var(--fs-b);line-height:1.6}
@@ -297,8 +307,10 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   <div class="about-panel" id="aboutPanel">
     <div class="inner">
       <h2>■ このサイトについて</h2>
-      <p>八乙女さきやの公式サイト、ピクセル版ホームの試作です。ピクセルのダイナーに、さきやが住んでいるイメージで作っています。</p>
-      <p>配信は毎晩22:00〜 Mirrativ。作品・お知らせは下のナビから見られます。</p>
+      <p class="about-line">八乙女さきやの公式サイト、ピクセル版ホームの試作です。</p>
+      <p class="about-line">ピクセルのダイナーに、さきやが住んでいるイメージで作っています。</p>
+      <p class="about-line">配信は毎晩22:00〜 Mirrativ。</p>
+      <p class="about-line">作品・お知らせは下のナビから見られます。</p>
     </div>
   </div>
 </header>
@@ -394,7 +406,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   <div class="sec">
     <img class="onair-img" src="parts/P-13_on_air.png" alt="ON AIR">
     <div class="lead-time" id="streamTime"></div>
-    <p class="tx-b mt8 plate" id="streamIntro"></p>
+    <p class="topic-line mt8" id="streamIntro"></p>
     <a class="big-btn-img" id="mirrativBtn" target="_blank" rel="noopener"><img src="parts/P-17_mirrativ.png" alt="Mirrativ で会いにいく"></a>
     <a class="yt-btn" id="ytBtn" target="_blank" rel="noopener"><span class="yt-play">▶</span><span id="ytLabel"></span></a>
   </div>
@@ -435,7 +447,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
         <a class="xtl-fallback" href="https://x.com/sakiyacha" target="_blank" rel="noopener"><img src="parts/P-23_sns_x.png" alt=""><span>@sakiyacha のポストをXで見る</span></a>
       </div>
     </div>
-    <p class="tx-s mt8">Xのタイムラインをそのまま表示しています。読み込めない時は、上のカードからXで見られます。</p>
   </div>
 </section>
 
@@ -659,8 +670,9 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     container.replaceChildren();
     items.forEach(function(item){
       var link=siteLink(item,'shelf-row');
+      link.setAttribute('aria-label',item.title+'：'+item.desc);
       var details=siteElement('div');
-      details.append(siteElement('div','t',item.title),siteElement('div','d',item.desc));
+      details.append(siteElement('div','t',item.title));
       link.append(details,siteElement('span','go',item.cta));
       container.append(link);
     });
@@ -712,9 +724,9 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     var home=byId('pickupHome');
     home.replaceChildren();
     var face=siteLink(pickup,'pickup-face');
-    face.setAttribute('aria-label','ピックアップ：'+pickup.title);
+    face.setAttribute('aria-label','ピックアップ：'+pickup.title+'｜'+pickup.desc);
     face.append(siteElement('span','pickup-t',pickup.title),
-      siteElement('span','pickup-d',pickup.desc),siteElement('span','go',pickup.cta));
+      siteElement('span','go',pickup.cta));
     home.append(face);
 
     renderShelf(byId('gamesShelf'),SITE.works.games);
@@ -737,12 +749,37 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 
       var liveBody=byId('liveBody');
       liveBody.replaceChildren(featuredBanner.cloneNode());
+      var factBox=siteElement('div','fact-box');
+      var morePanel=siteElement('div','more-panel');
+      morePanel.style.display='none';
+      var moreNames=[];
       featured.details.forEach(function(detail){
-        var item=siteElement('div','live-item');
-        item.append(siteElement('div','live-label',detail.label),siteElement('p','tx-b',detail.value));
-        liveBody.append(item);
+        if(detail.label==='期間'||detail.label==='参加方法'){
+          var fact=siteElement('div','fact-line');
+          fact.append(siteElement('span','fact-label',detail.label),siteElement('span','fact-value',detail.value));
+          factBox.append(fact);
+        }else{
+          moreNames.push(detail.label);
+          var item=siteElement('div','live-item');
+          item.append(siteElement('div','live-label',detail.label),siteElement('p','tx-b',detail.value));
+          morePanel.append(item);
+        }
       });
+      liveBody.append(factBox);
       liveBody.append(siteElement('p','tx-s',featured.checked));
+      if(morePanel.children.length){
+        var moreLabel='くわしく見る（'+moreNames.join('・')+'） →';
+        var moreBtn=siteElement('button','more-btn',moreLabel);
+        moreBtn.type='button';
+        moreBtn.setAttribute('aria-expanded','false');
+        moreBtn.addEventListener('click',function(){
+          var open=morePanel.style.display!=='none';
+          morePanel.style.display=open?'none':'';
+          moreBtn.setAttribute('aria-expanded',open?'false':'true');
+          moreBtn.textContent=open?moreLabel:'とじる';
+        });
+        liveBody.append(moreBtn,morePanel);
+      }
     }
 
     var schedule=SITE.schedule;
@@ -792,7 +829,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       line.append(siteElement('span','hist-date',entry.date),siteElement('span','',entry.text));
       achieveBody.append(line);
     });
-    achieveBody.append(siteElement('p','tx-b mt8',SITE.gift.thanks));
+    achieveBody.append(siteElement('p','topic-line mt8',SITE.gift.thanks.split('！')[0]+'！'));
 
     var nextEvent=SITE.nextEvent;
     byId('nextSec').style.display=nextEvent?'':'none';
