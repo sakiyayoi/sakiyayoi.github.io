@@ -190,6 +190,43 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .sns-youtube .sns-mark{color:#FF0033}
 .sns-x{background:var(--ink);color:#fff}
 .sns-btn.sns-img{padding:0;border:none;box-shadow:none;background:transparent;min-height:0}
+.mt0{margin-top:0}
+.daily-band{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin:4px 0 24px;padding:12px 14px;background:var(--pink);color:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);font-family:var(--dot);font-size:var(--fs-t);cursor:pointer;text-align:left}
+.daily-band-go{white-space:nowrap}
+.today-pose{display:flex;gap:14px;align-items:center}
+.pose-stage{width:76px;height:110px;flex:none;display:flex;align-items:flex-end;justify-content:center;background:#FFF6EC;border:1px solid var(--ink)}
+.pose-chara{width:64px;aspect-ratio:356/560;background-repeat:no-repeat}
+.today-pose-name{font-family:var(--dot);font-size:var(--fs-d1);line-height:1.25}
+.omikuji-stage{position:relative;border:1px solid var(--ink);background:#FFF6EC;padding:14px;min-height:132px}
+.omikuji-result{text-align:center}
+.omikuji-rank{font-family:var(--dot);font-size:34px;line-height:1.2;color:var(--pink)}
+#omikujiCanvas{position:absolute;inset:0;width:100%;height:100%;display:none;touch-action:none;cursor:pointer}
+.omikuji-btns{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.px-btn{font-family:var(--dot);font-size:var(--fs-t);background:var(--pink);color:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);padding:10px 16px;cursor:pointer}
+.px-btn-sub{background:#fff;color:var(--ink)}
+.px-btn[disabled]{opacity:.55;cursor:default}
+.zukan{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.zukan-cell{text-align:center}
+.zukan-pic{aspect-ratio:356/560;background-repeat:no-repeat;border:1px solid var(--ink);background-color:#FFF6EC}
+.zukan-cell.locked .zukan-pic{filter:brightness(0);opacity:.42}
+.zukan-name{font-family:var(--dot);font-size:11px;line-height:1.3;margin-top:3px}
+.zukan-date{font-size:10px;color:#888}
+.zukan-count{font-size:var(--fs-t)}
+.stamp-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.stamp-wd{font-family:var(--dot);font-size:11px;text-align:center;color:#888}
+.stamp-day{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:12px;background:#fff;border:1px solid #E8E0D8}
+.stamp-day.today{border:2px solid var(--pink);font-weight:700}
+.stamp-day img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain}
+.stamp-day .stamp-num{position:relative;z-index:1;background:rgba(255,255,255,.75);padding:0 2px}
+.msg-form{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px}
+.px-input{width:100%;font-size:16px;padding:10px;border:1px solid var(--ink);background:#fff;font-family:inherit}
+.msg-status{font-size:var(--fs-s);min-height:1.4em}
+.msg-status.ok{color:#1d9e75}
+.msg-card{border-top:1px dashed rgba(43,43,51,.3);padding:10px 0}
+.msg-head{display:flex;gap:8px;align-items:baseline}
+.msg-name{font-family:var(--dot)}
+.msg-date{font-size:11px;color:#888;margin-left:auto}
+.msg-text{font-size:var(--fs-b);line-height:1.7;white-space:pre-wrap;word-break:break-word}
 </style>
 </head>
 <body>
@@ -262,6 +299,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <img class="deco deco-chip" src="parts/P-19_sparkle.png" alt="" aria-hidden="true">
     <div id="pickupHome"></div>
   </section>
+  <button class="daily-band" id="dailyBand" type="button"><span>今日のポーズは『<span id="dailyBandPose"></span>』！</span><span class="daily-band-go">あそびばへ →</span></button>
 </section>
 
 <!-- STREAM -->
@@ -349,6 +387,49 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <div class="chara-bubble" id="roomTabBubble" aria-hidden="true"></div>
   </div>
   <p class="room-note">家具をタップすると、それぞれのページへ移動します。さきやはお部屋の中を歩き回っています。</p>
+  <div class="sec" id="asobiba">
+    <img class="chip-pic" src="parts/P-08b_asobiba.png" alt="あそびば">
+    <div class="plate">
+      <div class="sec-sub mt0">今日のポーズ</div>
+      <div class="today-pose">
+        <div class="pose-stage"><div class="pose-chara" id="todayPoseChara" role="img" aria-label="今日のポーズ"></div></div>
+        <div><div class="today-pose-name" id="todayPoseName"></div><p class="tx-s">日替わりで、みんな同じポーズ。お部屋のステージでも出会えるよ。</p></div>
+      </div>
+      <div class="sec-sub">今日のおみくじ</div>
+      <div class="omikuji-stage" id="omikujiStage">
+        <div class="omikuji-result" id="omikujiResult">
+          <div class="omikuji-rank" id="omikujiRank">？？？</div>
+          <p class="tx-b" id="omikujiComment">運勢を引くと、結果はこの下に隠れるよ</p>
+          <p class="tx-s" id="omikujiItem"></p>
+        </div>
+        <canvas id="omikujiCanvas" aria-label="おみくじのスクラッチ。ドラッグでこすってめくります"></canvas>
+      </div>
+      <div class="omikuji-btns">
+        <button class="px-btn" id="omikujiBtn" type="button">おみくじをひく</button>
+        <button class="px-btn px-btn-sub" id="omikujiTap" type="button" hidden>タップでめくる</button>
+      </div>
+      <p class="tx-s" id="omikujiNote">1日1回だけ。結果はその日で固定だよ。</p>
+      <div class="sec-sub">ポーズ図鑑 <span class="zukan-count" id="zukanCount"></span></div>
+      <div class="zukan" id="zukanGrid"></div>
+      <div class="sec-sub">訪問スタンプ</div>
+      <p class="tx-b">通算 <b id="stampTotal">0</b> 日、あそびに来たよ</p>
+      <div class="stamp-cal" id="stampCal"></div>
+      <p class="tx-s">記録はこの端末に保存されます。ブラウザのデータを消すと記録も消えます。</p>
+    </div>
+  </div>
+  <div class="sec" id="guestbook">
+    <img class="chip-pic" src="parts/P-08b_guest.png" alt="ゲストブック">
+    <div class="plate">
+      <p class="tx-s">送ってくれたメッセージは、内容を確認してから壁に貼られます。すぐには表示されません。</p>
+      <form class="msg-form" id="msgForm">
+        <input class="px-input" type="text" id="msgName" maxlength="30" placeholder="お名前（任意）" autocomplete="off" aria-label="お名前">
+        <textarea class="px-input" id="msgText" maxlength="500" rows="4" placeholder="応援メッセージをどうぞ" aria-label="応援メッセージ"></textarea>
+        <button class="px-btn" id="msgSubmit" type="submit">壁に貼る（送る）</button>
+        <p class="msg-status" id="msgStatus" role="status"></p>
+      </form>
+      <div class="msg-list" id="msgList"><p class="msg-empty tx-s">まだメッセージはありません。最初の一通を送ってみてね。</p></div>
+    </div>
+  </div>
 </section>
 </main>
 <footer><img class="foot-band" src="parts/P-18_ribbon_band.png" alt="" aria-hidden="true">八乙女さきや 公式サイト｜ピクセル版ホーム（試作）</footer>
@@ -403,7 +484,30 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       {label:'合言葉',value:'やにかすおとめ'},
       {label:'とくいなこと',value:'声と喋り／場をまとめる／療育の知識'},
       {label:'すきなもの',value:'うたうこと／おしゃべり／みんなとあそぶこと'}
-    ]}
+    ]},
+    daily:{
+      poses:[
+        {id:'idle',sheet:'idle',name:'ぼーっと',frames:2},
+        {id:'walk',sheet:'walk',name:'おさんぽ',frames:4},
+        {id:'wave',sheet:'wave',name:'てをふる',frames:2},
+        {id:'stretch',sheet:'stretch',name:'のびーっ',frames:2},
+        {id:'sit-tv',sheet:'sittv',name:'テレビ',frames:2},
+        {id:'sit-game',sheet:'sitgame',name:'ゲーム',frames:2},
+        {id:'sit-desk',sheet:'sitdesk',name:'かきもの',frames:2},
+        {id:'sitrelax',sheet:'sitrelax',name:'ひとやすみ',frames:2},
+        {id:'pinch',sheet:'pinch',name:'つままれ',frames:2},
+        {id:'dizzy',sheet:'dizzy',name:'めまわし',frames:2},
+        {id:'back',sheet:'back',name:'うしろむき',frames:4}
+      ],
+      comments:{
+        '大吉':['今日はなんでもうまくいく日。配信も絶好調の予感！','スンスンもご機嫌。いいことありそう。','思い切って新しいことを始めるなら今日！'],
+        '中吉':['いい流れが来てるよ。いつも通りが一番強い日。','誰かの優しい言葉に救われそう。','好きなものを食べると、もっと良くなる日。'],
+        '小吉':['小さなラッキーが転がってる日。見逃さないで。','ゆっくり進めば大丈夫。焦らないでね。','なくしたものが見つかるかも。'],
+        '吉':['穏やかで平和な日。それがいちばんの幸運だよ。','いつもの場所に、いつもの幸せがある日。','温かい飲みものでほっと一息つこう。'],
+        '末吉':['今日は充電の日。無理しないのが大正解。','うまくいかなくても大丈夫、明日があるよ。','早めに寝るのが今日のラッキーアクション。']
+      },
+      items:['カニドパ！','ミルクティー','ラーメン','カツ丼','お寿司','そばにいて','湯かげん','ポスターの星','お部屋のテレビ','ピンクのリボン']
+    }
   };
 
   function siteElement(tag, className, text){
@@ -620,6 +724,27 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     back:{src:'img/chara-back.webp',n:4}
   };
   Object.keys(SHEETS).forEach(function(k){ var im=new Image(); im.src=SHEETS[k].src; });
+  /* ---------- DailyCore（日替わりの決定・全員同じ） ---------- */
+  function jstToday(){
+    try{
+      var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+      var m={}; parts.forEach(function(p){m[p.type]=p.value});
+      return m.year+'-'+m.month+'-'+m.day;
+    }catch(e){
+      var d=new Date(Date.now()+9*3600*1000);
+      return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');
+    }
+  }
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  var DAILY_TODAY=jstToday();
+  var DAILY_DAYNUM=Math.floor(Date.UTC(+DAILY_TODAY.slice(0,4),+DAILY_TODAY.slice(5,7)-1,+DAILY_TODAY.slice(8,10))/86400000);
+  var DAILY_POSES=SITE.daily.poses;
+  var DAILY_CYCLE=Math.floor(DAILY_DAYNUM/DAILY_POSES.length);
+  var DAILY_ORDER=DAILY_POSES.slice();
+  (function(){var rnd=mulberry32(20261211+DAILY_CYCLE*7919);for(var i=DAILY_ORDER.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=DAILY_ORDER[i];DAILY_ORDER[i]=DAILY_ORDER[j];DAILY_ORDER[j]=t;}})();
+  var DAILY_TODAY_POSE=DAILY_ORDER[DAILY_DAYNUM%DAILY_POSES.length];
+  var DAILY_SIT_SHEETS={sittv:1,sitgame:1,sitdesk:1,sitrelax:1};
+  window.SakiyaDaily={today:DAILY_TODAY,dayNum:DAILY_DAYNUM,pose:DAILY_TODAY_POSE,todaySitSheet:DAILY_SIT_SHEETS[DAILY_TODAY_POSE.sheet]?DAILY_TODAY_POSE.sheet:null,mulberry32:mulberry32};
   var sitLines={
     sittv:'テレビみよっと',
     sitgame:'ゲームしよっと',
@@ -647,6 +772,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   Walker.prototype.setSheet=function(name){
     if(this.sheet===name) return;
     this.sheet=name; this.frame=-1;
+    try{ document.dispatchEvent(new CustomEvent('sakiya-pose',{detail:{sheet:name,room:!!this.isRoomTab}})); }catch(e){}
     var s=SHEETS[name];
     this.el.style.backgroundImage="url('"+s.src+"')";
     this.el.style.backgroundSize=(s.n*100)+'% 100%';
@@ -796,6 +922,10 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
         this.idleActDone=true;
         var firstPause=!this.firstPauseDone; this.firstPauseDone=true;
         if(this.isRoomTab){
+          if(firstPause&&window.SakiyaDaily&&SakiyaDaily.todaySitSheet){
+            this.enterSit(SakiyaDaily.todaySitSheet);
+            return false;
+          }
           var centerPct=this.centerX()/this.stage.clientWidth*100;
           var sitName;
           if(centerPct>=25&&centerPct<=40) sitName='sitgame';
@@ -1055,6 +1185,244 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       requestAnimationFrame(loop);
       window.addEventListener('resize',function(){walkers.forEach(function(w){w.baseLeft=null; w.x=0; w.measure();});});
   }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var D=window.SakiyaDaily, S=window.SITE;
+  if(!D||!S||!S.daily) return;
+  var KEY='sakiya.pixelhome.v1';
+  var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function load(){ try{ var s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.v===1&&Array.isArray(s.stamps)&&s.zukan) return s; }catch(e){} return null; }
+  var state=load()||{v:1,visitorSeed:(Math.random()*4294967296)>>>0,stamps:[],zukan:{},omikuji:null,rewards:[]};
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+  var today=D.today;
+  if(state.stamps.indexOf(today)<0){ state.stamps.push(today); state.stamps.sort(); save(); }
+  function el(id){ return document.getElementById(id); }
+  var SHEET_FILE={idle:'chara-idle',walk:'chara-walk',wave:'chara-wave',stretch:'chara-stretch',sittv:'chara-sit-tv',sitgame:'chara-sit-game',sitdesk:'chara-sit-desk',sitrelax:'chara-sitrelax',pinch:'chara-pinch',dizzy:'chara-dizzy',back:'chara-back'};
+  function sheetSrc(sheet){ return 'img/'+(SHEET_FILE[sheet]||('chara-'+sheet))+'.webp'; }
+  var POSE_BY_SHEET={}, POSE_BY_ID={};
+  var SQUARE_SHEET={sittv:1,sitgame:1,sitdesk:1,sitrelax:1};
+  S.daily.poses.forEach(function(p){ POSE_BY_SHEET[p.sheet]=p; POSE_BY_ID[p.id]=p; });
+
+  /* --- ホームの帯 --- */
+  var bandPose=el('dailyBandPose'); if(bandPose) bandPose.textContent=D.pose.name;
+  var band=el('dailyBand');
+  if(band) band.addEventListener('click',function(){
+    var nav=document.querySelector('.nav-btn[data-tab="room"]');
+    if(nav) nav.click();
+    setTimeout(function(){ var t=el('asobiba'); if(t) t.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'}); },80);
+  });
+
+  /* --- 今日のポーズ表示 --- */
+  var poseChara=el('todayPoseChara');
+  if(poseChara){
+    poseChara.style.backgroundImage="url('"+sheetSrc(D.pose.sheet)+"')";
+    poseChara.style.backgroundSize=(D.pose.frames*100)+'% 100%';
+    if(SQUARE_SHEET[D.pose.sheet]) poseChara.style.aspectRatio='1 / 1';
+    var pf=0;
+    var poseTimer=null;
+    function poseStep(){ pf=(pf+1)%D.pose.frames; poseChara.style.backgroundPosition=(D.pose.frames===1?0:(pf*100/(D.pose.frames-1)))+'% 0'; }
+    if(!REDUCED&&D.pose.frames>1){
+      poseTimer=setInterval(function(){ var room=document.getElementById('tab-room'); if(room&&room.classList.contains('active')&&!document.hidden) poseStep(); },420);
+    }
+  }
+  var poseName=el('todayPoseName'); if(poseName) poseName.textContent=D.pose.name;
+
+  /* --- 図鑑 --- */
+  function renderZukan(){
+    var grid=el('zukanGrid'); if(!grid) return;
+    grid.replaceChildren();
+    var owned=0;
+    S.daily.poses.forEach(function(p){
+      var got=state.zukan[p.id];
+      if(got) owned++;
+      var cell=document.createElement('div'); cell.className='zukan-cell'+(got?'':' locked');
+      var pic=document.createElement('div'); pic.className='zukan-pic';
+      pic.style.backgroundImage="url('"+sheetSrc(p.sheet)+"')";
+      pic.style.backgroundSize=(p.frames*100)+'% 100%';
+      pic.style.backgroundPosition='0 0';
+      if(SQUARE_SHEET[p.sheet]) pic.style.aspectRatio='1 / 1';
+      var nm=document.createElement('div'); nm.className='zukan-name'; nm.textContent=got?p.name:'？？？';
+      cell.append(pic,nm);
+      if(got){ var dt=document.createElement('div'); dt.className='zukan-date'; dt.textContent=String(got).replace(/-/g,'.'); cell.append(dt); }
+      grid.append(cell);
+    });
+    var cnt=el('zukanCount'); if(cnt) cnt.textContent='（あつめた数 '+owned+'/'+S.daily.poses.length+'）';
+  }
+  function registerPose(id){
+    if(!POSE_BY_ID[id]) return;
+    if(!state.zukan[id]){ state.zukan[id]=today; save(); }
+    renderZukan();
+  }
+  document.addEventListener('sakiya-pose',function(e){
+    var p=e.detail&&POSE_BY_SHEET[e.detail.sheet];
+    if(p) registerPose(p.id);
+  });
+  registerPose('walk');
+  /* あそびばが表示されたら今日のポーズを登録 */
+  var roomTab=document.getElementById('tab-room');
+  if(roomTab&&window.MutationObserver){
+    var mo=new MutationObserver(function(){ if(roomTab.classList.contains('active')) registerPose(D.pose.id); });
+    mo.observe(roomTab,{attributes:true,attributeFilter:['class']});
+    if(roomTab.classList.contains('active')) registerPose(D.pose.id);
+  }
+
+  /* --- 訪問スタンプ --- */
+  function renderStamps(){
+    var total=el('stampTotal'); if(total) total.textContent=state.stamps.length;
+    var cal=el('stampCal'); if(!cal) return;
+    cal.replaceChildren();
+    var y=+today.slice(0,4), mo2=+today.slice(5,7);
+    var first=new Date(Date.UTC(y,mo2-1,1));
+    var startWd=(first.getUTCDay()+6)%7; /* 月曜始まり */
+    var days=new Date(Date.UTC(y,mo2,0)).getUTCDate();
+    ['月','火','水','木','金','土','日'].forEach(function(w){ var d=document.createElement('div'); d.className='stamp-wd'; d.textContent=w; cal.append(d); });
+    for(var i=0;i<startWd;i++){ cal.append(document.createElement('div')); }
+    for(var dnum=1;dnum<=days;dnum++){
+      var ds=y+'-'+String(mo2).padStart(2,'0')+'-'+String(dnum).padStart(2,'0');
+      var cell=document.createElement('div'); cell.className='stamp-day'+(ds===today?' today':'');
+      var num=document.createElement('span'); num.className='stamp-num'; num.textContent=dnum; cell.append(num);
+      if(state.stamps.indexOf(ds)>=0){
+        var im=document.createElement('img'); im.src='parts/P-27_stamp.png'; im.alt='訪問スタンプ'; im.setAttribute('aria-hidden','true');
+        im.onerror=function(){ im.remove(); cell.style.background='#FFE3F0'; };
+        cell.append(im);
+      }
+      cal.append(cell);
+    }
+  }
+
+  /* --- おみくじ --- */
+  function hashStr(s){ var h=2166136261; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+  function drawResult(){
+    var rnd=D.mulberry32(hashStr(today+':'+state.visitorSeed));
+    var r=rnd();
+    var rank=r<0.15?'大吉':r<0.40?'中吉':r<0.65?'小吉':r<0.85?'吉':'末吉';
+    var comments=S.daily.comments[rank];
+    return {date:today,rank:rank,comment:comments[Math.floor(rnd()*comments.length)],item:S.daily.items[Math.floor(rnd()*S.daily.items.length)],revealed:false};
+  }
+  var canvas=el('omikujiCanvas'), oBtn=el('omikujiBtn'), oTap=el('omikujiTap');
+  function showResult(){
+    var o=state.omikuji;
+    el('omikujiRank').textContent=o.rank;
+    el('omikujiComment').textContent=o.comment;
+    el('omikujiItem').textContent='ラッキーアイテム：'+o.item;
+    if(canvas) canvas.style.display='none';
+    if(oTap) oTap.hidden=true;
+    if(oBtn){ oBtn.disabled=true; oBtn.textContent='今日はもう引いたよ'; }
+  }
+  function setupScratch(){
+    if(!canvas) { reveal(); return; }
+    var stage=el('omikujiStage');
+    var w=stage.clientWidth, h=stage.clientHeight;
+    if(!w||!h){ reveal(); return; }
+    var dpr=window.devicePixelRatio||1;
+    canvas.width=w*dpr; canvas.height=h*dpr;
+    canvas.style.display='block';
+    var ctx=canvas.getContext('2d');
+    ctx.scale(dpr,dpr);
+    ctx.fillStyle='#FF5C9E'; ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='#FFD3E6';
+    for(var x=12;x<w;x+=28){ for(var y=12;y<h;y+=28){ ctx.fillRect(x,y,4,4); } }
+    ctx.fillStyle='#fff'; ctx.font='16px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('こすってめくってね',w/2,h/2+5);
+    ctx.globalCompositeOperation='destination-out';
+    var drawing=false, moves=0;
+    function pos(e){ var r=canvas.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
+    function scratch(e){ var p=pos(e); ctx.beginPath(); ctx.arc(p.x,p.y,24,0,Math.PI*2); ctx.fill(); if(++moves%12===0) checkCleared(); }
+    function checkCleared(){
+      try{
+        var data=ctx.getImageData(0,0,canvas.width,canvas.height).data, clear=0, total=0;
+        for(var i=3;i<data.length;i+=32){ total++; if(data[i]===0) clear++; }
+        if(total&&clear/total>=0.4) reveal();
+      }catch(e){}
+    }
+    canvas.onpointerdown=function(e){ drawing=true; try{canvas.setPointerCapture(e.pointerId);}catch(err){} scratch(e); };
+    canvas.onpointermove=function(e){ if(drawing) scratch(e); };
+    canvas.onpointerup=canvas.onpointercancel=function(){ drawing=false; checkCleared(); };
+    if(oTap){ oTap.hidden=false; oTap.onclick=reveal; }
+  }
+  function reveal(){
+    if(state.omikuji&&!state.omikuji.revealed){ state.omikuji.revealed=true; save(); }
+    showResult();
+  }
+  if(oBtn){
+    if(state.omikuji&&state.omikuji.date===today){
+      if(state.omikuji.revealed) showResult();
+      else { el('omikujiRank').textContent=state.omikuji.rank; el('omikujiComment').textContent=state.omikuji.comment; el('omikujiItem').textContent='ラッキーアイテム：'+state.omikuji.item; oBtn.disabled=true; oBtn.textContent='今日はもう引いたよ'; if(REDUCED) reveal(); else setupScratch(); }
+    }else{
+      oBtn.addEventListener('click',function(){
+        state.omikuji=drawResult(); save();
+        el('omikujiRank').textContent=state.omikuji.rank;
+        el('omikujiComment').textContent=state.omikuji.comment;
+        el('omikujiItem').textContent='ラッキーアイテム：'+state.omikuji.item;
+        oBtn.disabled=true; oBtn.textContent='今日はもう引いたよ';
+        if(REDUCED) reveal(); else setupScratch();
+      });
+    }
+  }
+
+  /* --- ゲストブック --- */
+  var ROOM_API='https://sakiya-counter-lab.sakiyayoi.chatgpt.site';
+  function apiFetch(path,opts){
+    opts=opts||{};
+    var ctl=('AbortController' in window)?new AbortController():null;
+    var timer=ctl?setTimeout(function(){ ctl.abort(); },8000):0;
+    var init={method:opts.method||'GET'};
+    if(ctl) init.signal=ctl.signal;
+    if(opts.body){ init.headers={'Content-Type':'application/json'}; init.body=JSON.stringify(opts.body); }
+    return fetch(ROOM_API+path,init).then(function(r){
+      if(timer) clearTimeout(timer);
+      if(!r.ok) throw new Error('ng');
+      return r.json();
+    },function(err){ if(timer) clearTimeout(timer); throw err; });
+  }
+  function loadMessages(){
+    var list=el('msgList'); if(!list||!window.fetch) return;
+    apiFetch('/api/messages').then(function(data){
+      var msgs=(data&&data.messages)||[];
+      if(!msgs.length) return;
+      list.replaceChildren();
+      for(var i=msgs.length-1;i>=0;i--){
+        var m=msgs[i];
+        var card=document.createElement('div'); card.className='msg-card';
+        var head=document.createElement('div'); head.className='msg-head';
+        var nm=document.createElement('span'); nm.className='msg-name'; nm.textContent=m.name||'ななしさん';
+        head.append(nm);
+        if(m.createdAt){ var dt=document.createElement('span'); dt.className='msg-date'; dt.textContent=String(m.createdAt).slice(0,10).replace(/-/g,'.'); head.append(dt); }
+        var tx=document.createElement('div'); tx.className='msg-text'; tx.textContent=m.text||'';
+        card.append(head,tx);
+        list.append(card);
+      }
+    }).catch(function(){ /* 読めなくても空表示のまま */ });
+  }
+  loadMessages();
+  var form=el('msgForm');
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var nameEl=el('msgName'), textEl=el('msgText'), btn=el('msgSubmit'), status=el('msgStatus');
+      var text=(textEl.value||'').trim();
+      if(!text){ status.textContent='メッセージを書いてから送ってね。'; status.classList.remove('ok'); return; }
+      if(btn.disabled) return;
+      btn.disabled=true;
+      status.textContent='送っています…'; status.classList.remove('ok');
+      apiFetch('/api/messages',{method:'POST',body:{name:(nameEl.value||'').trim(),text:text}}).then(function(){
+        textEl.value='';
+        status.textContent='ありがとう！内容を確認してから、ここに飾られます。';
+        status.classList.add('ok');
+        btn.disabled=false;
+      }).catch(function(){
+        btn.disabled=false;
+        status.textContent='今は送れなかったみたい。時間をおいて、もう一度試してみてね。';
+        status.classList.remove('ok');
+      });
+    });
+  }
+
+  renderZukan();
+  renderStamps();
 })();
 </script>
 </body>
