@@ -63,7 +63,23 @@ main{max-width:430px;margin:0 auto;padding:16px 16px 8px}
 .status-head img{width:36px;height:36px;object-fit:cover;border:1px solid var(--ink);image-rendering:pixelated;background:var(--sub)}
 .status-name{font-family:var(--dot);font-size:var(--fs-d1);line-height:1.25}
 .status-state{font-family:var(--dot);font-size:var(--fs-a);line-height:1.45}
-.datetime{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4;margin:10px 0 6px;border-top:2px dashed var(--ink);padding-top:4px}
+.datetime{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4;margin:10px 0 6px;border-top:2px dashed var(--ink);padding-top:6px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.dt-date{white-space:nowrap}
+.clock{font-family:var(--dot);font-size:var(--fs-d1);line-height:1.15;white-space:nowrap}
+.clock .js-ss{font-size:.66em;color:var(--pink)}
+.clock-colon{animation:colonBlink 1s steps(1) infinite}
+@keyframes colonBlink{0%,55%{opacity:1}56%,100%{opacity:.2}}
+.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#F43F5E;box-shadow:0 0 0 3px rgba(244,63,94,.16);margin-right:7px;animation:livePulse 1.6s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.3}}
+#statusRows li.row-link span::after{display:inline-block;animation:arrowNudge 1.8s ease-in-out infinite}
+@keyframes arrowNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+.wall-clock{position:absolute;left:95.59%;top:6.46%;width:4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#FFF6EC;z-index:2;pointer-events:none}
+.wall-hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;background:var(--ink)}
+.wall-hour{width:15%;height:27%;margin-left:-7.5%}
+.wall-min{width:11%;height:40%;margin-left:-5.5%}
+.wall-sec{width:6%;height:45%;margin-left:-3%;background:#D53755}
+.wall-pin{position:absolute;left:50%;top:50%;width:17%;height:17%;transform:translate(-50%,-50%);border-radius:50%;background:#D53755}
+@media (prefers-reduced-motion:reduce){.live-dot,.clock-colon,#statusRows li.row-link span::after{animation:none}.wall-sec{display:none}}
 .rows{list-style:none}
 .rows li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--sub);font-size:var(--fs-s)}
 .rows li b{font-family:var(--dot);font-weight:400;white-space:nowrap;font-size:var(--fs-l)}
@@ -150,25 +166,6 @@ a.shelf-row{text-decoration:none;color:inherit}
 .xtl-fallback:active{transform:translate(2px,2px)}
 footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot);font-size:var(--fs-f);line-height:1.6;text-align:center}
 .foot-band{display:block;width:100%;height:auto;image-rendering:pixelated;margin:0 auto 10px}
-/* opening hero */
-#hero{position:fixed;inset:0;max-width:430px;margin:0 auto;z-index:100;background-color:var(--bg);background-image:url(parts/P-02_hero.png);background-size:cover;background-position:center top;display:flex;flex-direction:column;transition:opacity .25s}
-#hero.hide{opacity:0;pointer-events:none}
-.hero-skip{position:absolute;top:16px;right:16px;margin-top:16px;font-family:var(--dot);font-size:var(--fs-a);line-height:1.45;text-decoration:underline;padding:8px}
-.hero-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 16px;text-align:center}
-.hero-open{width:132px;height:auto;image-rendering:pixelated;animation:blink 1.2s steps(2,start) infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-.hero-logo-img{width:78%;max-width:304px;height:auto;image-rendering:pixelated}
-.hero-plate{background:rgba(255,255,255,.85);border:1px solid var(--ink);box-shadow:var(--shadow);padding:8px 14px}
-.hero-catch{font-family:var(--dot);font-size:var(--fs-h);line-height:1.35}
-.hero-sub{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4}
-.hero-chara{width:120px;image-rendering:pixelated;animation:heroBob 2.4s ease-in-out infinite}
-@keyframes heroBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes heroHop{0%{transform:translateY(0)}35%{transform:translateY(-19px)}60%{transform:translateY(0)}80%{transform:translateY(-8px)}100%{transform:translateY(0)}}
-.hero-chara.hopping{animation:heroHop .7s ease}
-.hero-main{background:none;border:none;box-shadow:none;padding:0;line-height:0}
-.hero-main img{width:200px;height:auto;display:block;image-rendering:pixelated}
-.hero-main:active{transform:translate(2px,2px)}
-.hero-game-btn{font-family:var(--dot);font-size:var(--fs-a);line-height:1.45;text-decoration:underline;padding:8px}
 .furn{position:absolute;z-index:1;padding:0;line-height:0;-webkit-tap-highlight-color:transparent}
 .furn img{display:block;width:100%}
 .furn:active{transform:scale(.96)}
@@ -193,7 +190,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .poster-dots button{width:26px;height:22px;display:flex;align-items:center;justify-content:center;padding:0}
 .poster-dots button::after{content:'';width:6px;height:6px;border-radius:99px;background:#e0d0ea;transition:width .2s,background .2s}
 .poster-dots button.on::after{width:15px;background:var(--pink)}
-@media (prefers-reduced-motion:reduce){.tab.active{animation:none}.hero-open{animation:none}.hero-chara,.hero-chara.hopping{animation:none}.gift-pop{animation:none}.gift-banner::after,.gift-shine::after{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){.tab.active{animation:none}.gift-pop{animation:none}.gift-banner::after,.gift-shine::after{animation:none;opacity:0}}
 .sns-row{display:flex;gap:8px;margin-top:12px}
 .sns-btn{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:8px 4px;border:1px solid var(--ink);box-shadow:var(--shadow);text-decoration:none;font-family:var(--dot);font-size:var(--fs-t);line-height:1.3;text-align:center}
 .sns-btn:active{transform:translate(2px,2px)}
@@ -208,10 +205,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .mt0{margin-top:0}
 .daily-band{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin:4px 0 24px;padding:12px 14px;background:var(--pink);color:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);font-family:var(--dot);font-size:var(--fs-t);cursor:pointer;text-align:left}
 .daily-band-go{white-space:nowrap}
-.feat-heads{display:flex;flex-direction:column}
-.feat-head-btn{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4;text-align:left;background:none;border:none;border-bottom:1px dashed rgba(43,43,51,.3);padding:10px 2px;cursor:pointer;color:var(--ink);width:100%}
-.feat-head-btn::before{content:'■';color:var(--pink);margin-right:8px}
-.feat-head-btn:last-child{border-bottom:none}
 .feat-more{margin-top:12px}
 .feat{padding:10px 0;border-top:1px dashed rgba(43,43,51,.3)}
 .feat:first-child{border-top:none;padding-top:2px}
@@ -307,20 +300,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 </style>
 </head>
 <body>
-<div id="hero" role="dialog" aria-label="オープニング">
-  <button class="hero-skip" id="heroSkip">スキップ</button>
-  <div class="hero-in">
-    <img class="hero-open" src="parts/P-11_open.png" alt="OPEN">
-    <img class="hero-logo-img" src="parts/P-01_logo.png" alt="八乙女さきや">
-    <div class="hero-plate">
-      <div class="hero-catch">ピクセルのダイナーへ、ようこそ。</div>
-      <div class="hero-sub" id="heroSub"></div>
-    </div>
-    <img class="hero-chara" src="img/chara-stand.webp" alt="八乙女さきや ちびキャラ">
-    <button class="hero-main" id="heroEnter"><img src="parts/P-12_enter.png" alt="はいってみる"></button>
-    <button class="hero-game-btn" id="heroRoom">お部屋へ</button>
-  </div>
-</div>
 <div class="checker-top" aria-hidden="true"></div>
 <header class="topbar">
   <div class="topbar-in">
@@ -348,6 +327,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <div class="room-bleed">
       <div class="room-stage">
         <img class="room-bg" src="img/room-diner-bg.webp" alt="さきやのお部屋">
+        <div class="wall-clock" aria-hidden="true"><div class="wall-hand wall-hour" id="wallHour"></div><div class="wall-hand wall-min" id="wallMin"></div><div class="wall-hand wall-sec" id="wallSec"></div><div class="wall-pin"></div></div>
         <div class="home-decor poster" style="left:4%;top:6%;width:34%" aria-hidden="true"><img src="img/poster-diner.webp" alt=""></div>
         <div class="home-decor" style="left:2.5%;bottom:6.5%;width:19.5%" aria-hidden="true"><img src="img/tv-diner.webp" alt=""></div>
         <div class="home-decor" style="left:72%;bottom:6.5%;width:6%" aria-hidden="true"><img src="img/plant-diner.webp" alt=""></div>
@@ -368,7 +348,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
         <img src="img/chara.webp" alt="八乙女さきや">
         <div><div class="status-name">八乙女さきや</div><div class="status-state" id="statusState"></div></div>
       </div>
-      <div class="datetime"><span class="js-date">----/--/--</span> <span class="js-weekday">-</span> ／ <span class="js-time hm">--:--</span></div>
+      <div class="datetime"><span class="dt-date"><span class="js-date">----/--/--</span> <span class="js-weekday">-</span></span><span class="clock" role="timer" aria-label="現在時刻"><span class="js-hh">--</span><span class="clock-colon">:</span><span class="js-mm">--</span><span class="clock-colon">:</span><span class="js-ss">--</span></span></div>
       <ul class="rows" id="statusRows"></ul>
     </div>
     <div class="sns-row" id="snsRow"></div>
@@ -390,7 +370,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   <div class="sec" id="profile">
     <img class="chip-pic" src="parts/P-08b_about.png" alt="さきやのこと">
     <img class="deco deco-chip" src="parts/P-19_sparkle.png" alt="" aria-hidden="true">
-    <div class="feat-heads" id="featHeads"></div>
     <div class="plate">
       <div class="prof-name" id="profName"></div>
       <div class="prof-standing">
@@ -576,21 +555,20 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 <script>
 (function(){
   var SITE={
-    stream:{timeLabel:'毎晩 22:00〜',heroSub:'毎晩22:00〜 Mirrativ で配信中',intro:'雑談・ゲーム・歌。見るだけ・コメントだけ大歓迎。',youtubeLabel:'YouTube｜切り抜きShortsをみる'
+    stream:{timeLabel:'毎晩 22:00〜',intro:'雑談・ゲーム・歌。見るだけ・コメントだけ大歓迎。',youtubeLabel:'YouTube｜切り抜きShortsをみる'
     },
     sns:[
       {id:'mirrativ',label:'Mirrativ',sub:'まいにち配信',mark:'▶',url:'https://www.mirrativ.com/user/150564080',img:'parts/P-21_sns_mirrativ.png',alt:'Mirrativ のプロフィールを開く'},
       {id:'youtube',label:'YouTube',sub:'切り抜きShorts',mark:'▶',url:'https://www.youtube.com/@yaotome_sakiya',img:'parts/P-22_sns_youtube.png',alt:'YouTube チャンネルを開く'},
       {id:'x',label:'X',sub:'@sakiyacha',mark:'',url:'https://x.com/sakiyacha',img:'parts/P-23_sns_x.png',alt:'X のプロフィールを開く'}
     ],
-    status:{state:'■ 毎日配信中だよ',rows:[{label:'今夜の配信',value:'22:00〜 Mirrativ',hot:true}]},
+    status:{state:'毎日配信中だよ',rows:[{label:'今夜の配信',value:'22:00〜 Mirrativ',hot:true}]},
     pickup:{title:'カニドパ！',desc:'カニを増やして収穫！セッション型インクリメンタル（公開中・更新中）',url:'https://sakiyayoi.github.io/kanidopa-preview/',img:'img/work-kanidopa.webp',cta:'あそぶ →'},
     gift:{meta:'ミラティブ 12月回｜お誕生月企画 その1',result:'サンタ衣装、獲得できました！応援してくれたみんな、本当にありがとう。',schedule:[{date:'12/9',text:'ギフラン最終日｜サンタ衣装を獲得しました！'}],subhead:'結果報告',thanks:'たくさんの応援、本当にありがとうございました！みんなのおかげで、目標のサンタ衣装を獲得できました。'},
     featured:{status:'live',from:'2026-12-11',until:'2026-12-21',name:'スラコロ Vol.109',period:'2026.12.11（金）〜12.21（月）',summary:'スラコロ Vol.109 開催中！累計メダル250万でペットラピピ、500万でペットクリスマスラピピがもらえる（〜12/21）。予想タップで一緒に遊べる！',details:[
       {label:'期間',value:'2026年12月11日〜12月21日（クリスマス回）'},
       {label:'特典と条件',value:'累計メダル250万達成で「ペットラピピ」、500万達成で「ペットクリスマスラピピ」がもらえる。頭乗りクリスマスラピピはエモモの宝玉（ガチャ）から'},
-      {label:'ランキング',value:'配信者ランキングも同時開催中（ライブゲームチャンピオンシップ2026の対象。グループ1位で80pt）'},
-      {label:'参加方法',value:'① Mirrativ の配信でスラコロを開く　② 勝つと思うモンスターにメダルをBETする'}
+      {label:'ランキング',value:'配信者ランキングも同時開催中（ライブゲームチャンピオンシップ2026の対象。グループ1位で80pt）'}
     ],checked:'2026.12.11 Mirrativ 公式Xで確認',
       banner:'img/event-slacoro-vol109.png',
       bannerAlt:'スラコロ Vol.109 開催中！累計メダル250万でペットラピピ、500万でペットクリスマスラピピがもらえる（〜12/21）'},
@@ -717,7 +695,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     var profile=SITE.profile;
     function byId(id){return document.getElementById(id)}
 
-    byId('heroSub').textContent=stream.heroSub;
     byId('streamTime').textContent=stream.timeLabel;
     byId('streamIntro').textContent=stream.intro;
     var snsById={};
@@ -746,7 +723,11 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     });
     byId('ytLabel').textContent=stream.youtubeLabel;
 
-    byId('statusState').textContent=status.state;
+    var statusStateEl=byId('statusState');
+    statusStateEl.replaceChildren();
+    var liveDot=siteElement('span','live-dot');
+    liveDot.setAttribute('aria-hidden','true');
+    statusStateEl.append(liveDot,document.createTextNode(status.state));
     var statusRows=byId('statusRows');
     renderRows(statusRows,status.rows);
     var firstStatusRow=statusRows.querySelector('li');
@@ -789,7 +770,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       morePanel.style.display='none';
       var moreNames=[];
       featured.details.forEach(function(detail){
-        if(detail.label==='期間'||detail.label==='参加方法'){
+        if(detail.label==='期間'){
           var fact=siteElement('div','fact-line');
           fact.append(siteElement('span','fact-label',detail.label),siteElement('span','fact-value',detail.value));
           factBox.append(fact);
@@ -917,9 +898,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       if(!event.repeat) standing.click();
     };
 
-    var featHeads=byId('featHeads');
     var profFeatures=byId('profFeatures');
-    featHeads.replaceChildren();
     profFeatures.replaceChildren();
     profile.features.forEach(function(feature,index){
       var card=siteElement('div','feat');
@@ -947,13 +926,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       card.append(heading,panel);
       profFeatures.append(card);
 
-      var contentsButton=siteElement('button','feat-head-btn',feature.head);
-      contentsButton.type='button';
-      contentsButton.addEventListener('click',function(){
-        setExpanded(true);
-        scrollToFeat(index);
-      });
-      featHeads.append(contentsButton);
     });
 
     function addProfileReaction(button){
@@ -994,10 +966,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     }
   }
 
-  function scrollToFeat(i){
-    var t=document.getElementById('profFeat'+i);
-    if(t) t.scrollIntoView({behavior:(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'});
-  }
   function gotoProfile(){
     show('home');
     setTimeout(function(){ var t=document.getElementById('profile'); if(t) t.scrollIntoView({behavior:(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'}); },80);
@@ -1051,20 +1019,19 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     document.querySelectorAll('.js-date-short').forEach(function(e){e.textContent=pad(d.getMonth()+1)+'/'+pad(d.getDate())+'('+wd[d.getDay()]+')'});
     document.querySelectorAll('.js-weekday').forEach(function(e){e.textContent=wd[d.getDay()]+'曜日'});
     document.querySelectorAll('.js-time').forEach(function(e){e.textContent=e.closest('.time-pill')||e.classList.contains('hm')?pad(d.getHours())+':'+pad(d.getMinutes()):time});
+    document.querySelectorAll('.js-hh').forEach(function(e){e.textContent=pad(d.getHours())});
+    document.querySelectorAll('.js-mm').forEach(function(e){e.textContent=pad(d.getMinutes())});
+    document.querySelectorAll('.js-ss').forEach(function(e){e.textContent=pad(d.getSeconds())});
+    var wH=document.getElementById('wallHour'), wM=document.getElementById('wallMin'), wS=document.getElementById('wallSec');
+    if(wH&&wM&&wS){
+      var sec=d.getSeconds(), min=d.getMinutes(), hr=d.getHours()%12;
+      wS.style.transform='rotate('+(sec*6)+'deg)';
+      wM.style.transform='rotate('+((min+sec/60)*6)+'deg)';
+      wH.style.transform='rotate('+((hr+min/60)*30)+'deg)';
+    }
   }
   tick(); setInterval(tick,1000);
   window.__showTab=show;
-  var hero=document.getElementById('hero');
-  function closeHero(){
-    if(!hero||hero.classList.contains('hide')) return;
-    hero.classList.add('hide');
-    var hb=document.querySelector('#tab-home .gift-pop');
-    if(hb){hb.classList.remove('gift-pop');void hb.offsetWidth;hb.classList.add('gift-pop')}
-    setTimeout(function(){hero.style.display='none'},250);
-  }
-  document.getElementById('heroEnter').addEventListener('click',closeHero);
-  document.getElementById('heroSkip').addEventListener('click',closeHero);
-  document.getElementById('heroRoom').addEventListener('click',function(){closeHero();show('room')});
 
   /* character motion v5: real walk-cycle sprite sheets from the official site's room
      (preview-gx mini-chara system, assets/parts). chara-walk.webp = 4 frames side view
@@ -1076,16 +1043,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
      original, so the character moonwalked in both directions.) Walk bob/lean/turn/
      settle numbers are gx's. Tap jump keeps the room-space hop keyframes. */
   var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var heroChara=hero.querySelector('.hero-chara');
-  heroChara.addEventListener('click',function(){
-    if(reduceMotion) return;
-    heroChara.classList.remove('hopping');
-    void heroChara.offsetWidth;
-    heroChara.classList.add('hopping');
-  });
-  heroChara.addEventListener('animationend',function(e){
-    if(e.animationName==='heroHop') heroChara.classList.remove('hopping');
-  });
   var HOP_KEYS=[[0,0],[0.35,-19],[0.6,0],[0.8,-8],[1,0]];
   function hopY(t){
     for(var i=1;i<HOP_KEYS.length;i++){
