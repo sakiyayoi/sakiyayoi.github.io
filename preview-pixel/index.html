@@ -375,11 +375,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   </div>
 
   <div class="sec">
-    <div class="sec-h">はじめての方へ</div>
-    <div class="plate" id="beginnerBody"></div>
-  </div>
-
-  <div class="sec">
     <div class="sec-h">目標と実績</div>
     <div class="plate" id="achieveBody"></div>
   </div>
@@ -561,12 +556,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       banner:'img/event-puchiran-omamori.png',
       bannerAlt:'次回：プチオリジナルグッズ杯 アクリルお守り編。12/12 22:00〜。1〜5位・100万pt達成で名前入りお守りが作れる'},
     schedule:{img:'img/schedule-20261207.png',start:'2026-12-07',end:'2026-12-13',label:'12/7（月）〜12/13（日）の予定'},
-    beginner:[
-      '見るだけでも大歓迎。コメントだけでもうれしいです',
-      'コメントは、名前（ニックネーム）を決めるだけ。面倒な手続きはいりません',
-      'スラコロの日は、モンスターの勝敗予想にメダルをBETして一緒に遊べます',
-      '会えるのは毎晩22:00〜。Mirrativで待ってます'
-    ],
     achievements:{goals:[
       {done:true,text:'イケボ虹リボン達成！'},
       {done:false,text:'フォロワー777人'},
@@ -761,10 +750,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     byId('scheduleLabel').textContent=schedule.label;
     var today=jstToday();
     byId('scheduleSec').style.display=today<schedule.start||today>schedule.end?'none':'';
-
-    byId('beginnerBody').replaceChildren(...SITE.beginner.map(function(line,index){
-      return siteElement('p',index===0?'tx-b':'tx-b mt8',line);
-    }));
 
     var achieveBody=byId('achieveBody');
     achieveBody.replaceChildren(siteElement('div','sec-sub mt0','目標'));
