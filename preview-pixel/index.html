@@ -214,6 +214,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 .feat-head{font-family:var(--dot);font-size:var(--fs-d1);line-height:1.3}
 .feat-head::before{content:'■';color:var(--pink);margin-right:6px}
 .feat-text{margin-top:4px}
+#profile,.feat{scroll-margin-top:96px}
 .today-pose{display:flex;gap:14px;align-items:center}
 .pose-stage{width:76px;height:110px;flex:none;display:flex;align-items:flex-end;justify-content:center;background:#FFF6EC;border:1px solid var(--ink)}
 .pose-chara{width:64px;aspect-ratio:356/560;background-repeat:no-repeat}
@@ -327,11 +328,19 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <img class="deco deco-chip" src="parts/P-19_sparkle.png" alt="" aria-hidden="true">
     <div id="pickupHome"></div>
   </section>
-  <div class="sec" id="featureIntro">
+  <div class="sec" id="profile">
     <img class="chip-pic" src="parts/P-08b_about.png" alt="さきやのこと">
     <img class="deco deco-chip" src="parts/P-19_sparkle.png" alt="" aria-hidden="true">
     <div class="feat-heads" id="featHeads"></div>
-    <button class="px-btn feat-more" id="featMore" type="button">くわしく見る →</button>
+    <div class="plate">
+      <div class="prof-name" id="profName"></div>
+      <img class="prof-kv" src="img/kv-standing.webp" alt="八乙女さきや 立ち絵">
+      <p class="tx-b mt8" id="profIntro"></p>
+      <div class="sec-sub">さきやの特徴</div>
+      <div id="profFeatures"></div>
+      <div class="sec-sub">データ</div>
+      <ul class="rows" id="profRows" style="margin-top:8px"></ul>
+    </div>
   </div>
   <button class="daily-band" id="dailyBand" type="button"><span>今日のポーズは『<span id="dailyBandPose"></span>』！</span><span class="daily-band-go">あそびばへ →</span></button>
 </section>
@@ -386,18 +395,6 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     </div>
     <p class="tx-s mt8">Xのタイムラインをそのまま表示しています。読み込めない時は、上のカードからXで見られます。</p>
   </div>
-  <div class="sec" id="profile">
-    <img class="chip-pic" src="parts/P-08b_profile.png" alt="プロフィール">
-    <div class="plate">
-      <div class="prof-name" id="profName"></div>
-      <img class="prof-kv" src="img/kv-standing.webp" alt="八乙女さきや 立ち絵">
-      <p class="tx-b mt8" id="profIntro"></p>
-      <div class="sec-sub">さきやの特徴</div>
-      <div id="profFeatures"></div>
-      <div class="sec-sub">データ</div>
-      <ul class="rows" id="profRows" style="margin-top:8px"></ul>
-    </div>
-  </div>
 </section>
 
 <!-- ROOM -->
@@ -427,7 +424,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <button class="furn" style="left:9.8%;bottom:19.9%;width:20.2%" data-goto="stream" aria-label="テレビ：配信をみる"><img src="img/tv.webp" alt=""></button>
     <button class="furn" style="left:19.4%;bottom:14.9%;width:19.5%" data-goto="works" aria-label="ゲーム機：作品をみる"><img src="img/console.webp" alt=""></button>
     <img class="furn-decor" style="left:34.2%;bottom:22.3%;width:5.3%" src="img/plant.webp" alt="" aria-hidden="true">
-    <button class="furn" style="left:38.8%;bottom:19.1%;width:31%" data-goto="news" aria-label="机：プロフィールとお知らせをみる"><img src="img/desk.webp" alt=""></button>
+    <button class="furn" style="left:38.8%;bottom:19.1%;width:31%" data-goto="news" aria-label="机：お知らせをみる"><img src="img/desk.webp" alt=""></button>
     <button class="furn" style="left:59.7%;bottom:31.5%;width:7.9%;z-index:3" data-goto="works" aria-label="スピーカー：曲・MVをみる"><img src="img/speaker.webp" alt=""></button>
     <button class="furn" style="left:73.5%;bottom:2.4%;width:8.6%;z-index:3" data-goto="news" aria-label="ポスト：お知らせをみる"><img src="img/post.webp" alt=""></button>
     <button class="furn" style="left:81.4%;bottom:5.2%;width:15.1%" data-goto="works" aria-label="棚：作品置き場へ"><img src="img/shelf.webp" alt=""></button>
@@ -677,30 +674,33 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     var featHeads=byId('featHeads');
     if(featHeads){
       featHeads.replaceChildren();
-      profile.features.forEach(function(f){
+      profile.features.forEach(function(f,i){
         var b=siteElement('button','feat-head-btn',f.head);
         b.type='button';
-        b.addEventListener('click',gotoProfile);
+        b.addEventListener('click',function(){scrollToFeat(i)});
         featHeads.append(b);
       });
     }
     var profFeatures=byId('profFeatures');
     if(profFeatures){
       profFeatures.replaceChildren();
-      profile.features.forEach(function(f){
+      profile.features.forEach(function(f,i){
         var d=siteElement('div','feat');
+        d.id='profFeat'+i;
         d.append(siteElement('div','feat-head',f.head),siteElement('p','tx-b feat-text',f.text));
         profFeatures.append(d);
       });
     }
   }
 
+  function scrollToFeat(i){
+    var t=document.getElementById('profFeat'+i);
+    if(t) t.scrollIntoView({behavior:(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'});
+  }
   function gotoProfile(){
-    show('news');
+    show('home');
     setTimeout(function(){ var t=document.getElementById('profile'); if(t) t.scrollIntoView({behavior:(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'}); },80);
   }
-  var featMoreBtn=document.getElementById('featMore');
-  if(featMoreBtn) featMoreBtn.addEventListener('click',gotoProfile);
   window.SITE=SITE;
   window.renderSite=renderSite;
   renderSite();
