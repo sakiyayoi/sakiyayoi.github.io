@@ -153,9 +153,6 @@ a.shelf-row{text-decoration:none;color:inherit}
 .big-btn-img{display:block;margin:12px 0 18px}
 .big-btn-img img{width:100%;display:block;image-rendering:pixelated}
 .big-btn-img:active{transform:translate(2px,2px)}
-.yt-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1px solid var(--ink);box-shadow:var(--shadow);padding:12px;font-family:var(--dot);font-size:var(--fs-t);text-decoration:none;color:inherit;margin:0 0 18px}
-.yt-btn:active{transform:translate(2px,2px)}
-.yt-play{color:#FF0033;font-size:13px}
 .news{list-style:none}.news li{padding:26px 16px 24px;margin-bottom:12px;background:url(parts/P-24_card_top.png) top center/100% auto no-repeat,url(parts/P-25_card_bottom.png) bottom center/100% auto no-repeat,url(parts/P-26_card_side.png) left top/14px auto repeat-y,url(parts/P-26_card_side_r.png) right top/14px auto repeat-y,#fff;border:1px solid var(--ink);box-shadow:var(--shadow);font-size:var(--fs-s)}.news b{font-family:var(--dot);font-weight:400;display:block;width:fit-content;background:var(--pink);color:#fff;padding:1px 8px;margin-bottom:4px;font-size:var(--fs-l)}
 .news li.top{font-size:var(--fs-b);line-height:1.7}
 .news li.top b{font-size:var(--fs-t)}
@@ -403,18 +400,18 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   </div>
 
   <div class="sec" id="featuredSec">
-    <div class="sec-h">今の目玉</div>
+    <img class="chip-pic" src="parts/P-08b_featured.png" alt="今の目玉">
     <div class="plate" id="featuredBody"></div>
   </div>
 
   <div class="sec" id="scheduleSec">
-    <div class="sec-h">週間配信予定表</div>
+    <img class="chip-pic" src="parts/P-08b_schedule.png" alt="週間配信予定表">
     <p class="tx-s" id="scheduleLabel"></p>
     <img class="schedule-img" id="scheduleImg" alt="週間配信予定表" style="margin-top:8px">
   </div>
 
   <div class="sec">
-    <div class="sec-h">目標と実績</div>
+    <img class="chip-pic" src="parts/P-08b_goals.png" alt="目標と実績">
     <div class="plate" id="achieveBody"></div>
   </div>
 
@@ -435,14 +432,14 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <div class="lead-time" id="streamTime"></div>
     <p class="topic-line mt8" id="streamIntro"></p>
     <a class="big-btn-img" id="mirrativBtn" target="_blank" rel="noopener"><img src="parts/P-17_mirrativ.png" alt="Mirrativ で会いにいく"></a>
-    <a class="yt-btn" id="ytBtn" target="_blank" rel="noopener"><span class="yt-play">▶</span><span id="ytLabel"></span></a>
+    <a class="big-btn-img" id="ytBtn" target="_blank" rel="noopener"><img id="ytImg" src="parts/H-01_youtube.png" alt="YouTube｜切り抜きShortsをみる"></a>
   </div>
   <div class="sec" id="liveSec">
-    <div class="sec-h">開催中</div>
+    <img class="chip-pic" src="parts/P-08b_live.png" alt="開催中">
     <div class="plate" id="liveBody"></div>
   </div>
   <div class="sec" id="nextSec">
-    <div class="sec-h">次回のイベント</div>
+    <img class="chip-pic" src="parts/P-08b_next.png" alt="次回のイベント">
     <div class="plate" id="nextBody"></div>
     <button class="go" id="toSchedule" type="button" style="background:none;border:none;padding:0;text-align:left">週間配信予定表はホームで見られるよ →</button>
   </div>
@@ -725,7 +722,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       }
       snsRow.append(a);
     });
-    byId('ytLabel').textContent=stream.youtubeLabel;
+    byId('ytImg').alt=stream.youtubeLabel;
 
     var statusStateEl=byId('statusState');
     statusStateEl.replaceChildren();
