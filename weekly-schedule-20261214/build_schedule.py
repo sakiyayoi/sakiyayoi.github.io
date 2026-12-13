@@ -60,14 +60,14 @@ WEEKS = [
             ("12/10", "木", INK, False, False, False, None, None, None),
             ("12/11", "金", INK, False, False, False, "スラコロ", None, HOOK_SLACOLO),
             ("12/12", "土", SAT, False, False, False, "プチラン", None, HOOK_PUCHIRAN),
-            ("12/13", "日", SUN, False, True, False, None, ("15:00〜 初見歓迎", "スラコロ"), HOOK_SLACOLO),  # 今日（2026-12-13）。昼・夜の2部構成。昼は15:00〜（2026-12-12 本人決定）
+            ("12/13", "日", SUN, False, False, False, None, ("15:00〜 初見歓迎", "スラコロ"), HOOK_SLACOLO),  # 昼・夜の2部構成。昼は15:00〜（2026-12-12 本人決定）
         ],
     ),
     (
         "weekly-schedule-20261214",
         "12/14（月）〜12/20（日）",
         [
-            ("12/14", "月", INK, False, False, False, "スラコロ", None, HOOK_SLACOLO),   # スラコロ（2026-12-13 本人決定）
+            ("12/14", "月", INK, False, True, False, "スラコロ", None, HOOK_SLACOLO),   # 今日（2026-12-14）。スラコロ（2026-12-13 本人決定）
             ("12/15", "火", INK, False, False, False, None, None, None),
             ("12/16", "水", INK, False, False, False, None, None, None),
             ("12/17", "木", INK, False, False, False, None, None, None),
