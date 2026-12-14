@@ -68,7 +68,7 @@ WEEKS = [
         "12/14（月）〜12/20（日）",
         [
             ("12/14", "月", INK, False, True, False, "スラコロ", None, HOOK_SLACOLO),   # 今日（2026-12-14）。スラコロ（2026-12-13 本人決定）
-            ("12/15", "火", INK, False, False, False, None, None, None),
+            ("12/15", "火", INK, False, False, False, "スラコロ", None, HOOK_SLACOLO),   # スラコロ（2026-12-14 本人決定）
             ("12/16", "水", INK, False, False, False, None, None, None),
             ("12/17", "木", INK, False, False, False, None, None, None),
             ("12/18", "金", INK, True, False, False, None, None, None),   # 誕生日（確認済みの事実）
