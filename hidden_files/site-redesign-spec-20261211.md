@@ -502,3 +502,12 @@
 - 検品（390×844 実描画）：チップの読込（natural 480×96、表示 140×28 で他チップと同寸）、横スクロール0、JS pageerror 0件。スクショ：`shots/xchip-01-preview-news.png`／`shots/xchip-02-live-news.png`（本番バイトの描画）
 - 旧本番バックアップ：`~/workspace/goals/official-site-for-github-pages-publication/hidden_files/production-backup-20261212-xchip/`（旧 index md5 `264d1ec5…`）
 - ライブ照合：本番 index の md5 がローカルと一致（`945c0fca…`）、新規アセット `parts/P-08b_x.png` が HTTP 200
+
+### 8.17 本番公開（2026-12-14）デザイン刷新版（SAK-225）＋OG画像のブラッシュアップ化
+
+- 本人の決定（2026-12-14）「リニューアル版を本番に！」で、preview-pixel の新デザイン状態を本番ルートへ公開した。公開コミット `22217db`。旧本番バックアップ：`~/workspace/goals/official-site-for-github-pages-publication/hidden_files/production-backup-20261214-renewal/`（旧 index md5 `945c0fca…`）
+- 反映内容：新デザインちび13点＋等身立ち絵（元絵ブラッシュアップ版）をルート img/ へ。本番 index.html は preview との差分が本番調整3点（title/meta/og・about-line・フッター）のみであることを diff で照合（結果として index.html 自体は無変更＝バイト同一）
+- 週間予定表：正本 WEEKS（weekly-schedule-20261214/build_schedule.py）から新デザインちびで両週を再生成して本番へ（12/14・12/15＝スラコロ＋フック、今日印は12/14、12/18 お誕生日表示維持）。preview 側に残っていた旧テーマ画像のコピーはしていない
+- **OG画像の追加決定（2026-12-14、デザイン刷新の部屋）**：「OG画像も元絵ブラッシュアップ版に揃える」。8.16 までの「assets/img/og.jpg は触らない（判断待ち）」はこの決定で上書き。候補（~/workspace/proactivity/2026-12-14-og-compare/og-brushup-candidate.jpg、1200×630）を正本照合（帽子のバラ＋大リボン＝向かって左／水色インナー＋ハートピン＝向かって右／メガネなし／太ももリング＝向かって左脚）して合格、`assets/img/og.jpg` を差し替えた。反映先：guidelines.html の og:image と twitter:image（共有アセットのため本番メタに即反映）。ルートの og-card.jpg（座りちび版）は描き起こし立ち絵ではないため対象外で無変更
+- ライブ照合：本番 index・kv-standing・chara・予定表（両週）・og.jpg の md5 がローカルと一致。新アセット19点すべて HTTP 200。390×844 実描画（ローカル正本＝ライブと md5 一致）で入口・全タブの表示、横スクロール0、JSエラー0、プロフィールの立ち絵差し替えを確認。証跡：`~/workspace/official-site/shots/renewal-prod-20261214/`
+- 残った判断事項：なし（og.jpg の判断は本決定で解消）。B5 kv-sp.webp（未参照・記録のみ保持）と D1 work-anniv.webp（現行確定）は従来どおり
