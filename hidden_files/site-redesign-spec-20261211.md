@@ -511,3 +511,13 @@
 - **OG画像の追加決定（2026-12-14、デザイン刷新の部屋）**：「OG画像も元絵ブラッシュアップ版に揃える」。8.16 までの「assets/img/og.jpg は触らない（判断待ち）」はこの決定で上書き。候補（~/workspace/proactivity/2026-12-14-og-compare/og-brushup-candidate.jpg、1200×630）を正本照合（帽子のバラ＋大リボン＝向かって左／水色インナー＋ハートピン＝向かって右／メガネなし／太ももリング＝向かって左脚）して合格、`assets/img/og.jpg` を差し替えた。反映先：guidelines.html の og:image と twitter:image（共有アセットのため本番メタに即反映）。ルートの og-card.jpg（座りちび版）は描き起こし立ち絵ではないため対象外で無変更
 - ライブ照合：本番 index・kv-standing・chara・予定表（両週）・og.jpg の md5 がローカルと一致。新アセット19点すべて HTTP 200。390×844 実描画（ローカル正本＝ライブと md5 一致）で入口・全タブの表示、横スクロール0、JSエラー0、プロフィールの立ち絵差し替えを確認。証跡：`~/workspace/official-site/shots/renewal-prod-20261214/`
 - 残った判断事項：なし（og.jpg の判断は本決定で解消）。B5 kv-sp.webp（未参照・記録のみ保持）と D1 work-anniv.webp（現行確定）は従来どおり
+
+### 8.18 OGP画像の一新（2026-12-15、SAK-229）
+
+本人の「リンクカードも一新しよ」は SNS ボタンではなく、リンクを貼った時に表示される OGP 画像の話だった（前提訂正）。現行の `assets/og-card.jpg` は「淡い無地＋座りちびのみ・文字情報なし」で、誰の何のサイトか伝わらない状態だった。
+
+- 仕様：1200×630。主役は座りちび `img/chara.webp`（小さい表示で顔が認識しやすいため。立ち絵は横長では細く縮み衣装も切れるため不採用）。背景はリリー納品 OG-01（左クリーム面＝文字面／右ピンク面＝キャラ面、バラ・ギンガム・水色フリルの枠）。文字は週間予定表と同じ方式（DotGothic16、白＋紺フチ＋ピンクのオフセット影）でテンプレート組み：「公式サイト」／「八乙女さきや」（大きく）／「毎晩 22:00〜 Mirrativ で配信中！」
+- 候補を現行と並べた比較画像で本人が確認し、2026-12-15「さしかえてください！」で差し替え決定
+- 差し替えコミット `b293eea`。旧 og-card.jpg のバックアップ：`~/workspace/goals/official-site-for-github-pages-publication/hidden_files/production-backup-20261215-ogp/`（旧 md5 `547fe827…`）
+- ライブ照合：本番 `assets/og-card.jpg` が HTTP 200 で md5 が候補（`fc46190b…`）と一致。index.html の og:image 参照（`https://sakiyayoi.github.io/assets/og-card.jpg`）は変更なしで有効
+- 候補一式：`~/workspace/official-site/ogp-candidate-20261215/`（候補・比較・縮小確認・生成スクリプト）。guidelines 側の `assets/img/og.jpg` は別管理のため無変更
