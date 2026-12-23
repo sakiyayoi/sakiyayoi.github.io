@@ -521,3 +521,13 @@
 - 差し替えコミット `b293eea`。旧 og-card.jpg のバックアップ：`~/workspace/goals/official-site-for-github-pages-publication/hidden_files/production-backup-20261215-ogp/`（旧 md5 `547fe827…`）
 - ライブ照合：本番 `assets/og-card.jpg` が HTTP 200 で md5 が候補（`fc46190b…`）と一致。index.html の og:image 参照（`https://sakiyayoi.github.io/assets/og-card.jpg`）は変更なしで有効
 - 候補一式：`~/workspace/official-site/ogp-candidate-20261215/`（候補・比較・縮小確認・生成スクリプト）。guidelines 側の `assets/img/og.jpg` は別管理のため無変更
+
+### 8.19 本番公開（2026-12-23）SNS行へのBOOTHボタン追加（SAK-232）
+
+発信・露出強化の部屋からの依頼で本人が着手OK（2026-12-23）。仕様の正本は `~/workspace/proactivity/sakiya-exposure-20261223/implementation-pack.md` §2。
+
+- 変更内容：ホームの SNS 行を Mirrativ／YouTube／X／BOOTH の4ボタン構成へ。BOOTH は https://yaotome-sakiya.booth.pm/ （2026-12-23 ブラウザ実物確認済み、公開商品16点）、sub は「グッズはBOOTH」。長い sub で幅が崩れないよう `.sns-row` を等幅グリッド化し `.sns-btn` に `min-width:0` を追加
+- X導線の格上げは前提訂正：X は既に SNS ボタン行に入っていた（2026-12-10 SNS導線仕様 SAK-122〜125）。お知らせ内の X はタイムライン埋め込み（表示機能）であり導線ではないため現行のまま
+- ボタンの絵：本人の決定（2026-12-23）「リリーへBOOTHボタンを発注してから出す」。仮プレートでは公開せず、リリー納品 P-24_sns_booth.png（360×240・透過、既存3点と同文法）に差し替えてから公開した
+- 本人の最終確認（2026-12-23）「このまま本番に公開して」。公開コミット `40f86bc`（本番 index.html＋parts/P-24、preview-pixel へも同期）。公開前チェック（DS-930 3点：認証なし／データ分離の変更なし／内部文書の混入なし）は preview 時点で通過、本番反映時もコミット対象4ファイルのみで再確認
+- ライブ照合：本番 index.html と parts/P-24_sns_booth.png の md5 がコミット済みファイルと一致（index `9ee6c28d…`／P-24 `533560e2…`）。VM の Chromium からライブ URL へはプロキシ仕様で直接描画できないため、ライブ配信バイトと md5 一致した正本を 390×844 で実描画：4ボタンとも画像ロード成功、横スクロール0、JSエラー0。証跡：`~/workspace/official-site/shots/exposure-20261223/booth-live-snsrow.png`
