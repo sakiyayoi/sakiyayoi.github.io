@@ -37,7 +37,13 @@ img{max-width:100%}
 .xmas-hero-garland{position:absolute;top:0;left:12px;width:calc(100% - 24px);height:auto;image-rendering:pixelated;pointer-events:none;z-index:1}
 #hero .hero-skip{z-index:2}
 .xmas-stage-garland{position:absolute;top:0;left:10px;width:calc(100% - 20px);height:auto;z-index:1;pointer-events:none;image-rendering:pixelated}
-.xmas-tree-stage{position:absolute;right:17.5%;bottom:5%;width:13.5%;z-index:1;pointer-events:none}
+.xmas-tree-stage{position:absolute;right:17.5%;bottom:5%;width:13.5%;z-index:1;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.xmas-tree-stage:focus-visible{outline:2px solid var(--pink-text);outline-offset:2px}
+.xmas-tree-stage.twinkle img{animation:tree-twinkle 1.5s ease-in-out}
+@keyframes tree-twinkle{0%,100%{filter:brightness(1)}25%{filter:brightness(1.4) drop-shadow(0 0 6px rgba(255,215,106,.95))}55%{filter:brightness(1.12)}80%{filter:brightness(1.45) drop-shadow(0 0 8px rgba(255,158,198,.95))}}
+.tree-sparkle{position:absolute;z-index:2;width:16px;height:16px;image-rendering:pixelated;pointer-events:none;animation:tree-sparkle .9s ease-out forwards}
+@keyframes tree-sparkle{0%{transform:scale(.5);opacity:0}30%{opacity:1}100%{transform:scale(1.2) translateY(-10px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.xmas-tree-stage.twinkle img,.tree-sparkle{animation:none}}
 .xmas-tree-stage img{display:block;width:100%;height:auto;image-rendering:pixelated}
 .xmas-wreath{position:absolute;width:42px;height:42px;image-rendering:pixelated;pointer-events:none;z-index:3}
 .xmas-plate{position:relative}
@@ -361,7 +367,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       <div class="room-stage">
         <img class="room-bg" src="img/room-diner-bg.webp" alt="さきやのお部屋">
         <img class="xmas-stage-garland" src="parts/X-01_garland.png" alt="" aria-hidden="true">
-        <div class="xmas-tree-stage" aria-hidden="true"><img src="parts/X-02_tree.png" alt=""></div>
+        <div class="xmas-tree-stage" id="xmasTree" role="button" tabindex="0" aria-label="クリスマスツリー。タップすると光るよ"><img src="parts/X-02_tree.png" alt=""></div>
         <div class="wall-clock" aria-hidden="true"><div class="wall-hand wall-hour" id="wallHour"></div><div class="wall-hand wall-min" id="wallMin"></div><div class="wall-hand wall-sec" id="wallSec"></div><div class="wall-pin"></div></div>
         <div class="home-decor poster" style="left:4%;top:6%;width:34%" aria-hidden="true"><img src="img/poster-diner.webp" alt=""></div>
         <div class="home-decor" style="left:2.5%;bottom:6.5%;width:19.5%" aria-hidden="true"><img src="img/tv-diner.webp" alt=""></div>
@@ -1565,6 +1571,36 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   var walkers=[];
   if(roomChara) walkers.push(new Walker(roomChara,30,document.getElementById('roomBubble')));
   walkers.forEach(bindWalkerInput);
+  /* --- クリスマスツリーのタップ反応 (SAK-240) --- */
+  var roomWalker=walkers[0]||null;
+  var xmasTree=document.getElementById('xmasTree');
+  if(xmasTree&&roomWalker){
+    var treeLines=['ツリー、きらきらだね！','メリークリスマス！','サンタさん、来てくれるかな？'];
+    var treeIdx=0, treeBusy=false;
+    function treeSparkles(){
+      var stage=roomWalker.stage, tr=xmasTree.getBoundingClientRect(), sr=stage.getBoundingClientRect();
+      var cx=tr.left-sr.left+tr.width/2, cy=tr.top-sr.top+tr.height*0.35;
+      for(var i=0;i<6;i++){
+        var sp=document.createElement('img');
+        sp.className='tree-sparkle'; sp.src='parts/P-19_sparkle.png'; sp.alt='';
+        sp.style.left=(cx+(Math.random()*2-1)*tr.width*0.7-8)+'px';
+        sp.style.top=(cy+(Math.random()*2-1)*tr.height*0.45-8)+'px';
+        stage.appendChild(sp);
+        (function(n){ setTimeout(function(){ n.remove(); },950); })(sp);
+      }
+    }
+    function treeTap(){
+      roomWalker.sayText(treeLines[treeIdx]);
+      treeIdx=(treeIdx+1)%treeLines.length;
+      if(reduceMotion||treeBusy) return;
+      treeBusy=true;
+      xmasTree.classList.add('twinkle');
+      treeSparkles();
+      setTimeout(function(){ xmasTree.classList.remove('twinkle'); treeBusy=false; },1550);
+    }
+    xmasTree.addEventListener('click',treeTap);
+    xmasTree.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); treeTap(); } });
+  }
   if(reduceMotion){
     walkers.forEach(function(w){ w.setSheet('idle'); w.setFrame(0); w.el.style.transform=''; });
     walkers=[];
@@ -1701,7 +1737,12 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     var r=rnd();
     var rank=r<0.15?'大吉':r<0.40?'中吉':r<0.65?'小吉':r<0.85?'吉':'末吉';
     var comments=S.daily.comments[rank];
-    return {date:today,rank:rank,comment:comments[Math.floor(rnd()*comments.length)],item:S.daily.items[Math.floor(rnd()*S.daily.items.length)],revealed:false};
+    var comment=comments[Math.floor(rnd()*comments.length)];
+    var item=S.daily.items[Math.floor(rnd()*S.daily.items.length)];
+    /* クリスマス期間（12/24・25）だけの特別文 (SAK-240)。格付けは変えない */
+    var md=today.slice(5);
+    if((md==='12-24'||md==='12-25')&&rnd()<0.4) comment='メリークリスマス！今日は特別な日。ケーキを食べて、今夜の配信で会おうね';
+    return {date:today,rank:rank,comment:comment,item:item,revealed:false};
   }
   var canvas=el('omikujiCanvas'), oBtn=el('omikujiBtn'), oTap=el('omikujiTap');
   function showResult(){
