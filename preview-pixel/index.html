@@ -27,6 +27,17 @@ img{max-width:100%}
 .deco{position:absolute;image-rendering:pixelated;pointer-events:none;z-index:2}
 .deco-chip{top:4px;right:2px;width:20px;height:20px}
 .deco-corner{top:30px;right:-3px;width:22px;height:22px}
+/* christmas 2026 (SAK-234): decorations are Lily image parts only */
+.xmas-garland{display:block;width:calc(100% + 32px);margin:0 -16px 14px;height:auto;image-rendering:pixelated}
+.xmas-hero-garland{position:absolute;top:0;left:0;width:100%;height:auto;image-rendering:pixelated;pointer-events:none;z-index:1}
+#hero .hero-skip{z-index:2}
+.xmas-stage-garland{position:absolute;top:0;left:0;width:100%;height:auto;z-index:1;pointer-events:none;image-rendering:pixelated}
+.xmas-tree-stage{position:absolute;right:17.5%;bottom:5%;width:13.5%;z-index:1;pointer-events:none}
+.xmas-tree-stage img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.xmas-wreath{position:absolute;width:42px;height:42px;image-rendering:pixelated;pointer-events:none;z-index:3}
+.xmas-plate{position:relative}
+.xmas-tree-plate{position:absolute;top:-8px;right:8px;width:52px;height:auto;image-rendering:pixelated;pointer-events:none;z-index:2}
+@media (prefers-reduced-motion:reduce){#snowCanvas{display:none}}
 .band-div{display:block;width:100%;height:auto;image-rendering:pixelated;margin:0 0 20px}
 .plate-ribbon{position:relative}
 .plate-bow{position:absolute;top:-12px;right:-8px;width:38px;height:38px;image-rendering:pixelated;pointer-events:none;z-index:2}
@@ -305,6 +316,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 </head>
 <body>
 <div id="hero" role="dialog" aria-label="オープニング">
+  <img class="xmas-hero-garland" src="parts/X-01_garland.png" alt="" aria-hidden="true">
   <button class="hero-skip" id="heroSkip">スキップ</button>
   <div class="hero-in">
     <img class="hero-open" src="parts/P-11_open.png" alt="OPEN">
@@ -335,12 +347,15 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 <main>
 <!-- HOME -->
 <section class="tab active" id="tab-home" aria-label="ホーム">
+  <img class="xmas-garland" src="parts/X-01_garland.png" alt="" aria-hidden="true">
   <div class="sec">
     <img class="chip-pic" src="parts/P-08b_room.png" alt="お部屋">
     <img class="deco deco-chip" src="parts/P-19_star_m.png" alt="" aria-hidden="true">
     <div class="room-bleed">
       <div class="room-stage">
         <img class="room-bg" src="img/room-diner-bg.webp" alt="さきやのお部屋">
+        <img class="xmas-stage-garland" src="parts/X-01_garland.png" alt="" aria-hidden="true">
+        <div class="xmas-tree-stage" aria-hidden="true"><img src="parts/X-02_tree.png" alt=""></div>
         <div class="wall-clock" aria-hidden="true"><div class="wall-hand wall-hour" id="wallHour"></div><div class="wall-hand wall-min" id="wallMin"></div><div class="wall-hand wall-sec" id="wallSec"></div><div class="wall-pin"></div></div>
         <div class="home-decor poster" style="left:4%;top:6%;width:34%" aria-hidden="true"><img src="img/poster-diner.webp" alt=""></div>
         <div class="home-decor" style="left:2.5%;bottom:6.5%;width:19.5%" aria-hidden="true"><img src="img/tv-diner.webp" alt=""></div>
@@ -358,6 +373,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     <img class="chip-pic" src="parts/P-08b_status.png" alt="ステータス">
     <div class="plate plate-ribbon">
       <img class="plate-bow" src="parts/P-20_ribbon_corner.png" alt="" aria-hidden="true">
+      <img class="xmas-wreath" style="top:-14px;left:-10px" src="parts/X-03_wreath.png" alt="" aria-hidden="true">
       <div class="status-head">
         <img src="img/chara.webp" alt="八乙女さきや">
         <div><div class="status-name">八乙女さきや</div><div class="status-state" id="statusState"></div></div>
@@ -384,6 +400,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   <div class="sec" id="profile">
     <img class="chip-pic" src="parts/P-08b_about.png" alt="さきやのこと">
     <img class="deco deco-chip" src="parts/P-19_sparkle.png" alt="" aria-hidden="true">
+    <img class="deco deco-corner" src="parts/X-04_candycane.png" alt="" aria-hidden="true">
     <div class="plate">
       <div class="prof-name" id="profName"></div>
       <div class="prof-standing">
@@ -406,12 +423,14 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 
   <div class="sec" id="scheduleSec">
     <img class="chip-pic" src="parts/P-08b_schedule.png" alt="週間配信予定表">
+    <img class="deco deco-chip" src="parts/X-04_star.png" alt="" aria-hidden="true">
     <p class="tx-s" id="scheduleLabel"></p>
     <img class="schedule-img" id="scheduleImg" alt="週間配信予定表" style="margin-top:8px">
   </div>
 
   <div class="sec">
     <img class="chip-pic" src="parts/P-08b_goals.png" alt="目標と実績">
+    <img class="deco deco-chip" src="parts/X-04_bell.png" alt="" aria-hidden="true">
     <div class="plate" id="achieveBody"></div>
   </div>
 
@@ -420,6 +439,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   <section class="pickup sec">
     <img class="chip-pic" src="parts/P-08b_pickup.png" alt="ピックアップ">
     <img class="deco deco-chip" src="parts/P-19_sparkle.png" alt="" aria-hidden="true">
+    <img class="deco deco-corner" src="parts/X-04_ball_gold.png" alt="" aria-hidden="true">
     <div id="pickupHome"></div>
   </section>
   <button class="daily-band" id="dailyBand" type="button"><span>今日のポーズは『<span id="dailyBandPose"></span>』！</span><span class="daily-band-go">あそびばへ →</span></button>
@@ -427,7 +447,9 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 
 <!-- STREAM -->
 <section class="tab" id="tab-stream" aria-label="配信">
+  <img class="xmas-garland" src="parts/X-01_garland.png" alt="" aria-hidden="true">
   <div class="sec">
+    <img class="deco deco-chip" src="parts/X-04_snowflake.png" alt="" aria-hidden="true">
     <img class="onair-img" src="parts/P-13_on_air.png" alt="ON AIR">
     <div class="lead-time" id="streamTime"></div>
     <p class="topic-line mt8" id="streamIntro"></p>
@@ -447,24 +469,30 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 
 <!-- WORKS -->
 <section class="tab" id="tab-works" aria-label="作品">
+  <img class="xmas-garland" src="parts/X-01_garland.png" alt="" aria-hidden="true">
   <div class="sec">
     <img class="chip-pic" src="parts/P-08b_game.png" alt="ゲーム">
+    <img class="deco deco-chip" src="parts/X-04_ball_pink.png" alt="" aria-hidden="true">
     <div class="shelf-list" id="gamesShelf"></div>
   </div>
   <div class="sec">
     <img class="chip-pic" src="parts/P-08b_music.png" alt="曲">
+    <img class="deco deco-chip" src="parts/X-04_ball_mint.png" alt="" aria-hidden="true">
     <div class="shelf-list" id="musicShelf"></div>
   </div>
 </section>
 
 <!-- NEWS -->
 <section class="tab" id="tab-news" aria-label="お知らせ">
+  <img class="xmas-garland" src="parts/X-01_garland.png" alt="" aria-hidden="true">
   <div class="sec">
     <img class="chip-pic" src="parts/P-08b_news.png" alt="お知らせ">
+    <img class="deco deco-chip" src="parts/X-04_bell.png" alt="" aria-hidden="true">
     <ul class="news" id="newsList"></ul>
   </div>
   <div class="sec" id="xTimeline">
     <img class="chip-pic" src="parts/P-08b_x.png" alt="さきやのX">
+    <img class="deco deco-chip" src="parts/X-04_snowflake.png" alt="" aria-hidden="true">
     <div class="xtl-frame">
       <div class="xtl-wrap" id="xtlNewsWrap">
         <div class="xtl-box" data-xtl data-height="560"></div>
@@ -476,6 +504,7 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
 
 <!-- PLAZA（内部IDは room のまま：入口遷移・あそびば帯・ポーズ登録・点検ジョブが依存） -->
 <section class="tab" id="tab-room" aria-label="ひろば（みんなの広場）">
+  <img class="xmas-garland" src="parts/X-01_garland.png" alt="" aria-hidden="true">
   <img class="event-banner plaza-banner" src="img/plaza-banner.png" alt="みんなの広場">
   <div class="plate plaza-lead">
     <img class="chip-pic" src="parts/P-08b_plaza.png" alt="みんなの広場">
@@ -487,7 +516,9 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   </div>
   <div class="sec" id="asobiba">
     <img class="chip-pic" src="parts/P-08b_asobiba.png" alt="あそびば">
-    <div class="plate">
+    <img class="deco deco-chip" src="parts/X-04_ball_gold.png" alt="" aria-hidden="true">
+    <div class="plate xmas-plate">
+      <img class="xmas-tree-plate" src="parts/X-02_tree.png" alt="" aria-hidden="true">
       <div class="sec-sub mt0">今日のポーズ</div>
       <div class="today-pose">
         <div class="pose-stage"><div class="pose-chara" id="todayPoseChara" role="img" aria-label="今日のポーズ"></div></div>
@@ -517,7 +548,9 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
   </div>
   <div class="sec" id="guestbook">
     <img class="chip-pic" src="parts/P-08b_guest.png" alt="ゲストブック">
-    <div class="plate">
+    <img class="deco deco-chip" src="parts/X-04_candycane.png" alt="" aria-hidden="true">
+    <div class="plate xmas-plate">
+      <img class="xmas-wreath" style="top:-14px;right:-10px" src="parts/X-03_wreath.png" alt="" aria-hidden="true">
       <p class="tx-s">送ってくれたメッセージは、内容を確認してから壁に貼られます。すぐには表示されません。</p>
       <form class="msg-form" id="msgForm">
         <input class="px-input" type="text" id="msgName" maxlength="30" placeholder="お名前（任意）" autocomplete="off" aria-label="お名前">
@@ -1864,6 +1897,56 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     ensureWidgets(function(){ if(window.twttr&&twttr.widgets) twttr.widgets.load(wrap); });
   }
   window.__initXNews=function(){init('xtlNewsWrap');};
+})();
+</script>
+<script>
+/* snow effect (SAK-234): dynamic UI only; off under prefers-reduced-motion */
+(function(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c=document.createElement('canvas');
+  c.id='snowCanvas';
+  c.setAttribute('aria-hidden','true');
+  c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:120';
+  document.body.appendChild(c);
+  var ctx=c.getContext('2d'),W=0,H=0,flakes=[],t=0,running=true;
+  function resize(){
+    var d=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth;H=window.innerHeight;
+    c.width=Math.round(W*d);c.height=Math.round(H*d);
+    ctx.setTransform(d,0,0,d,0,0);
+  }
+  function seed(){
+    var n=Math.max(36,Math.min(90,Math.floor(window.innerWidth/5)));
+    flakes=[];
+    for(var i=0;i<n;i++){
+      flakes.push({x:Math.random()*(W+40)-20,y:Math.random()*H,r:1+Math.random()*2.1,s:.35+Math.random()*.85,ph:Math.random()*6.283,sw:.25+Math.random()*.6,o:.35+Math.random()*.5});
+    }
+  }
+  resize();seed();
+  window.addEventListener('resize',function(){resize();seed();});
+  document.addEventListener('visibilitychange',function(){running=!document.hidden;});
+  function tick(){
+    requestAnimationFrame(tick);
+    if(!running) return;
+    t+=.016;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#fff';
+    ctx.shadowColor='rgba(110,130,175,.5)';
+    ctx.shadowBlur=3;
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];
+      f.y+=f.s;
+      f.x+=Math.sin(t*1.4+f.ph)*f.sw*.4;
+      if(f.y>H+6){f.y=-6;f.x=Math.random()*(W+40)-20;}
+      if(f.x>W+8)f.x=-8;else if(f.x<-8)f.x=W+8;
+      ctx.globalAlpha=f.o;
+      ctx.beginPath();
+      ctx.arc(f.x,f.y,f.r,0,6.283);
+      ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>

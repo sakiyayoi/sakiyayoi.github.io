@@ -57,7 +57,7 @@ WEEKS = [
             ("12/21", "月", INK, False, False, False, None, None, None),
             ("12/22", "火", INK, False, False, False, None, None, None),
             ("12/23", "水", INK, False, False, False, None, None, None),
-            ("12/24", "木", INK, False, False, False, None, None, None),
+            ("12/24", "木", INK, False, True, False, "クリスマスイブのゆる雑談＋スラコロ", None, None),  # 2026-12-24 本人確定（パック：~/workspace/proactivity/christmas-eve-stream-20261224/pack.md）
             ("12/25", "金", INK, False, False, False, None, None, None),
             ("12/26", "土", SAT, False, False, True, None, None, None),  # 配信お休み（2026-12-20 本人決定）
             ("12/27", "日", SUN, False, False, False, None, None, None),
@@ -143,12 +143,31 @@ def build(folder, period, week):
                 d.text((478, top + 72), f"夜 22:00〜 {night_theme}", font=font(38), fill=INK)
         elif theme:
             # テーマがある日は「22:00〜 テーマ」を主行にし、定型の内容行は出さない
+            avail = (940 if today else 1076) - 478
+            full = f"22:00〜 {theme}"
+            fitted = None
+            for fs in (48, 44, 40, 36):
+                if d.textlength(full, font=font(fs)) <= avail:
+                    fitted = fs
+                    break
             if hook:
                 # フックがある日は主行を少し上げて、テーマの下にフック行を入れる
-                d.text((478, top + 14), f"22:00〜 {theme}", font=font(44), fill=INK)
+                d.text((478, top + 14), full, font=font(fitted or 44), fill=INK)
                 draw_hook(d, 478, top + 68, hook, 24, 29)
+            elif fitted:
+                d.text((478, top + 26), full, font=font(fitted), fill=INK)
             else:
-                d.text((478, top + 26), f"22:00〜 {theme}", font=font(48), fill=INK)
+                # 長いテーマは2行に折り返す（区切り文字で、左右の幅が近くなる位置で分割）
+                best = None
+                for i in range(2, len(theme) - 1):
+                    if theme[i - 1] in "の＋・と":
+                        lw = d.textlength(f"22:00〜 {theme[:i]}", font=font(34))
+                        rw = d.textlength(theme[i:], font=font(34))
+                        if lw <= avail and rw <= avail and (best is None or abs(lw - rw) < best[0]):
+                            best = (abs(lw - rw), i)
+                cut = best[1] if best else len(theme) // 2
+                d.text((478, top + 8), f"22:00〜 {theme[:cut]}", font=font(34), fill=INK)
+                d.text((478, top + 58), theme[cut:], font=font(34), fill=INK)
         else:
             d.text((478, top + 26), "22:00〜 配信", font=font(48), fill=INK)
             d.text((480, top + 86), "雑談・ゲーム・歌", font=font(26), fill=SUB)
