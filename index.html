@@ -172,6 +172,7 @@ a.shelf-row{text-decoration:none;color:inherit}
 .news{list-style:none}.news li{padding:26px 16px 24px;margin-bottom:12px;background:url(parts/P-24_card_top.png) top center/100% auto no-repeat,url(parts/P-25_card_bottom.png) bottom center/100% auto no-repeat,url(parts/P-26_card_side.png) left top/14px auto repeat-y,url(parts/P-26_card_side_r.png) right top/14px auto repeat-y,#fff;border:1px solid var(--ink);box-shadow:var(--shadow);font-size:var(--fs-s)}.news b{font-family:var(--dot);font-weight:400;display:block;width:fit-content;background:var(--pink);color:#fff;padding:1px 8px;margin-bottom:4px;font-size:var(--fs-l)}
 .news li.top{font-size:var(--fs-b);line-height:1.7}
 .news li.top b{font-size:var(--fs-t)}
+.news img.news-img{display:block;width:100%;height:auto;margin-top:8px;border:1px solid var(--ink)}
 .xtl-frame{background:url(parts/P-24_card_top.png) top center/100% auto no-repeat,url(parts/P-25_card_bottom.png) bottom center/100% auto no-repeat,url(parts/P-26_card_side.png) left top/14px auto repeat-y,url(parts/P-26_card_side_r.png) right top/14px auto repeat-y,#fff;border:1px solid var(--ink);box-shadow:var(--shadow);padding:11% 20px 10%}
 .xtl-head{font-family:var(--dot);font-size:var(--fs-t);line-height:1.4;margin:14px 0 8px}
 .xtl-head::before{content:'■';color:var(--pink);margin-right:6px}
@@ -647,6 +648,8 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
       ]
     },
     news:[
+      {date:'2026年12月24日',text:'お誕生日企画のプレゼント5点をネットプリントに登録しました。トレカ（新・旧デザイン）、フォト風カード（新・旧デザイン）、ちびキャラ集合カードを、ファミマ・ローソン等（シャープ）のコピー機で印刷できます。12月26日お昼ごろまで。プレゼント番号は下の画像にあります',img:'img/netprint-gift.webp',imgAlt:'ネットプリント プレゼント番号一覧'},
+      {date:'2026年12月24日',text:'12月28日の配信でリスナー発表会 第1回を開催します。テーマはエモモ着せ替え「今年のベストコーデ」。順位を決めない鑑賞会です'},
       {date:'2026年12月9日',text:'ギフラン（Mirrativ ギフトランキング 12月回）でサンタ衣装を獲得しました！応援ありがとうございました'},
       {date:'2026年12月6日',text:'ゲーム「カニドパ！」を公開しました'},
       {date:'2026年12月3日',text:'ゲーム「配信者人生スロット」を公開しました'},
@@ -904,6 +907,19 @@ footer{max-width:430px;margin:0 auto;padding:8px 16px 16px;font-family:var(--dot
     SITE.news.forEach(function(entry,index){
       var li=siteElement('li',index===0?'top':'');
       li.append(siteElement('b','',entry.date),document.createTextNode(entry.text));
+      if(entry.img){
+        var link=document.createElement('a');
+        link.href=entry.img;
+        link.target='_blank';
+        link.rel='noopener';
+        var pic=document.createElement('img');
+        pic.className='news-img';
+        pic.src=entry.img;
+        pic.alt=entry.imgAlt||'';
+        pic.loading='lazy';
+        link.append(pic);
+        li.append(link);
+      }
       news.append(li);
     });
 
