@@ -599,3 +599,13 @@
 - 公開コミット `662fc6b`（本番 img/ 7点＋preview-pixel/img/work-yukagen.webp＋本番・preview の index.html。SAK-235 の preview コミット `3b20626` もこの push に含まれる）。公開前チェック（DS-930 3点：認証なし／データ分離の変更なし／対象ファイル明示で内部文書の混入なし）通過。無関係な作業ツリー変更（shots/standswap-01-profile.png）は含めていない
 - 検品：本番ルートの正本を 390×844 実描画し、作品タブ全9点とホームのピックアップを確認。横スクロール0、JSエラー0（コンソールの ERR_TUNNEL は VM のネットワーク制限による既知事象）。ライブ照合：本番 index.html とサムネ7点すべてがローカル正本と md5 一致、「90日間」が本番から消えていることを確認。証跡：`~/workspace/official-site/shots/game-update-20261224/`
 - 判断待ちに分けたもの：①ウサゴリのリニューアル R-3 プレビュー（/usagori3d/renewal-r3/）へ作品リンクを切り替えるか（現行リンクはルートの v3 のまま）②人生スロットの desc に期間に代わる文言を入れるか ③ハムスターコロシアムは未掲載のまま（公開デプロイが本人のアカウント手順待ち）
+
+### 8.26 ゲームサムネイルをリリー作に差し替え（preview、2026-12-24、SAK-242）
+
+本人の指示（2026-12-24「それぞれのゲームに、リリーにサムネ作らせて」）。この工程は preview まで（本番公開は本人が実物を見てから）。
+
+- 素材：`~/workspace/official-site/lily-game-thumbs-20261224/` の7点（全点 1200×750 WebP、リリー納品）。ファイル名対応：work-kanidopa.webp→`img/work-kanidopa.webp`／work-streamer-slot.webp→`img/work-slot.webp`／work-usagori-3d.webp→`img/work-usagori.webp`／work-yukagen.webp→`img/work-yukagen.webp`／work-fairytale-16.webp→`img/work-fairytale.webp`／work-ebi-kani.webp→`img/work-ebi.webp`／work-kani-tobashi.webp→`img/work-kani.webp`
+- 組み込み：preview-pixel/img の7ファイルを差し替え（md5 が納品物と全点一致）。ホームのピックアップ（カニドパ）は同じ `img/work-kanidopa.webp` を参照するため同一ファイルで更新済み。本番ルート img/ は無変更
+- 似顔絵照合：7点すべてにさきや本人は描かれていない（童話診断のサムネは白雪姫・ラプンツェル・人魚姫ら童話の登場人物で、ピンク髪・シルクハット等の本人の特徴なし）。別人化・反転を理由に落とした点はなし
+- 検品：preview を 390×844 実描画し、作品タブ全9行とホームのピックアップを確認。一覧表示サイズ 118×88 でも主役（カニ／スロット／ゴリラと兎／ひよこ／天秤エンブレム／飛ぶカニ）が判読できる。横スクロール0、JSエラー0（コンソールの ERR_TUNNEL 2件は VM のネットワーク制限による既知事象）。証跡：`~/workspace/official-site/shots/lily-thumbs-20261224/`（before／after）
+- preview コミット `96486f3`（preview-pixel/img の7ファイルのみ）。本番公開は本人の実物確認待ち
