@@ -43,6 +43,12 @@ HOOK_PUCHIRAN = (
     "オリジナルグッズ杯 アクリルお守り編！",
     "1〜5位・100万pt達成で名前入りお守りが作れる",
 )
+# クリスマスパーティ（12/25）: 本人の告知文そのまま（2026-12-25 本人決定）。
+#   SUPERFEVER と「椅子が出たら10000還元」は本人が自分の配信について述べた内容。
+HOOK_XMAS_PARTY = (
+    "SUPERFEVERするよ！",
+    "椅子が出たら10000還元！",
+)
 
 # 週の定義: (フォルダ名, 期間表記, [(月日, 曜日, 曜日色, 誕生日, 今日, お休み, テーマ, 昼夜2部, フック), ...])
 #   テーマ: その日のテーマ（本人が決めた言葉をそのまま。無ければ None）
@@ -57,8 +63,8 @@ WEEKS = [
             ("12/21", "月", INK, False, False, False, None, None, None),
             ("12/22", "火", INK, False, False, False, None, None, None),
             ("12/23", "水", INK, False, False, False, None, None, None),
-            ("12/24", "木", INK, False, True, False, "クリスマスイブのゆる雑談＋スラコロ", None, None),  # 2026-12-24 本人確定（パック：~/workspace/proactivity/christmas-eve-stream-20261224/pack.md）
-            ("12/25", "金", INK, False, False, False, None, None, None),
+            ("12/24", "木", INK, False, False, False, "クリスマスイブのゆる雑談＋スラコロ", None, None),  # 2026-12-24 本人確定（パック：~/workspace/proactivity/christmas-eve-stream-20261224/pack.md）
+            ("12/25", "金", INK, False, True, False, "クリスマスパーティ！", None, HOOK_XMAS_PARTY),  # 今日（2026-12-25）。クリスマスパーティ（2026-12-25 本人決定）
             ("12/26", "土", SAT, False, False, True, None, None, None),  # 配信お休み（2026-12-20 本人決定）
             ("12/27", "日", SUN, False, False, False, None, None, None),
         ],
@@ -146,7 +152,7 @@ def build(folder, period, week):
             avail = (940 if today else 1076) - 478
             full = f"22:00〜 {theme}"
             fitted = None
-            for fs in (48, 44, 40, 36):
+            for fs in (48, 44, 40, 36, 32):
                 if d.textlength(full, font=font(fs)) <= avail:
                     fitted = fs
                     break
