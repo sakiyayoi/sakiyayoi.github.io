@@ -624,3 +624,17 @@
 - 公開コミット `c186c32`（本番・preview の index.html、キャラ14点×2、N-パーツ11点×2、assets/og-card.jpg、ogp-newyear-20261231/ の4点、計57ファイル）。公開前チェック（DS-930 3点：認証なし／データ分離の変更なし／対象ファイルを明示し内部文書・無関係な変更の混入なし）通過
 - 検品：390×844 実描画で入口・ホーム・配信・お知らせを確認。横スクロール0、pageerror 0（コンソールの ERR_TUNNEL 3件は VM のネットワーク制限による既知事象）。門松タップで吹き出し「あけましておめでとう！」が出ること、雪キャンバスが無いことを確認。ライブ照合：本番 index.html／og-card.jpg／chara-stand.webp／N-01_shimenawa.png／preview index.html がローカル正本と md5 一致。証跡：`~/workspace/official-site/shots/newyear-20261231/`
 - 申し送り：鏡餅の台の見え方を含む全体の最終確認は本人の iPhone 実機判定。お正月仕様の終了時期（通常版へ戻す時期）は未指示で、控えからの復元で対応する
+
+### 8.28 GA4タグ設置（測定ID G-EYB61YVZ0E、2026-12-31、SAK-245）
+
+本人の決定（2026-12-31「GA4を入れる」）。同日のアクセス解析（台帳 `hidden_files/site-access-analysis-20261231.md`）で解析タグ未設置・実数ゼロが判明したことを受けた設置。
+
+- プロパティ：GA4「八乙女さきや 公式サイト」（Googleアカウント「さきや」sakiyayoi@gmail.com）、測定ID **G-EYB61YVZ0E**、ウェブストリーム「公式サイト 本番」（https://sakiyayoi.github.io ）、拡張計測ON（ページビュー／スクロール／離脱クリック等は自動計測）
+- 設置方式：標準の Google タグ（gtag.js）を各ページの `<head>` 直後に設置。自動で関連付けられた GTM コンテナ（GTM-K72TXD4T）は使わず、gtag 直接設置で統一（二重設置しない）
+- 設置ページ：本番 `index.html`／`preview-pixel/index.html`／`guidelines.html`／`404.html`。あわせて復元の控え（`~/workspace/goals/official-site-for-github-pages-publication/hidden_files/production-backup-20261231-before-newyear/` の prod／preview の index.html）にも同じタグを入れた
+- **維持ルール：季節仕様の差し替え・通常版への復元を行う時は、GA4タグ（測定ID G-EYB61YVZ0E の gtag スニペット）と外部リンク計測スクリプトを必ず維持すること。復元元のファイルにタグが無い場合は、復元後に再設置してから公開する**
+- イベント計測：外部リンク（自サイト以外の http リンク。Mirrativ／BOOTH／YouTube／X 等）のクリック時に `gtag('event','outbound_link_click', {link_url, link_domain, page_location})` を送る委任リスナー（document の click、renderSite 後のリンクにも効く形）を本番・preview に追加。拡張計測の離脱クリック計測の保険として併用
+- 公開コミット `c12de78`（上記4ファイルのみ。無関係な作業ツリー変更は含めていない）。公開前チェック（DS-930 3点：測定IDは公開前提の値で認証情報の混入なし／計測先は本人のGA4プロパティのみでデータ分離の変更なし／対象ファイル明示で内部文書の混入なし）通過
+- 検品（390×844、ローカル正本を Playwright 実描画）：本番・preview ともに横スクロール0（scrollWidth=390）、pageerror 0、読み込み時に `https://www.googletagmanager.com/gtag/js?id=G-EYB61YVZ0E` へのリクエスト発生を確認、gtag 関数定義済み・dataLayer に js／config の2件。外部リンク（Mirrativ）のクリックで dataLayer に outbound_link_click（link_url／link_domain／page_location 付き）が積まれることを実測。証跡：`~/workspace/official-site/shots/ga4-20261231/`
+- ライブ照合：公開後の https://sakiyayoi.github.io/ の HTML を取得し、測定IDの含有（3件）とローカル正本との md5 完全一致を確認（初回取得時は Pages デプロイ前の旧版だったため、デプロイ完了後に再取得して一致を確認）
+- 申し送り：数字が貯まるのは設置後からで、過去分は遡れない。設置直後の発火確認は GA4 管理画面「レポート＞リアルタイム」で自分のアクセスを見て行うのが確実（標準レポートへの反映には最大24〜48時間かかることがある）
