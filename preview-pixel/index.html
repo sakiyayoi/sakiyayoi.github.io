@@ -1,6 +1,26 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<!-- Google tag (gtag.js) GA4 G-EYB61YVZ0E -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EYB61YVZ0E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EYB61YVZ0E');
+</script>
+<script>
+  document.addEventListener('click', function(e){
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="http"]') : null;
+    if(!a) return;
+    try {
+      var u = new URL(a.href);
+      if(u.hostname && u.hostname !== location.hostname && typeof gtag === 'function'){
+        gtag('event', 'outbound_link_click', {link_url: a.href, link_domain: u.hostname, page_location: location.href});
+      }
+    } catch(err){}
+  });
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>八乙女さきや 公式サイト｜ピクセル版ホーム（試作）</title>
